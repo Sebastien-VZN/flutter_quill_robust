@@ -328,11 +328,11 @@ class QuillRawEditorState extends EditorState
 
   @override
   Widget build(BuildContext context) {
-    // debugCheckHasMediaQuery retourne toujours true en release (no-op).
-    // En debug, il lance un assert si MediaQuery est absent.
-    // On l'utilise ici pour logger le cas où MediaQuery serait absent.
+    // debugCheckHasMediaQuery always returns true in release mode (no-op).
+    // In debug mode, it asserts if MediaQuery is absent.
+    // We use it here to log the case where MediaQuery is missing.
     if (!debugCheckHasMediaQuery(context)) {
-      quillDebugPrint("QuillRawEditorState build — MediaQuery absent du context");
+      quillDebugPrint("QuillRawEditorState build — MediaQuery missing from context");
       return const SizedBox.shrink();
     }
     super.build(context);
@@ -1123,16 +1123,29 @@ class QuillRawEditorState extends EditorState
   }
 
   void _afterFocusChanged() {
-    quillDebugPrint("[FOCUS-OPEN] dirty=false, appelle openOrCloseConnection");
+    quillDebugPrint("[FOCUS-OPEN] dirty=false, calling openOrCloseConnection");
+    // On desktop (Windows/Linux/macOS), each keystroke can trigger a brief
+    // app lifecycle cycle (inactive -> resumed) that revokes focus from all
+    // non-primary FocusNodes. If the IME connection is still alive, we
+    // re-acquire focus so the user can keep typing.
+    // On mobile (Android/iOS), this re-acquisition BLOCKS focus transfer to
+    // another field: the IME connection stays "attached" after focus is lost,
+    // and re-requestFocus creates a ping-pong that prevents the new field from
+    // obtaining the connection. On mobile we let openOrCloseConnection() close
+    // the connection properly instead.
     if (!_hasFocus && hasConnection && !widget.config.readOnly) {
-      // On Windows desktop, each keystroke can trigger a brief app lifecycle
-      // cycle (inactive -> resumed) which causes FocusManager to revoke focus
-      // from all non-primary FocusNodes. If the IME connection is still alive
-      // we re-acquire focus so the user can keep typing instead of having the
-      // connection closed under their fingers.
-      quillDebugPrint("[FOCUS-REACQUIRE] focus perdu mais connexion active, re-requestFocus");
-      widget.config.focusNode.requestFocus();
-      return;
+      switch (defaultTargetPlatform) {
+        case TargetPlatform.windows:
+        case TargetPlatform.linux:
+        case TargetPlatform.macOS:
+          quillDebugPrint("[FOCUS-REACQUIRE] desktop — focus lost but connection active, re-requestFocus");
+          widget.config.focusNode.requestFocus();
+          return;
+        case TargetPlatform.android:
+        case TargetPlatform.iOS:
+        case TargetPlatform.fuchsia:
+          quillDebugPrint("[FOCUS-MOBILE] focus lost, letting openOrCloseConnection close the IME connection");
+      }
     }
     openOrCloseConnection();
     _cursorCont.startOrStopCursorTimerIfNeeded(_hasFocus, controller.selection);
@@ -1149,8 +1162,19 @@ class QuillRawEditorState extends EditorState
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && !_hasFocus && hasConnection && !widget.config.readOnly) {
-      quillDebugPrint("[LIFECYCLE-RESUME] re-requestFocus après cycle lifecycle");
-      widget.config.focusNode.requestFocus();
+      // Desktop only — on mobile, re-acquiring focus after a lifecycle cycle
+      // prevents focus transfer to another field (same bug as _afterFocusChanged).
+      switch (defaultTargetPlatform) {
+        case TargetPlatform.windows:
+        case TargetPlatform.linux:
+        case TargetPlatform.macOS:
+          quillDebugPrint("[LIFECYCLE-RESUME] desktop — re-requestFocus after lifecycle cycle");
+          widget.config.focusNode.requestFocus();
+        case TargetPlatform.android:
+        case TargetPlatform.iOS:
+        case TargetPlatform.fuchsia:
+          quillDebugPrint("[LIFECYCLE-RESUME] mobile — no re-requestFocus, let focus transfer happen");
+      }
     }
   }
 
