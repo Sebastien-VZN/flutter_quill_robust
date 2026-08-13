@@ -137,13 +137,7 @@ class _FocusTestPageState extends State<FocusTestPage> {
                         focusNode: _focusNodeA,
                         scrollController: _scrollControllerA,
                         controller: _controllerA,
-                        config: QuillEditorConfig(
-                          placeholder: 'Type here (Editor A)...',
-                          minHeight: 100,
-                          // Fix: unfocus on tap outside to allow
-                          // focus transfer on mobile platforms
-                          onTapOutside: (_, focusNode) => focusNode.unfocus(),
-                        ),
+                        config: const QuillEditorConfig(placeholder: 'Type here (Editor A)...', minHeight: 100),
                       ),
                     ),
                   ],
@@ -181,11 +175,7 @@ class _FocusTestPageState extends State<FocusTestPage> {
                         focusNode: _focusNodeB,
                         scrollController: _scrollControllerB,
                         controller: _controllerB,
-                        config: QuillEditorConfig(
-                          placeholder: 'Type here (Editor B)...',
-                          minHeight: 100,
-                          onTapOutside: (_, focusNode) => focusNode.unfocus(),
-                        ),
+                        config: const QuillEditorConfig(placeholder: 'Type here (Editor B)...', minHeight: 100),
                       ),
                     ),
                   ],

@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Trapped focus on mobile (Android/iOS)** — `_afterFocusChanged()` in `raw_editor_state.dart` unconditionally called `requestFocus()` when `!_hasFocus && hasConnection`, to handle brief desktop lifecycle cycles (inactive → resumed). On mobile, this re-acquisition fired on every voluntary focus loss (tap on another editor, tap on a TextField), creating an IME ping-pong that trapped the focus on the current editor and prevented typing in any other field. The re-acquisition block has been removed entirely from `_afterFocusChanged()`; lifecycle re-acquisition is now handled exclusively in `didChangeAppLifecycleState()`, which is the only legitimate trigger (desktop-only, same as before).
+- **Trapped focus on desktop (Windows/Linux/macOS)** — the same re-acquisition in `_afterFocusChanged()` also caused focus trapping on desktop when tapping between multiple Quill editors, since the re-acquisition competed with the new editor's focus request. Removing the block fixes both platforms with a single change.
 - **ClipboardServiceProvider not a singleton** — `_instance` was an instance field, so every `ClipboardServiceProvider()` created a fresh provider bound to `DefaultClipboardService`. The service override hook (`instance` setter) had no effect on rich paste, which builds its own provider. The backing field is now `static`, making an override visible to every consumer.
 - **ClipboardServiceProvider broken setter** — `set instance(...) => _instance;` returned the current value instead of assigning; now assigns `_instance = service`.
 

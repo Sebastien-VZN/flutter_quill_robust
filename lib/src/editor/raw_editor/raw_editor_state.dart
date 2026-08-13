@@ -94,20 +94,12 @@ class QuillRawEditorState extends EditorState
 
   @override
   void insertContent(KeyboardInsertedContent content) {
-    final isAllowed =
-        widget.config.contentInsertionConfiguration?.allowedMimeTypes.contains(
-          content.mimeType,
-        ) ??
-        false;
+    final isAllowed = widget.config.contentInsertionConfiguration?.allowedMimeTypes.contains(content.mimeType) ?? false;
     if (!isAllowed) {
-      quillDebugPrint(
-        'RawEditorState.insertContent — mimeType ${content.mimeType} not allowed, skipping',
-      );
+      quillDebugPrint('RawEditorState.insertContent — mimeType ${content.mimeType} not allowed, skipping');
       return;
     }
-    widget.config.contentInsertionConfiguration?.onContentInserted.call(
-      content,
-    );
+    widget.config.contentInsertionConfiguration?.onContentInserted.call(content);
   }
 
   /// Copy current selection to [Clipboard].
@@ -123,9 +115,7 @@ class QuillRawEditorState extends EditorState
       userUpdateTextEditingValue(
         TextEditingValue(
           text: textEditingValue.text,
-          selection: TextSelection.collapsed(
-            offset: textEditingValue.selection.end,
-          ),
+          selection: TextSelection.collapsed(offset: textEditingValue.selection.end),
         ),
         SelectionChangedCause.toolbar,
       );
@@ -159,15 +149,7 @@ class QuillRawEditorState extends EditorState
   /// Select the entire text value.
   @override
   void selectAll(SelectionChangedCause cause) {
-    userUpdateTextEditingValue(
-      textEditingValue.copyWith(
-        selection: TextSelection(
-          baseOffset: 0,
-          extentOffset: textEditingValue.text.length,
-        ),
-      ),
-      cause,
-    );
+    userUpdateTextEditingValue(textEditingValue.copyWith(selection: TextSelection(baseOffset: 0, extentOffset: textEditingValue.text.length)), cause);
 
     if (cause == SelectionChangedCause.toolbar) {
       bringIntoView(textEditingValue.selection.extent);
@@ -265,22 +247,12 @@ class QuillRawEditorState extends EditorState
     final prevText = renderEditor.document.toPlainText();
     final currText = textEditingValue.text;
     if (prevText != currText || !selection.isValid || selection.isCollapsed) {
-      return QuillEditorGlyphHeights(
-        renderEditor.preferredLineHeight(selection.base),
-        renderEditor.preferredLineHeight(selection.base),
-      );
+      return QuillEditorGlyphHeights(renderEditor.preferredLineHeight(selection.base), renderEditor.preferredLineHeight(selection.base));
     }
 
-    final startCharacterRect = renderEditor.getLocalRectForCaret(
-      selection.base,
-    );
-    final endCharacterRect = renderEditor.getLocalRectForCaret(
-      selection.extent,
-    );
-    return QuillEditorGlyphHeights(
-      startCharacterRect.height,
-      endCharacterRect.height,
-    );
+    final startCharacterRect = renderEditor.getLocalRectForCaret(selection.base);
+    final endCharacterRect = renderEditor.getLocalRectForCaret(selection.extent);
+    return QuillEditorGlyphHeights(startCharacterRect.height, endCharacterRect.height);
   }
 
   void _defaultOnTapOutside(PointerDownEvent event) {
@@ -301,9 +273,7 @@ class QuillRawEditorState extends EditorState
           case ui.PointerDeviceKind.unknown:
             widget.config.focusNode.unfocus();
           case ui.PointerDeviceKind.trackpad:
-            throw UnimplementedError(
-              'Unexpected pointer down event for trackpad.',
-            );
+            throw UnimplementedError('Unexpected pointer down event for trackpad.');
         }
       case TargetPlatform.linux:
       case TargetPlatform.macOS:
@@ -369,9 +339,7 @@ class QuillRawEditorState extends EditorState
       // clipboard status to be checked w/o user interaction which fails. Default
       // to pasteable for web.
       if (kIsWeb) {
-        _clipboardStatus = ClipboardStatusNotifier(
-          value: ClipboardStatus.pasteable,
-        );
+        _clipboardStatus = ClipboardStatusNotifier(value: ClipboardStatus.pasteable);
       }
     }
 
@@ -383,9 +351,7 @@ class QuillRawEditorState extends EditorState
       /// the scroll view with [BaselineProxy] which mimics the editor's
       /// baseline.
       // This implies that the first line has no styles applied to it.
-      final baselinePadding = EdgeInsets.only(
-        top: _styles!.paragraph!.verticalSpacing.top,
-      );
+      final baselinePadding = EdgeInsets.only(top: _styles!.paragraph!.verticalSpacing.top);
       child = BaselineProxy(
         textStyle: _styles!.paragraph!.style,
         padding: baselinePadding,
@@ -454,10 +420,7 @@ class QuillRawEditorState extends EditorState
     }
     final constraints = widget.config.expands
         ? const BoxConstraints.expand()
-        : BoxConstraints(
-            minHeight: widget.config.minHeight ?? 0.0,
-            maxHeight: widget.config.maxHeight ?? double.infinity,
-          );
+        : BoxConstraints(minHeight: widget.config.minHeight ?? 0.0, maxHeight: widget.config.maxHeight ?? double.infinity);
 
     return TextFieldTapRegion(
       enabled: widget.config.onTapOutsideEnabled,
@@ -489,10 +452,7 @@ class QuillRawEditorState extends EditorState
     );
   }
 
-  void _handleSelectionChanged(
-    TextSelection selection,
-    SelectionChangedCause cause,
-  ) {
+  void _handleSelectionChanged(TextSelection selection, SelectionChangedCause cause) {
     final oldSelection = controller.selection;
     controller.updateSelection(selection, ChangeSource.local);
 
@@ -535,10 +495,7 @@ class QuillRawEditorState extends EditorState
         ..formatText(offset, 0, attribute)
         // Checkbox tapping causes controller.selection to go to offset 0
         // Stop toggling those two toolbar buttons
-        ..toolbarButtonToggler = {
-          FormatAttribute.list.key: attribute,
-          FormatAttribute.header.key: FormatAttribute.header,
-        };
+        ..toolbarButtonToggler = {FormatAttribute.list.key: attribute, FormatAttribute.header.key: FormatAttribute.header};
 
       // Go back from offset 0 to current selection
       SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -571,17 +528,8 @@ class QuillRawEditorState extends EditorState
       prevNodeOl = attrs[FormatAttribute.list.key] == FormatAttribute.ol;
       final nodeTextDirection = getDirectionOfNode(node, _textDirection);
       if (node is Line) {
-        final editableTextLine = _getEditableTextLineFromNode(
-          node,
-          context,
-          attrs,
-        );
-        result.add(
-          Directionality(
-            textDirection: nodeTextDirection,
-            child: editableTextLine,
-          ),
-        );
+        final editableTextLine = _getEditableTextLineFromNode(node, context, attrs);
+        result.add(Directionality(textDirection: nodeTextDirection, child: editableTextLine));
       } else if (node is Block) {
         final editableTextBlock = EditableTextBlock(
           block: node,
@@ -611,12 +559,7 @@ class QuillRawEditorState extends EditorState
           customLinkPrefixes: widget.config.customLinkPrefixes,
           composingRange: composingRange.value,
         );
-        result.add(
-          Directionality(
-            textDirection: nodeTextDirection,
-            child: editableTextBlock,
-          ),
-        );
+        result.add(Directionality(textDirection: nodeTextDirection, child: editableTextBlock));
 
         clearIndents = false;
       } else {
@@ -628,11 +571,7 @@ class QuillRawEditorState extends EditorState
     return result;
   }
 
-  EditableTextLine _getEditableTextLineFromNode(
-    Line node,
-    BuildContext context,
-    Map<String, FormatAttribute> attrs,
-  ) {
+  EditableTextLine _getEditableTextLineFromNode(Line node, BuildContext context, Map<String, FormatAttribute> attrs) {
     final textLine = TextLine(
       line: node,
       textDirection: _textDirection,
@@ -666,10 +605,7 @@ class QuillRawEditorState extends EditorState
     return editableTextLine;
   }
 
-  HorizontalSpacing? _getHorizontalSpacingForLine(
-    Line line,
-    DefaultStyles? defaultStyles,
-  ) {
+  HorizontalSpacing? _getHorizontalSpacingForLine(Line line, DefaultStyles? defaultStyles) {
     final attrs = line.style.attributes;
 
     if (attrs.containsKey(FormatAttribute.header.key)) {
@@ -702,10 +638,7 @@ class QuillRawEditorState extends EditorState
     return defaultStyles!.paragraph!.horizontalSpacing;
   }
 
-  VerticalSpacing? _getVerticalSpacingForLine(
-    Line line,
-    DefaultStyles? defaultStyles,
-  ) {
+  VerticalSpacing? _getVerticalSpacingForLine(Line line, DefaultStyles? defaultStyles) {
     final attrs = line.style.attributes;
     if (attrs.containsKey(FormatAttribute.header.key)) {
       final formatKey = attrs[FormatAttribute.header.key];
@@ -737,10 +670,7 @@ class QuillRawEditorState extends EditorState
     return defaultStyles!.paragraph!.verticalSpacing;
   }
 
-  HorizontalSpacing _getHorizontalSpacingForBlock(
-    Block node,
-    DefaultStyles? defaultStyles,
-  ) {
+  HorizontalSpacing _getHorizontalSpacingForBlock(Block node, DefaultStyles? defaultStyles) {
     final attrs = node.style.attributes;
     if (attrs.containsKey(FormatAttribute.blockQuote.key)) {
       return defaultStyles!.quote!.horizontalSpacing;
@@ -756,10 +686,7 @@ class QuillRawEditorState extends EditorState
     return HorizontalSpacing.zero;
   }
 
-  VerticalSpacing _getVerticalSpacingForBlock(
-    Block node,
-    DefaultStyles? defaultStyles,
-  ) {
+  VerticalSpacing _getVerticalSpacingForBlock(Block node, DefaultStyles? defaultStyles) {
     final attrs = node.style.attributes;
     if (attrs.containsKey(FormatAttribute.blockQuote.key)) {
       return defaultStyles!.quote!.verticalSpacing;
@@ -775,11 +702,7 @@ class QuillRawEditorState extends EditorState
     return VerticalSpacing.zero;
   }
 
-  BoxDecoration? _getDecoration(
-    Node node,
-    DefaultStyles? defaultStyles,
-    Map<String, FormatAttribute> attrs,
-  ) {
+  BoxDecoration? _getDecoration(Node node, DefaultStyles? defaultStyles, Map<String, FormatAttribute> attrs) {
     if (attrs.containsKey(FormatAttribute.header.key)) {
       final level = attrs[FormatAttribute.header.key]!.value;
       switch (level) {
@@ -809,10 +732,7 @@ class QuillRawEditorState extends EditorState
   @override
   void initState() {
     super.initState();
-    _shortcutActionsManager = EditorKeyboardShortcutsActionsManager(
-      rawEditorState: this,
-      context: context,
-    );
+    _shortcutActionsManager = EditorKeyboardShortcutsActionsManager(rawEditorState: this, context: context);
 
     if (_clipboardStatus != null) {
       _clipboardStatus!.addListener(_onChangedClipboardStatus);
@@ -821,11 +741,7 @@ class QuillRawEditorState extends EditorState
     _scrollController = widget.config.scrollController;
     _scrollController.addListener(_updateSelectionOverlayForScroll);
 
-    _cursorCont = CursorCont(
-      show: ValueNotifier<bool>(widget.config.showCursor),
-      style: widget.config.cursorStyle,
-      tickerProvider: this,
-    );
+    _cursorCont = CursorCont(show: ValueNotifier<bool>(widget.config.showCursor), style: widget.config.cursorStyle, tickerProvider: this);
 
     // Floating cursor
     _floatingCursorResetController = AnimationController(vsync: this);
@@ -965,9 +881,7 @@ class QuillRawEditorState extends EditorState
     unawaited(_keyboardVisibilitySubscription?.cancel());
     HardwareKeyboard.instance.removeHandler(_hardwareKeyboardEvent);
     if (hasConnection) {
-      quillDebugPrint(
-        'RawEditorState.dispose — still has connection after closeConnectionIfNeeded, forcing close',
-      );
+      quillDebugPrint('RawEditorState.dispose — still has connection after closeConnectionIfNeeded, forcing close');
       closeConnectionIfNeeded();
     }
     _selectionOverlay?.dispose();
@@ -1124,29 +1038,13 @@ class QuillRawEditorState extends EditorState
 
   void _afterFocusChanged() {
     quillDebugPrint("[FOCUS-OPEN] dirty=false, calling openOrCloseConnection");
-    // On desktop (Windows/Linux/macOS), each keystroke can trigger a brief
-    // app lifecycle cycle (inactive -> resumed) that revokes focus from all
-    // non-primary FocusNodes. If the IME connection is still alive, we
-    // re-acquire focus so the user can keep typing.
-    // On mobile (Android/iOS), this re-acquisition BLOCKS focus transfer to
-    // another field: the IME connection stays "attached" after focus is lost,
-    // and re-requestFocus creates a ping-pong that prevents the new field from
-    // obtaining the connection. On mobile we let openOrCloseConnection() close
-    // the connection properly instead.
-    if (!_hasFocus && hasConnection && !widget.config.readOnly) {
-      switch (defaultTargetPlatform) {
-        case TargetPlatform.windows:
-        case TargetPlatform.linux:
-        case TargetPlatform.macOS:
-          quillDebugPrint("[FOCUS-REACQUIRE] desktop — focus lost but connection active, re-requestFocus");
-          widget.config.focusNode.requestFocus();
-          return;
-        case TargetPlatform.android:
-        case TargetPlatform.iOS:
-        case TargetPlatform.fuchsia:
-          quillDebugPrint("[FOCUS-MOBILE] focus lost, letting openOrCloseConnection close the IME connection");
-      }
-    }
+    // The previous code re-acquired focus on desktop when !_hasFocus &&
+    // hasConnection, to handle brief app lifecycle cycles (inactive -> resumed)
+    // that revoke focus. However, this re-acquisition also fires on voluntary
+    // focus loss (tap outside, tap on another editor), causing a ping-pong
+    // that traps the focus on the current editor on all platforms.
+    // The lifecycle re-acquisition is now handled exclusively in
+    // didChangeAppLifecycleState(), which is the only legitimate trigger.
     openOrCloseConnection();
     _cursorCont.startOrStopCursorTimerIfNeeded(_hasFocus, controller.selection);
     _updateOrDisposeSelectionOverlayIfNeeded();
@@ -1190,11 +1088,7 @@ class QuillRawEditorState extends EditorState
     if (attr == null || attr.stringValue == null) {
       return LinkMenuAction.none;
     }
-    return widget.config.linkActionPickerDelegate(
-      context,
-      attr.stringValue!,
-      linkNode,
-    );
+    return widget.config.linkActionPickerDelegate(context, attr.stringValue!, linkNode);
   }
 
   bool _showCaretOnScreenScheduled = false;
@@ -1221,17 +1115,10 @@ class QuillRawEditorState extends EditorState
         }
 
         final viewport = RenderAbstractViewport.of(renderEditor);
-        final editorOffset = renderEditor.localToGlobal(
-          Offset.zero,
-          ancestor: viewport,
-        );
+        final editorOffset = renderEditor.localToGlobal(Offset.zero, ancestor: viewport);
         final offsetInViewport = _scrollController.offset + editorOffset.dy;
 
-        final offset = renderEditor.getOffsetToRevealCursor(
-          _scrollController.position.viewportDimension,
-          _scrollController.offset,
-          offsetInViewport,
-        );
+        final offset = renderEditor.getOffsetToRevealCursor(_scrollController.position.viewportDimension, _scrollController.offset, offsetInViewport);
 
         if (offset != null) {
           if (_disableScrollControllerAnimateOnce) {
@@ -1338,10 +1225,7 @@ class QuillRawEditorState extends EditorState
   }
 
   @override
-  void didChangeInputControl(
-    TextInputControl? oldControl,
-    TextInputControl? newControl,
-  ) {
+  void didChangeInputControl(TextInputControl? oldControl, TextInputControl? newControl) {
     // implement didChangeInputControl
   }
 
@@ -1351,9 +1235,7 @@ class QuillRawEditorState extends EditorState
   @override
   void performSelector(String selectorName) {
     if (!isMacOSApp) {
-      quillDebugPrint(
-        'RawEditorState.performSelector — called on non-macOS platform, ignoring',
-      );
+      quillDebugPrint('RawEditorState.performSelector — called on non-macOS platform, ignoring');
       return;
     }
     final intent = intentForMacOSSelector(selectorName);
