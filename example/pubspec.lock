@@ -207,7 +207,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "11.6.0"
+    version: "11.6.1"
   flutter_quill_delta_from_html:
     dependency: transitive
     description:
