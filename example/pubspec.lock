@@ -394,25 +394,25 @@ packages:
     description:
       path: quill_native_bridge
       ref: HEAD
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
-    version: "11.4.0"
+    version: "11.4.1"
   quill_native_bridge_android:
     dependency: transitive
     description:
       path: quill_native_bridge_android
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
-    version: "0.2.0"
+    version: "0.2.1"
   quill_native_bridge_ios:
     dependency: transitive
     description:
       path: quill_native_bridge_ios
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
     version: "0.1.0"
@@ -420,8 +420,8 @@ packages:
     dependency: transitive
     description:
       path: quill_native_bridge_linux
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
     version: "0.1.0"
@@ -429,8 +429,8 @@ packages:
     dependency: transitive
     description:
       path: quill_native_bridge_macos
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
     version: "0.1.0"
@@ -438,8 +438,8 @@ packages:
     dependency: transitive
     description:
       path: quill_native_bridge_platform_interface
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
     version: "0.1.0+2"
@@ -447,8 +447,8 @@ packages:
     dependency: transitive
     description:
       path: quill_native_bridge_web
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
     version: "0.1.0"
@@ -456,8 +456,8 @@ packages:
     dependency: transitive
     description:
       path: quill_native_bridge_windows
-      ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
-      resolved-ref: "9b728669d6a81e723bd7750351b74e99de1c613b"
+      ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
+      resolved-ref: f7c8df4ce65b0a95ee490c1559357883a32a605b
       url: "https://github.com/Sebastien-VZN/quill_native_bridge_robust.git"
     source: git
     version: "0.2.0"

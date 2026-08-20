@@ -1125,12 +1125,11 @@ class QuillRawEditorState extends EditorState
             _disableScrollControllerAnimateOnce = false;
             return;
           }
-          unawaited(
-            _scrollController.animateTo(
-              math.min(offset, _scrollController.position.maxScrollExtent),
-              duration: const Duration(milliseconds: 100),
-              curve: Curves.fastOutSlowIn,
-            ),
+
+          _scrollController.animateTo(
+            math.min(offset, _scrollController.position.maxScrollExtent),
+            duration: const Duration(milliseconds: 100),
+            curve: Curves.fastOutSlowIn,
           );
         }
       }

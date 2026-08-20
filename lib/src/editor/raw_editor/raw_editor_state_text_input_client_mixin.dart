@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui' show lerpDouble;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -390,12 +389,11 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
         // We skip animation if no update has happened.
         if (_lastTextPosition != null && _lastBoundedOffset != null) {
           floatingCursorResetController.value = 0.0;
-          unawaited(
-            floatingCursorResetController.animateTo(
-              1,
-              duration: _floatingCursorResetTime,
-              curve: Curves.decelerate,
-            ),
+
+          floatingCursorResetController.animateTo(
+            1,
+            duration: _floatingCursorResetTime,
+            curve: Curves.decelerate,
           );
         }
     }

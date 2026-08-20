@@ -22,7 +22,7 @@ abstract base class Leaf extends Node {
     return QuillText(text);
   }
 
-  Leaf.val(Object val) : _value = val;
+  Leaf.text(Object text) : _value = text;
 
   /// Contents of this node, either a String if this is a [QuillText] or an
   /// [Embed] if this is an [BlockEmbed].
@@ -265,7 +265,7 @@ abstract base class Leaf extends Node {
 /// conflict with the one from the widgets, material or cupertino library
 ///
 base class QuillText extends Leaf {
-  QuillText([String super.text = '']) : super.val() {
+  QuillText([String super.text = '']) : super.text() {
     if (value.contains('\n')) {
       quillDebugPrint('QuillText() — text contains newline: $value');
     }
@@ -301,8 +301,7 @@ base class QuillText extends Leaf {
 base class Embed extends Leaf {
   // Cannot use super parameter because Leaf has a factory constructor
   // `Leaf(Object data)` which conflicts with the generative `Leaf.val()`.
-  // ignore: use_super_parameters
-  Embed(Embeddable data) : super.val(data);
+  Embed(Embeddable super.text) : super.text();
 
   // Refer to https://www.fileformat.info/info/unicode/char/fffc/index.htm
   static const kObjectReplacementCharacter = '\uFFFC';

@@ -31,11 +31,7 @@ export 'config/base_button_options.dart';
 export 'config/simple_toolbar_config.dart';
 
 class QuillSimpleToolbar extends StatelessWidget implements PreferredSizeWidget {
-  const QuillSimpleToolbar({
-    required this.controller,
-    this.config = const QuillSimpleToolbarConfig(),
-    super.key,
-  });
+  const QuillSimpleToolbar({required this.controller, this.config = const QuillSimpleToolbarConfig(), super.key});
 
   final QuillController controller;
 
@@ -52,11 +48,7 @@ class QuillSimpleToolbar extends StatelessWidget implements PreferredSizeWidget 
 
       final divider = SizedBox(
         height: _toolbarSize,
-        child: QuillToolbarDivider(
-          axis,
-          color: config.sectionDividerColor,
-          space: config.sectionDividerSpace,
-        ),
+        child: QuillToolbarDivider(axis, color: config.sectionDividerColor, space: config.sectionDividerSpace),
       );
 
       final groups = [
@@ -271,23 +263,22 @@ class QuillSimpleToolbar extends StatelessWidget implements PreferredSizeWidget 
             ),
         ],
         [
-          if (config.showLink)
-            config.linkStyleType.isOriginal
-                ? QuillToolbarLinkStyleButton(
-                    controller: controller,
-                    options: config.buttonOptions.linkStyle,
-                    baseOptions: QuillToolbarBaseButtonOptions.fromBase(config.buttonOptions.base),
-                  )
-                : QuillToolbarLinkStyleButton2(
-                    controller: controller,
-                    options: config.buttonOptions.linkStyle2,
-                    baseOptions: QuillToolbarBaseButtonOptions.fromBase(config.buttonOptions.base),
-                  ),
-          if (config.showSearchButton)
-            QuillToolbarSearchButton(
-              controller: controller,
-              options: config.buttonOptions.search,
-            ),
+          if (config.showLink) ...[
+            if (config.linkStyleType.isOriginal)
+              QuillToolbarLinkStyleButton(
+                controller: controller,
+                options: config.buttonOptions.linkStyle,
+                baseOptions: QuillToolbarBaseButtonOptions.fromBase(config.buttonOptions.base),
+              )
+            else
+              QuillToolbarLinkStyleButton2(
+                controller: controller,
+                options: config.buttonOptions.linkStyle2,
+                baseOptions: QuillToolbarBaseButtonOptions.fromBase(config.buttonOptions.base),
+              ),
+          ],
+
+          if (config.showSearchButton) QuillToolbarSearchButton(controller: controller, options: config.buttonOptions.search),
           if (config.showEmojiButton && isDesktop)
             QuillToolbarEmojiButton(
               controller: controller,
@@ -355,19 +346,12 @@ class QuillSimpleToolbar extends StatelessWidget implements PreferredSizeWidget 
           );
         }
         return Container(
-          decoration:
-              config.decoration ??
-              BoxDecoration(
-                color: config.color ?? Theme.of(context).canvasColor,
-              ),
+          decoration: config.decoration ?? BoxDecoration(color: config.color ?? Theme.of(context).canvasColor),
           constraints: BoxConstraints.tightFor(
             height: config.axis == Axis.horizontal ? _toolbarSize : null,
             width: config.axis == Axis.vertical ? _toolbarSize : null,
           ),
-          child: QuillToolbarArrowIndicatedButtonList(
-            axis: config.axis,
-            buttons: childrenBuilder(context),
-          ),
+          child: QuillToolbarArrowIndicatedButtonList(axis: config.axis, buttons: childrenBuilder(context)),
         );
       },
     );
@@ -404,11 +388,6 @@ class QuillToolbarDivider extends StatelessWidget {
     // Vertical toolbar requires horizontal divider, and vice versa
     return axis == Axis.vertical
         ? Divider(height: space, color: color, indent: 12, endIndent: 12)
-        : VerticalDivider(
-            width: space,
-            color: color,
-            indent: 12,
-            endIndent: 12,
-          );
+        : VerticalDivider(width: space, color: color, indent: 12, endIndent: 12);
   }
 }

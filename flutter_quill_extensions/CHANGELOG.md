@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.0.2+2] - 2026-08-20
+
 ### Changed
 
 - Updated minimum supported SDK version to Flutter 3.44/Dart 3.12 to align with `flutter_quill`.

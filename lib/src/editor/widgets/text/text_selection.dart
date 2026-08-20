@@ -470,9 +470,9 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
 
   void _handleVisibilityChanged() {
     if (widget._visibility.value) {
-      unawaited(_controller.forward());
+      _controller.forward();
     } else {
-      unawaited(_controller.reverse());
+      _controller.reverse();
     }
   }
 

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.6.2] - 2026-08-20
+
 ### Added
 
 - **QuillControllerRichPaste.pasteHtml()** (`lib/src/controller/clipboard/quill_controller_rich_paste.dart`) — new rich-paste path that reads the `"HTML Format"` clipboard format via `ClipboardService.getHtmlText()` and converts it with `HtmlToDelta`. Wired into `clipboardPaste()` right after `pasteMarkdown()`, restoring the behaviour documented by `QuillClipboardConfig.enableExternalRichPaste`: external content pasted from Word, browsers and other apps keeps its styling (bold, italic, links, colors, sizes, headers, lists, alignment) instead of falling back to plain text.
@@ -17,13 +19,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`pasteMarkdown()` resilience** — catches `UnimplementedError` so iOS / macOS / Web (where `getClipboardMarkdown` is declared supported but never overridden in `quill_native_bridge`) fall through to the HTML / plain-text paste paths instead of aborting the whole paste.
 - **QuillDebugLogs** (`lib/src/common/utils/quill_debug_logs.dart`) — global debug-log manager with `quillDebugPrint()` wrapper. All `debugPrint` calls in the lib now route through this wrapper and stay silent unless enabled.
 - **QuillEditorConfig.enableDebugLogs** — config flag (default `false`) that toggles `QuillDebugLogs.enabled` at editor init. Pass `enableDebugLogs: true` to surface `DataCaster` type-mismatch logs and other internal debug output.
+- **Focus transition test suite** (`test/editor/focus_transition_test.dart`, 5 tests) — covers multi-editor focus transfer, no re-acquisition after focus loss, A↔B cycles, and editor↔TextField transitions.
+- **Example focus-test page** (`example/lib/focus_test_page.dart`) — reproduces the trapped-focus scenario with two Quill editors and an intermediate TextField; verified on Linux desktop and Android.
 
 ### Fixed
 
-- **Trapped focus on mobile (Android/iOS)** — `_afterFocusChanged()` in `raw_editor_state.dart` unconditionally called `requestFocus()` when `!_hasFocus && hasConnection`, to handle brief desktop lifecycle cycles (inactive → resumed). On mobile, this re-acquisition fired on every voluntary focus loss (tap on another editor, tap on a TextField), creating an IME ping-pong that trapped the focus on the current editor and prevented typing in any other field. The re-acquisition block has been removed entirely from `_afterFocusChanged()`; lifecycle re-acquisition is now handled exclusively in `didChangeAppLifecycleState()`, which is the only legitimate trigger (desktop-only, same as before).
+- **Trapped focus on mobile (Android/iOS)** — `_afterFocusChanged()` in `raw_editor_state.dart` unconditionally called `requestFocus()` when `!_hasFocus && hasConnection`, to handle brief desktop lifecycle cycles (inactive → resumed). On mobile, this re-acquisition fired on every voluntary focus loss (tap on another editor, tap on a TextField), creating an IME ping-pong that trapped the focus on the current editor and prevented typing in any other field. The re-acquisition block has been removed entirely from `_afterFocusChanged()`; `openOrCloseConnection()` now closes the IME connection cleanly on every focus loss across all platforms, so focus can transfer to the new field. Lifecycle re-acquisition is now handled exclusively in `didChangeAppLifecycleState()` (desktop-only), the only legitimate trigger.
 - **Trapped focus on desktop (Windows/Linux/macOS)** — the same re-acquisition in `_afterFocusChanged()` also caused focus trapping on desktop when tapping between multiple Quill editors, since the re-acquisition competed with the new editor's focus request. Removing the block fixes both platforms with a single change.
 - **ClipboardServiceProvider not a singleton** — `_instance` was an instance field, so every `ClipboardServiceProvider()` created a fresh provider bound to `DefaultClipboardService`. The service override hook (`instance` setter) had no effect on rich paste, which builds its own provider. The backing field is now `static`, making an override visible to every consumer.
 - **ClipboardServiceProvider broken setter** — `set instance(...) => _instance;` returned the current value instead of assigning; now assigns `_instance = service`.
+
+### Changed
+
+- **Flutter SDK upgrade** — `analysis_options.yaml` and `example/analysis_options.yaml` tightened; `lib/src/l10n` regenerated; 13 stale entries removed from `lib/src/l10n/untranslated.json`.
+- **README.md** — refreshed (version/info alignment; removed references to the archived refonting report).
+- **Example app** — added Linux desktop runner files (`example/linux/runner/`) and a `widget_test.dart` so the example builds and tests cleanly on desktop.
+
+### Removed
+
+- **`RAPPORT_REFONTE_QUILL.md`** — internal refonting report (336 lines) deleted; housekeeping, no public API impact.
 
 ## [11.6.0] - 2026-08-06
 
