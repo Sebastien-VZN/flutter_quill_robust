@@ -23,6 +23,12 @@ analyzer:
     # `flutter gen-l10n` whose formatting differs across Windows/Linux. Excluding
     # it here keeps the strict very_good_analysis rules from flagging it.
     - "lib/src/l10n/generated/**"
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:

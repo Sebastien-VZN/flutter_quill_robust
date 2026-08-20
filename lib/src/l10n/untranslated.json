@@ -111,19 +111,6 @@
     "saveImagePermissionDenied"
   ],
 
-  "en_US": [
-    "emoji",
-    "insertVideo",
-    "errorUnexpectedSavingImage",
-    "successImageSavedGallery",
-    "successImageSaved",
-    "successImageDownloaded",
-    "openGallery",
-    "openFileLocation",
-    "openFile",
-    "saveImagePermissionDenied"
-  ],
-
   "es": [
     "emoji",
     "insertVideo",

@@ -112,7 +112,10 @@ abstract class FlutterQuillLocalizations {
   final String localeName;
 
   static FlutterQuillLocalizations? of(BuildContext context) {
-    return Localizations.of<FlutterQuillLocalizations>(context, FlutterQuillLocalizations);
+    return Localizations.of<FlutterQuillLocalizations>(
+      context,
+      FlutterQuillLocalizations,
+    );
   }
 
   static const LocalizationsDelegate<FlutterQuillLocalizations> delegate = _FlutterQuillLocalizationsDelegate();
@@ -840,7 +843,9 @@ class _FlutterQuillLocalizationsDelegate extends LocalizationsDelegate<FlutterQu
 
   @override
   Future<FlutterQuillLocalizations> load(Locale locale) {
-    return SynchronousFuture<FlutterQuillLocalizations>(lookupFlutterQuillLocalizations(locale));
+    return SynchronousFuture<FlutterQuillLocalizations>(
+      lookupFlutterQuillLocalizations(locale),
+    );
   }
 
   @override
