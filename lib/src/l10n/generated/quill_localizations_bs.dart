@@ -242,10 +242,12 @@ class FlutterQuillLocalizationsBs extends FlutterQuillLocalizations {
   String get errorWhileSavingImage => 'Greška pri čuvanju slike';
 
   @override
-  String get pleaseEnterTextForYourLink => 'Molimo unesite tekst za vašu poveznicu (npr. \'Saznajte više\')';
+  String get pleaseEnterTextForYourLink =>
+      'Molimo unesite tekst za vašu poveznicu (npr. \'Saznajte više\')';
 
   @override
-  String get pleaseEnterTheLinkURL => 'Molimo unesite URL poveznice (npr. \'https://example.com\')';
+  String get pleaseEnterTheLinkURL =>
+      'Molimo unesite URL poveznice (npr. \'https://example.com\')';
 
   @override
   String get pleaseEnterAValidImageURL => 'Molimo unesite važeći URL slike';
@@ -260,7 +262,8 @@ class FlutterQuillLocalizationsBs extends FlutterQuillLocalizations {
   String get image => 'Slika';
 
   @override
-  String get caseSensitivityAndWholeWordSearch => 'Osjetljivost na velika/mala slova i pretraživanje cijele riječi';
+  String get caseSensitivityAndWholeWordSearch =>
+      'Osjetljivost na velika/mala slova i pretraživanje cijele riječi';
 
   @override
   String get caseSensitive => 'Osjetljivo na velika/mala slova';
@@ -272,10 +275,12 @@ class FlutterQuillLocalizationsBs extends FlutterQuillLocalizations {
   String get insertImage => 'Umetni sliku';
 
   @override
-  String get pickAPhotoFromYourGallery => 'Odaberite fotografiju iz svoje galerije';
+  String get pickAPhotoFromYourGallery =>
+      'Odaberite fotografiju iz svoje galerije';
 
   @override
-  String get takeAPhotoUsingYourCamera => 'Snimite fotografiju koristeći svoju kameru';
+  String get takeAPhotoUsingYourCamera =>
+      'Snimite fotografiju koristeći svoju kameru';
 
   @override
   String get pasteAPhotoUsingALink => 'Zalijepite sliku koristeći poveznicu';
@@ -284,7 +289,8 @@ class FlutterQuillLocalizationsBs extends FlutterQuillLocalizations {
   String get pickAVideoFromYourGallery => 'Odaberite video iz svoje galerije';
 
   @override
-  String get recordAVideoUsingYourCamera => 'Snimite video koristeći svoju kameru';
+  String get recordAVideoUsingYourCamera =>
+      'Snimite video koristeći svoju kameru';
 
   @override
   String get pasteAVideoUsingALink => 'Zalijepite video koristeći poveznicu';
@@ -308,7 +314,8 @@ class FlutterQuillLocalizationsBs extends FlutterQuillLocalizations {
   String get insertVideo => 'Umetni video';
 
   @override
-  String get errorUnexpectedSavingImage => 'Došlo je do neočekivane greške pri čuvanju slike. Pokušajte ponovo.';
+  String get errorUnexpectedSavingImage =>
+      'Došlo je do neočekivane greške pri čuvanju slike. Pokušajte ponovo.';
 
   @override
   String get successImageSavedGallery => 'Slika je sačuvana u vašoj galeriji.';
@@ -329,5 +336,6 @@ class FlutterQuillLocalizationsBs extends FlutterQuillLocalizations {
   String get openFile => 'Otvori datoteku';
 
   @override
-  String get saveImagePermissionDenied => 'Nije moguće sačuvati sliku zbog nedostatka dozvole';
+  String get saveImagePermissionDenied =>
+      'Nije moguće sačuvati sliku zbog nedostatka dozvole';
 }
