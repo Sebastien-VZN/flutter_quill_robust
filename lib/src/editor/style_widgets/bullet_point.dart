@@ -1,14 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 class QuillBulletPoint extends StatelessWidget {
-  const QuillBulletPoint({
-    required this.style,
-    required this.width,
-    this.padding = 0,
-    this.backgroundColor,
-    this.textAlign,
-    super.key,
-  });
+  const QuillBulletPoint({required this.style, required this.width, this.padding = 0, this.backgroundColor, this.textAlign, super.key});
 
   final TextStyle style;
   final double width;

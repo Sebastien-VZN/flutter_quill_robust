@@ -9,10 +9,7 @@ void main() {
       _ColorTestCase(color: Color(0xFF00FF00), expectedHex: 'FF00FF00'),
       _ColorTestCase(color: Color(0xFF0000FF), expectedHex: 'FF0000FF'),
       _ColorTestCase(color: Color(0x00000000), expectedHex: '00000000'),
-      _ColorTestCase(
-        color: Color(0x80FFFFFF),
-        expectedHex: '80FFFFFF',
-      ), // 50% transparent white
+      _ColorTestCase(color: Color(0x80FFFFFF), expectedHex: '80FFFFFF'), // 50% transparent white
       _ColorTestCase(color: Color(0x12345678), expectedHex: '12345678'),
       _ColorTestCase(color: Color(0xFF000000), expectedHex: 'FF000000'),
       _ColorTestCase(color: Color(0xFFFFFFFF), expectedHex: 'FFFFFFFF'),

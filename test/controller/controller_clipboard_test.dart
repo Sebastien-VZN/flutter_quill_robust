@@ -41,52 +41,38 @@ void main() {
 
     setUp(() {
       controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert(testDocumentContents),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert(testDocumentContents), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local);
     });
 
-    test(
-      'should prioritize delta from onDeltaPaste callback over parsed delta when pasting Delta',
-      () async {
-        var returnComposedDelta = true;
+    test('should prioritize delta from onDeltaPaste callback over parsed delta when pasting Delta', () async {
+      var returnComposedDelta = true;
 
-        controller = QuillController.basic(
-          config: QuillControllerConfig(
-            clipboardConfig: QuillClipboardConfig(
-              onRichTextPaste: (delta, isExternal) async {
-                if (returnComposedDelta) {
-                  return delta.compose(Delta()..insert('composed delta\n'));
-                }
-                return null;
-              },
-            ),
+      controller = QuillController.basic(
+        config: QuillControllerConfig(
+          clipboardConfig: QuillClipboardConfig(
+            onRichTextPaste: (delta, isExternal) async {
+              if (returnComposedDelta) {
+                return delta.compose(Delta()..insert('composed delta\n'));
+              }
+              return null;
+            },
           ),
-        );
+        ),
+      );
 
-        final initialDelta = Delta()..insert('plain text\n', attributes: {'bold': true});
+      final initialDelta = Delta()..insert('plain text\n', attributes: {'bold': true});
 
-        expect(
-          await controller.getDeltaToPaste(initialDelta),
-          initialDelta.compose(Delta()..insert('composed delta\n')),
-        );
+      expect(await controller.getDeltaToPaste(initialDelta), initialDelta.compose(Delta()..insert('composed delta\n')));
 
-        returnComposedDelta = false;
+      returnComposedDelta = false;
 
-        final secondDelta = Delta()..insert('plain text\n', attributes: {'bold': true});
+      final secondDelta = Delta()..insert('plain text\n', attributes: {'bold': true});
 
-        expect(await controller.getDeltaToPaste(secondDelta), secondDelta);
-      },
-    );
+      expect(await controller.getDeltaToPaste(secondDelta), secondDelta);
+    });
 
     test('clipboardSelection empty', () async {
-      expect(
-        await controller.clipboardSelection(true),
-        false,
-        reason: 'No effect when no selection',
-      );
+      expect(await controller.clipboardSelection(true), false, reason: 'No effect when no selection');
       expect(await controller.clipboardSelection(false), false);
     });
 
@@ -95,59 +81,32 @@ void main() {
         ..replaceText(0, 4, 'bold plain italic', null)
         ..formatText(0, 4, FormatAttribute.bold)
         ..formatText(11, 17, FormatAttribute.italic)
-        ..updateSelection(
-          const TextSelection(baseOffset: 2, extentOffset: 14),
-          ChangeSource.local,
-        );
+        ..updateSelection(const TextSelection(baseOffset: 2, extentOffset: 14), ChangeSource.local);
       //
       expect(await controller.clipboardSelection(true), true);
-      expect(
-        controller.document.length,
-        18,
-        reason: 'Copy does not change the document',
-      );
+      expect(controller.document.length, 18, reason: 'Copy does not change the document');
       expect(await controller.clipboardSelection(false), true);
       expect(controller.document.length, 6, reason: 'Cut changes the document');
       //
       controller
         ..readOnly = true
-        ..updateSelection(
-          const TextSelection(baseOffset: 2, extentOffset: 4),
-          ChangeSource.local,
-        );
+        ..updateSelection(const TextSelection(baseOffset: 2, extentOffset: 4), ChangeSource.local);
       expect(controller.selection.isCollapsed, false);
       expect(await controller.clipboardSelection(true), true);
       expect(controller.document.length, 6);
       expect(await controller.clipboardSelection(false), false);
-      expect(
-        controller.document.length,
-        6,
-        reason: 'Cut not permitted on readOnly document',
-      );
+      expect(controller.document.length, 6, reason: 'Cut not permitted on readOnly document');
     });
   });
 
-  bool pasteUsingPlainOrDelta(
-    QuillController controller,
-    String? clipboardText,
-  ) => controller.pastePlainTextOrDelta(
-    clipboardText,
-    pasteDelta: controller.pasteDelta,
-    pastePlainText: controller.pastePlainText,
-  );
+  bool pasteUsingPlainOrDelta(QuillController controller, String? clipboardText) =>
+      controller.pastePlainTextOrDelta(clipboardText, pasteDelta: controller.pasteDelta, pastePlainText: controller.pastePlainText);
 
   group('paste', () {
     test('Plain', () async {
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('[]'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 1),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
       //
       expect(controller.document.toPlainText(), '[]\n');
       expect(pasteUsingPlainOrDelta(controller, 'insert'), true);
@@ -156,15 +115,8 @@ void main() {
 
     test('Plain lines', () async {
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('[]'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 1),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
       //
       expect(controller.document.toPlainText(), '[]\n');
       expect(pasteUsingPlainOrDelta(controller, '1\n2\n3\n'), true);
@@ -173,50 +125,25 @@ void main() {
 
     test('Paste from external', () async {
       final source = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('Plain text'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection(baseOffset: 4, extentOffset: 8),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('Plain text'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection(baseOffset: 4, extentOffset: 8), ChangeSource.local);
 
       await source.clipboardSelection(true);
       expect(source.pastePlainText, 'n te');
       //
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('[]'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 1),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
       //
-      expect(
-        pasteUsingPlainOrDelta(controller, 'insert'),
-        true,
-        reason: 'External paste',
-      );
+      expect(pasteUsingPlainOrDelta(controller, 'insert'), true, reason: 'External paste');
       expect(controller.document.toPlainText(), '[insert]\n');
     });
 
     test('Delta simple', () async {
       final source = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('Plain text'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
+        ..compose(delta: Delta()..insert('Plain text'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
         ..formatText(6, 8, FormatAttribute.bold)
-        ..updateSelection(
-          const TextSelection(baseOffset: 4, extentOffset: 8),
-          ChangeSource.local,
-        );
+        ..updateSelection(const TextSelection(baseOffset: 4, extentOffset: 8), ChangeSource.local);
       await source.clipboardSelection(true);
       expect(source.pastePlainText, 'n te');
       expect(
@@ -227,21 +154,10 @@ void main() {
       );
       //
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('[]'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 1),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
       //
-      expect(
-        pasteUsingPlainOrDelta(controller, 'n te'),
-        true,
-        reason: 'Internal paste',
-      );
+      expect(pasteUsingPlainOrDelta(controller, 'n te'), true, reason: 'Internal paste');
       expect(controller.document.toPlainText(), '[n te]\n');
       expect(
         controller.document.toDelta(),
@@ -257,25 +173,14 @@ void main() {
       const blockAttribute = FormatAttribute.ol;
       const plainSelection = 'BC\nDEF\nGHI\nJK';
       final source = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('ABC\nDEF\nGHI\nJKL'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
+        ..compose(delta: Delta()..insert('ABC\nDEF\nGHI\nJKL'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
         ..formatText(1, 1, FormatAttribute.underline) // ABC with B underlined
         ..formatText(4, 0, blockAttribute) // 1. DEF with E in italic
         ..formatText(5, 1, FormatAttribute.italic)
         ..formatText(8, 0, blockAttribute) // 2. GHI with H as inline code
         ..formatText(9, 1, FormatAttribute.inlineCode)
-        ..formatText(
-          13,
-          1,
-          FormatAttribute.strikeThrough,
-        ) // JKL with K strikethrough
-        ..updateSelection(
-          const TextSelection(baseOffset: 1, extentOffset: 14),
-          ChangeSource.local,
-        );
+        ..formatText(13, 1, FormatAttribute.strikeThrough) // JKL with K strikethrough
+        ..updateSelection(const TextSelection(baseOffset: 1, extentOffset: 14), ChangeSource.local);
       //
       await source.clipboardSelection(true);
       expect(source.pastePlainText, plainSelection);
@@ -296,21 +201,10 @@ void main() {
       );
       //
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('[]'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 1),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
       //
-      expect(
-        pasteUsingPlainOrDelta(controller, plainSelection),
-        true,
-        reason: 'Internal paste',
-      );
+      expect(pasteUsingPlainOrDelta(controller, plainSelection), true, reason: 'Internal paste');
       expect(controller.document.toPlainText(), '[$plainSelection]\n');
       expect(
         controller.document.toDelta(),
@@ -336,16 +230,9 @@ void main() {
   group('clipboard with embeds', () {
     test('clipboardSelection captures embed in pastePlainText and pasteDelta', () async {
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('before'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
+        ..compose(delta: Delta()..insert('before'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
         ..replaceText(6, 0, BlockEmbed.formula('x^2 + y^2'), null)
-        ..updateSelection(
-          const TextSelection(baseOffset: 0, extentOffset: 8),
-          ChangeSource.local,
-        );
+        ..updateSelection(const TextSelection(baseOffset: 0, extentOffset: 8), ChangeSource.local);
 
       // The plain text representation of the selection contains the embed
       // object replacement character for the formula embed.
@@ -364,15 +251,8 @@ void main() {
       // concurrent paste would then see an empty clipboard. Now the plain
       // text is written to the clipboard before the caches are computed.
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('hello'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection(baseOffset: 0, extentOffset: 5),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('hello'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection(baseOffset: 0, extentOffset: 5), ChangeSource.local);
 
       await controller.clipboardSelection(true);
       // The cache should be populated synchronously with the clipboard write,
@@ -383,38 +263,20 @@ void main() {
 
     test('internal paste via pastePlainTextOrDelta preserves embeds', () async {
       final source = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('a'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
+        ..compose(delta: Delta()..insert('a'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
         ..replaceText(1, 0, BlockEmbed.formula('x^2'), null)
         ..replaceText(2, 0, 'b', null)
-        ..updateSelection(
-          const TextSelection(baseOffset: 0, extentOffset: 3),
-          ChangeSource.local,
-        );
+        ..updateSelection(const TextSelection(baseOffset: 0, extentOffset: 3), ChangeSource.local);
 
       await source.clipboardSelection(true);
       // pastePlainText should be "a\uFFFCb" (embed replaced by FFFC).
       expect(source.pastePlainText, 'a${Embed.kObjectReplacementCharacter}b');
 
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert('[]'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        )
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 1),
-          ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+        ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
 
-      expect(
-        pasteUsingPlainOrDelta(controller, source.pastePlainText),
-        true,
-        reason: 'Internal paste with embed should be handled',
-      );
+      expect(pasteUsingPlainOrDelta(controller, source.pastePlainText), true, reason: 'Internal paste with embed should be handled');
       // The resulting document should contain the embed (a formula node),
       // not a literal FFFC character in the text.
       final plain = controller.document.toPlainText();
@@ -425,15 +287,8 @@ void main() {
 
   group('pasteHtml', () {
     QuillController newController() => QuillController.basic()
-      ..compose(
-        delta: Delta()..insert('[]'),
-        textSelection: const TextSelection.collapsed(offset: 0),
-        source: ChangeSource.local,
-      )
-      ..updateSelection(
-        const TextSelection.collapsed(offset: 1),
-        ChangeSource.local,
-      );
+      ..compose(delta: Delta()..insert('[]'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local)
+      ..updateSelection(const TextSelection.collapsed(offset: 1), ChangeSource.local);
 
     setUp(() {
       ClipboardServiceProvider().setInstanceToDefault();
@@ -455,11 +310,7 @@ void main() {
       final controller = newController();
       expect(await controller.pasteHtml(), true);
       final delta = controller.document.toDelta();
-      expect(
-        delta.toList().any((op) => op.attributes?['bold'] == true),
-        true,
-        reason: 'bold attribute should be preserved from <b>',
-      );
+      expect(delta.toList().any((op) => op.attributes?['bold'] == true), true, reason: 'bold attribute should be preserved from <b>');
     });
 
     test('converts link HTML to a link attribute', () async {
@@ -479,11 +330,7 @@ void main() {
       final controller = newController();
       expect(await controller.pasteHtml(), true);
       final delta = controller.document.toDelta();
-      expect(
-        delta.toList().any((op) => op.data is Map),
-        false,
-        reason: 'media embeds are not supported in this fork',
-      );
+      expect(delta.toList().any((op) => op.data is Map), false, reason: 'media embeds are not supported in this fork');
       expect(controller.document.toPlainText(), contains('https://example.com/a.png'));
     });
 
@@ -492,18 +339,11 @@ void main() {
       final controller = newController();
       await controller.pasteHtml();
       final delta = controller.document.toDelta();
-      expect(
-        delta.toList().any((op) => op.data is Map),
-        false,
-        reason: 'table embeds must not leak into the document',
-      );
+      expect(delta.toList().any((op) => op.data is Map), false, reason: 'table embeds must not leak into the document');
     });
 
     test('markdown takes priority over html when both are present', () async {
-      ClipboardServiceProvider().instance = _MockClipboardService(
-        html: '<p><b>html bold</b></p>',
-        markdown: '**markdown bold**',
-      );
+      ClipboardServiceProvider().instance = _MockClipboardService(html: '<p><b>html bold</b></p>', markdown: '**markdown bold**');
       final controller = newController();
       expect(await controller.pasteMarkdown(), true);
       final plain = controller.document.toPlainText();

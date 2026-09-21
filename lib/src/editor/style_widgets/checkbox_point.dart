@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
 
 class QuillCheckboxPoint extends StatefulWidget {
-  const QuillCheckboxPoint({
-    required this.size,
-    required this.value,
-    required this.enabled,
-    required this.onChanged,
-    super.key,
-  });
+  const QuillCheckboxPoint({required this.size, required this.value, required this.enabled, required this.onChanged, super.key});
 
   final double size;
   final bool value;
@@ -42,13 +36,7 @@ class QuillCheckboxPointState extends State<QuillCheckboxPoint> {
           ),
           child: InkWell(
             onTap: widget.enabled ? () => widget.onChanged(!widget.value) : null,
-            child: widget.value
-                ? Icon(
-                    Icons.check,
-                    size: widget.size,
-                    color: theme.colorScheme.onPrimary,
-                  )
-                : null,
+            child: widget.value ? Icon(Icons.check, size: widget.size, color: theme.colorScheme.onPrimary) : null,
           ),
         ),
       ),

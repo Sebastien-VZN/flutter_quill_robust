@@ -70,12 +70,7 @@ abstract final class LinkValidator {
     'https://',
   ];
 
-  static bool validate(
-    String link, {
-    LinkValidationCallback? customValidateLink,
-    RegExp? legacyRegex,
-    List<String>? legacyAddationalLinkPrefixes,
-  }) {
+  static bool validate(String link, {LinkValidationCallback? customValidateLink, RegExp? legacyRegex, List<String>? legacyAddationalLinkPrefixes}) {
     if (link.trim().isEmpty) {
       return false;
     }
@@ -91,8 +86,6 @@ abstract final class LinkValidator {
       return true;
     }
     // Implemented for backward compatibility, clients should use validateLink instead.
-    return (linkPrefixes + (legacyAddationalLinkPrefixes ?? [])).any(
-      (prefix) => link.startsWith(prefix),
-    );
+    return (linkPrefixes + (legacyAddationalLinkPrefixes ?? [])).any((prefix) => link.startsWith(prefix));
   }
 }

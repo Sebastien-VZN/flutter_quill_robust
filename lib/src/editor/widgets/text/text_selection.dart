@@ -11,23 +11,14 @@ import 'package:flutter_quill/src/document/nodes/node.dart';
 import 'package:flutter_quill/src/editor/editor.dart';
 import 'package:flutter_quill/src/editor/widgets/text/magnifier.dart';
 
-TextSelection localSelection(
-  Node node,
-  TextSelection selection,
-  bool fromParent,
-) {
+TextSelection localSelection(Node node, TextSelection selection, bool fromParent) {
   final base = fromParent ? node.offset : node.documentOffset;
   if (!(base <= selection.end && selection.start <= base + node.length - 1)) {
-    quillDebugPrint(
-      'getNodeBoundary — base=$base out of selection range [${selection.start}, ${selection.end}] for node length=${node.length}',
-    );
+    quillDebugPrint('getNodeBoundary — base=$base out of selection range [${selection.start}, ${selection.end}] for node length=${node.length}');
   }
 
   final offset = fromParent ? node.offset : node.documentOffset;
-  return selection.copyWith(
-    baseOffset: math.max(selection.start - offset, 0),
-    extentOffset: math.min(selection.end - offset, node.length - 1),
-  );
+  return selection.copyWith(baseOffset: math.max(selection.start - offset, 0), extentOffset: math.min(selection.end - offset, node.length - 1));
 }
 
 /// The text position that a give selection handle manipulates. Dragging the
@@ -36,24 +27,12 @@ enum _TextSelectionHandlePosition { start, end }
 
 /// internal use, used to get drag direction information
 class DragTextSelection extends TextSelection {
-  const DragTextSelection({
-    super.affinity,
-    super.baseOffset = 0,
-    super.extentOffset = 0,
-    super.isDirectional,
-    this.first = true,
-  });
+  const DragTextSelection({super.affinity, super.baseOffset = 0, super.extentOffset = 0, super.isDirectional, this.first = true});
 
   final bool first;
 
   @override
-  DragTextSelection copyWith({
-    int? baseOffset,
-    int? extentOffset,
-    TextAffinity? affinity,
-    bool? isDirectional,
-    bool? first,
-  }) {
+  DragTextSelection copyWith({int? baseOffset, int? extentOffset, TextAffinity? affinity, bool? isDirectional, bool? first}) {
     return DragTextSelection(
       baseOffset: baseOffset ?? this.baseOffset,
       extentOffset: extentOffset ?? this.extentOffset,
@@ -227,9 +206,7 @@ class EditorTextSelectionOverlay {
   /// To hide the whole overlay, see [hide].
   void hideToolbar() {
     if (toolbar == null) {
-      quillDebugPrint(
-        'TextSelectionOverlay.hideToolbar — toolbar is already null, skipping',
-      );
+      quillDebugPrint('TextSelectionOverlay.hideToolbar — toolbar is already null, skipping');
       return;
     }
     dragOffsetNotifier?.removeListener(_dragOffsetListener);
@@ -240,9 +217,7 @@ class EditorTextSelectionOverlay {
   /// Shows the toolbar by inserting it into the [context]'s overlay.
   void showToolbar() {
     if (toolbar != null) {
-      quillDebugPrint(
-        'TextSelectionOverlay.showToolbar — toolbar already exists, skipping',
-      );
+      quillDebugPrint('TextSelectionOverlay.showToolbar — toolbar already exists, skipping');
       return;
     }
     if (contextMenuBuilder == null) return;
@@ -257,11 +232,7 @@ class EditorTextSelectionOverlay {
         return contextMenuBuilder!(context);
       },
     );
-    Overlay.of(
-      context,
-      rootOverlay: true,
-      debugRequiredFor: debugRequiredFor,
-    ).insert(toolbar!);
+    Overlay.of(context, rootOverlay: true, debugRequiredFor: debugRequiredFor).insert(toolbar!);
 
     // make sure handles are visible as well
     if (_handles == null) {
@@ -276,10 +247,7 @@ class EditorTextSelectionOverlay {
     }
   }
 
-  Widget _buildHandle(
-    BuildContext context,
-    _TextSelectionHandlePosition position,
-  ) {
+  Widget _buildHandle(BuildContext context, _TextSelectionHandlePosition position) {
     if (_selection.isCollapsed && position == _TextSelectionHandlePosition.end) {
       return const SizedBox.shrink();
     }
@@ -323,10 +291,7 @@ class EditorTextSelectionOverlay {
     }
   }
 
-  void _handleSelectionHandleChanged(
-    TextSelection? newSelection,
-    _TextSelectionHandlePosition position,
-  ) {
+  void _handleSelectionHandleChanged(TextSelection? newSelection, _TextSelectionHandlePosition position) {
     TextPosition textPosition;
     switch (position) {
       case _TextSelectionHandlePosition.start:
@@ -345,9 +310,7 @@ class EditorTextSelectionOverlay {
           )
         : null;
 
-    update(
-      value.copyWith(selection: currSelection, composing: TextRange.empty),
-    );
+    update(value.copyWith(selection: currSelection, composing: TextRange.empty));
 
     selectionDelegate
       ..userUpdateTextEditingValue(value, SelectionChangedCause.drag)
@@ -382,25 +345,15 @@ class EditorTextSelectionOverlay {
   /// Builds the handles by inserting them into the [context]'s overlay.
   void showHandles() {
     if (_handles != null) {
-      quillDebugPrint(
-        'TextSelectionOverlay.showHandles — handles already exist, skipping',
-      );
+      quillDebugPrint('TextSelectionOverlay.showHandles — handles already exist, skipping');
       return;
     }
     _handles = <OverlayEntry>[
-      OverlayEntry(
-        builder: (context) => _buildHandle(context, _TextSelectionHandlePosition.start),
-      ),
-      OverlayEntry(
-        builder: (context) => _buildHandle(context, _TextSelectionHandlePosition.end),
-      ),
+      OverlayEntry(builder: (context) => _buildHandle(context, _TextSelectionHandlePosition.start)),
+      OverlayEntry(builder: (context) => _buildHandle(context, _TextSelectionHandlePosition.end)),
     ];
 
-    Overlay.of(
-      context,
-      rootOverlay: true,
-      debugRequiredFor: debugRequiredFor,
-    ).insertAll(_handles!);
+    Overlay.of(context, rootOverlay: true, debugRequiredFor: debugRequiredFor).insertAll(_handles!);
   }
 
   /// Causes the overlay to update its rendering.
@@ -459,10 +412,7 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
   void initState() {
     super.initState();
 
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 150),
-      vsync: this,
-    );
+    _controller = AnimationController(duration: const Duration(milliseconds: 150), vsync: this);
 
     _handleVisibilityChanged();
     widget._visibility.addListener(_handleVisibilityChanged);
@@ -505,9 +455,7 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
 
   void _handleDragUpdate(DragUpdateDetails details) {
     widget.dragOffsetNotifier?.value = details.globalPosition;
-    final position = widget.renderObject.getPositionForOffset(
-      details.globalPosition,
-    );
+    final position = widget.renderObject.getPositionForOffset(details.globalPosition);
     if (widget.selection.isCollapsed) {
       widget.onSelectionHandleChanged(TextSelection.fromPosition(position));
       return;
@@ -547,25 +495,15 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
     switch (widget.position) {
       case _TextSelectionHandlePosition.start:
         layerLink = widget.startHandleLayerLink;
-        type = _chooseType(
-          widget.renderObject.textDirection,
-          TextSelectionHandleType.left,
-          TextSelectionHandleType.right,
-        );
+        type = _chooseType(widget.renderObject.textDirection, TextSelectionHandleType.left, TextSelectionHandleType.right);
       case _TextSelectionHandlePosition.end:
         // For collapsed selections, we shouldn't be building the [end] handle.
         if (widget.selection.isCollapsed) {
-          quillDebugPrint(
-            '_TextSelectionHandleOverlay — selection is collapsed, skipping end handle',
-          );
+          quillDebugPrint('_TextSelectionHandleOverlay — selection is collapsed, skipping end handle');
           return const SizedBox.shrink();
         }
         layerLink = widget.endHandleLayerLink;
-        type = _chooseType(
-          widget.renderObject.textDirection,
-          TextSelectionHandleType.right,
-          TextSelectionHandleType.left,
-        );
+        type = _chooseType(widget.renderObject.textDirection, TextSelectionHandleType.right, TextSelectionHandleType.left);
     }
 
     // This logic doesn't work for TextStyle.height larger 1.
@@ -576,26 +514,13 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
     // preferredLineHeight / style.height
     final textPosition = widget.position == _TextSelectionHandlePosition.start ? widget.selection.base : widget.selection.extent;
     final lineHeight = widget.renderObject.preferredLineHeight(textPosition);
-    final handleAnchor = widget.selectionControls.getHandleAnchor(
-      type!,
-      lineHeight,
-    );
+    final handleAnchor = widget.selectionControls.getHandleAnchor(type!, lineHeight);
     final handleSize = widget.selectionControls.getHandleSize(lineHeight);
 
-    final handleRect = Rect.fromLTWH(
-      -handleAnchor.dx,
-      -handleAnchor.dy,
-      handleSize.width,
-      handleSize.height,
-    );
+    final handleRect = Rect.fromLTWH(-handleAnchor.dx, -handleAnchor.dy, handleSize.width, handleSize.height);
 
     // Make sure the GestureDetector is big enough to be easily interactive.
-    final interactiveRect = handleRect.expandToInclude(
-      Rect.fromCircle(
-        center: handleRect.center,
-        radius: kMinInteractiveDimension / 2,
-      ),
-    );
+    final interactiveRect = handleRect.expandToInclude(Rect.fromCircle(center: handleRect.center, radius: kMinInteractiveDimension / 2));
     final padding = RelativeRect.fromLTRB(
       math.max((interactiveRect.width - handleRect.width) / 2, 0),
       math.max((interactiveRect.height - handleRect.height) / 2, 0),
@@ -621,17 +546,8 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
             onPanEnd: _handleDragEnd,
             onTap: _handleTap,
             child: Padding(
-              padding: EdgeInsets.only(
-                left: padding.left,
-                top: padding.top,
-                right: padding.right,
-                bottom: padding.bottom,
-              ),
-              child: widget.selectionControls.buildHandle(
-                context,
-                type,
-                lineHeight,
-              ),
+              padding: EdgeInsets.only(left: padding.left, top: padding.top, right: padding.right, bottom: padding.bottom),
+              child: widget.selectionControls.buildHandle(context, type, lineHeight),
             ),
           ),
         ),
@@ -639,11 +555,7 @@ class _TextSelectionHandleOverlayState extends State<_TextSelectionHandleOverlay
     );
   }
 
-  TextSelectionHandleType? _chooseType(
-    TextDirection textDirection,
-    TextSelectionHandleType ltrType,
-    TextSelectionHandleType rtlType,
-  ) {
+  TextSelectionHandleType? _chooseType(TextDirection textDirection, TextSelectionHandleType ltrType, TextSelectionHandleType rtlType) {
     if (widget.selection.isCollapsed) return TextSelectionHandleType.collapsed;
 
     switch (textDirection) {
@@ -898,9 +810,7 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
 
   void _handleDragStart(DragStartDetails details) {
     if (_lastDragStartDetails != null) {
-      quillDebugPrint(
-        '_TextSelectionGestureDetectorState._handleDragStart — last drag start details not null, overwriting',
-      );
+      quillDebugPrint('_TextSelectionGestureDetectorState._handleDragStart — last drag start details not null, overwriting');
     }
     _lastDragStartDetails = details;
     widget.dragOffsetNotifier?.value = details.globalPosition;
@@ -909,10 +819,7 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
 
   void _handleDragUpdate(DragUpdateDetails details) {
     _lastDragUpdateDetails = details;
-    _dragUpdateThrottleTimer ??= Timer(
-      const Duration(milliseconds: 50),
-      _handleDragUpdateThrottled,
-    );
+    _dragUpdateThrottleTimer ??= Timer(const Duration(milliseconds: 50), _handleDragUpdateThrottled);
   }
 
   /// Drag updates are being throttled to avoid excessive text layouts in text
@@ -923,15 +830,11 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
   /// immediately. See [_handleDragEnd].
   void _handleDragUpdateThrottled() {
     if (_lastDragStartDetails == null) {
-      quillDebugPrint(
-        '_TextSelectionGestureDetectorState._handleDragUpdateThrottled — last drag start details is null, skipping',
-      );
+      quillDebugPrint('_TextSelectionGestureDetectorState._handleDragUpdateThrottled — last drag start details is null, skipping');
       return;
     }
     if (_lastDragUpdateDetails == null) {
-      quillDebugPrint(
-        '_TextSelectionGestureDetectorState._handleDragUpdateThrottled — last drag update details is null, skipping',
-      );
+      quillDebugPrint('_TextSelectionGestureDetectorState._handleDragUpdateThrottled — last drag update details is null, skipping');
       return;
     }
 
@@ -945,9 +848,7 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
 
   void _handleDragEnd(DragEndDetails details) {
     if (_lastDragStartDetails == null) {
-      quillDebugPrint(
-        '_TextSelectionGestureDetectorState._handleDragEnd — last drag start details is null, skipping',
-      );
+      quillDebugPrint('_TextSelectionGestureDetectorState._handleDragEnd — last drag start details is null, skipping');
       return;
     }
     if (_dragUpdateThrottleTimer != null) {
@@ -1035,10 +936,7 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
 
     if (widget.onSingleLongTapStart != null || widget.onSingleLongTapMoveUpdate != null || widget.onSingleLongTapEnd != null) {
       gestures[LongPressGestureRecognizer] = GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
-        () => LongPressGestureRecognizer(
-          debugOwner: this,
-          supportedDevices: <PointerDeviceKind>{PointerDeviceKind.touch},
-        ),
+        () => LongPressGestureRecognizer(debugOwner: this, supportedDevices: <PointerDeviceKind>{PointerDeviceKind.touch}),
         (instance) {
           instance
             ..onLongPressStart = _handleLongPressStart
@@ -1050,10 +948,7 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
 
     if (widget.onDragSelectionStart != null || widget.onDragSelectionUpdate != null || widget.onDragSelectionEnd != null) {
       gestures[HorizontalDragGestureRecognizer] = GestureRecognizerFactoryWithHandlers<HorizontalDragGestureRecognizer>(
-        () => HorizontalDragGestureRecognizer(
-          debugOwner: this,
-          supportedDevices: <PointerDeviceKind>{PointerDeviceKind.mouse},
-        ),
+        () => HorizontalDragGestureRecognizer(debugOwner: this, supportedDevices: <PointerDeviceKind>{PointerDeviceKind.mouse}),
         (instance) {
           // Text selection should start from the position of the first pointer
           // down event.
@@ -1083,12 +978,7 @@ class _EditorTextSelectionGestureDetectorState extends State<EditorTextSelection
       behavior: widget.behavior,
       child: (widget.quillMagnifierBuilder == null)
           ? widget.child
-          : Stack(
-              children: [
-                widget.child,
-                if (_magnifierPosition != null) widget.quillMagnifierBuilder!(_magnifierPosition!),
-              ],
-            ),
+          : Stack(children: [widget.child, if (_magnifierPosition != null) widget.quillMagnifierBuilder!(_magnifierPosition!)]),
     );
   }
 }

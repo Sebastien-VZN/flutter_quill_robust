@@ -17,11 +17,7 @@ void main() {
 
   final failureCodes = <int>[];
   for (final batch in chunkFormatBatches(files)) {
-    final result = Process.runSync(
-      'dart',
-      ['format', '-l', '150', '--set-exit-if-changed', ...batch],
-      runInShell: true,
-    );
+    final result = Process.runSync('dart', ['format', '-l', '150', '--set-exit-if-changed', ...batch], runInShell: true);
     stdout.write(result.stdout);
     stderr.write(result.stderr);
     if (result.exitCode != 0) failureCodes.add(result.exitCode);

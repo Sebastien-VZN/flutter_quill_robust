@@ -66,10 +66,7 @@ class EditorTextSelectionGestureDetectorBuilder {
   /// Creates a [EditorTextSelectionGestureDetectorBuilder].
   ///
   /// The [delegate] must not be null.
-  EditorTextSelectionGestureDetectorBuilder({
-    required this.delegate,
-    this.detectWordBoundary = true,
-  });
+  EditorTextSelectionGestureDetectorBuilder({required this.delegate, this.detectWordBoundary = true});
 
   /// The delegate for this [EditorTextSelectionGestureDetectorBuilder].
   ///
@@ -149,18 +146,12 @@ class EditorTextSelectionGestureDetectorBuilder {
   @protected
   void onForcePressStart(ForcePressDetails details) {
     if (!delegate.forcePressEnabled) {
-      quillDebugPrint(
-        'EditorTextSelectionGestureDetectorState.onForcePressStart — forcePressEnabled is false, aborting',
-      );
+      quillDebugPrint('EditorTextSelectionGestureDetectorState.onForcePressStart — forcePressEnabled is false, aborting');
       return;
     }
     shouldShowSelectionToolbar = true;
     if (delegate.selectionEnabled) {
-      renderEditor!.selectWordsInRange(
-        details.globalPosition,
-        null,
-        SelectionChangedCause.forcePress,
-      );
+      renderEditor!.selectWordsInRange(details.globalPosition, null, SelectionChangedCause.forcePress);
     }
   }
 
@@ -178,16 +169,10 @@ class EditorTextSelectionGestureDetectorBuilder {
   @protected
   void onForcePressEnd(ForcePressDetails details) {
     if (!delegate.forcePressEnabled) {
-      quillDebugPrint(
-        'EditorTextSelectionGestureDetectorState.onForcePressEnd — forcePressEnabled is false, aborting',
-      );
+      quillDebugPrint('EditorTextSelectionGestureDetectorState.onForcePressEnd — forcePressEnabled is false, aborting');
       return;
     }
-    renderEditor!.selectWordsInRange(
-      details.globalPosition,
-      null,
-      SelectionChangedCause.forcePress,
-    );
+    renderEditor!.selectWordsInRange(details.globalPosition, null, SelectionChangedCause.forcePress);
     if (checkSelectionToolbarShouldShow(isAdditionalAction: false)) {
       editor!.showToolbar();
     }
@@ -245,10 +230,7 @@ class EditorTextSelectionGestureDetectorBuilder {
   @protected
   void onSingleLongTapStart(LongPressStartDetails details) {
     if (delegate.selectionEnabled) {
-      renderEditor!.selectPositionAt(
-        from: details.globalPosition,
-        cause: SelectionChangedCause.longPress,
-      );
+      renderEditor!.selectPositionAt(from: details.globalPosition, cause: SelectionChangedCause.longPress);
     }
   }
 
@@ -264,10 +246,7 @@ class EditorTextSelectionGestureDetectorBuilder {
   @protected
   void onSingleLongTapMoveUpdate(LongPressMoveUpdateDetails details) {
     if (delegate.selectionEnabled) {
-      renderEditor!.selectPositionAt(
-        from: details.globalPosition,
-        cause: SelectionChangedCause.longPress,
-      );
+      renderEditor!.selectPositionAt(from: details.globalPosition, cause: SelectionChangedCause.longPress);
     }
   }
 
@@ -340,10 +319,7 @@ class EditorTextSelectionGestureDetectorBuilder {
     //DragStartDetails startDetails,
     DragUpdateDetails updateDetails,
   ) {
-    renderEditor!.extendSelection(
-      updateDetails.globalPosition,
-      cause: SelectionChangedCause.drag,
-    );
+    renderEditor!.extendSelection(updateDetails.globalPosition, cause: SelectionChangedCause.drag);
   }
 
   /// Handler for [EditorTextSelectionGestureDetector.onDragSelectionEnd].

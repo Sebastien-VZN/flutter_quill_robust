@@ -7,11 +7,7 @@ import 'package:flutter/material.dart';
 /// The arrow indicators are automatically hidden if the list is not
 /// scrollable in the direction of the respective arrow.
 class QuillToolbarArrowIndicatedButtonList extends StatefulWidget {
-  const QuillToolbarArrowIndicatedButtonList({
-    required this.axis,
-    required this.buttons,
-    super.key,
-  });
+  const QuillToolbarArrowIndicatedButtonList({required this.axis, required this.buttons, super.key});
 
   final Axis axis;
   final List<Widget> buttons;
@@ -42,11 +38,7 @@ class QuillToolbarArrowIndicatedButtonListState extends State<QuillToolbarArrowI
 
   @override
   Widget build(BuildContext context) {
-    final children = <Widget>[
-      _buildBackwardArrow(),
-      _buildScrollableList(),
-      _buildForwardArrow(),
-    ];
+    final children = <Widget>[_buildBackwardArrow(), _buildScrollableList(), _buildForwardArrow()];
 
     return widget.axis == Axis.horizontal ? Row(children: children) : Column(children: children);
   }
@@ -106,14 +98,8 @@ class QuillToolbarArrowIndicatedButtonListState extends State<QuillToolbarArrowI
             SliverFillRemaining(
               hasScrollBody: false,
               child: widget.axis == Axis.horizontal
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: widget.buttons,
-                    )
-                  : Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: widget.buttons,
-                    ),
+                  ? Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: widget.buttons)
+                  : Column(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: widget.buttons),
             ),
           ],
         ),

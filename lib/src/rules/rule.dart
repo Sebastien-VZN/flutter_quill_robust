@@ -13,34 +13,16 @@ enum RuleType { insert, delete, format }
 abstract class Rule {
   const Rule();
 
-  Delta? apply(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? apply(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     validateArgs(len, data, attribute);
-    return applyRule(
-      document,
-      index,
-      len: len,
-      data: data,
-      attribute: attribute,
-    );
+    return applyRule(document, index, len: len, data: data, attribute: attribute);
   }
 
   void validateArgs(int? len, Object? data, FormatAttribute? attribute);
 
   /// Applies heuristic rule to an operation on a [document] and returns
   /// resulting [Delta].
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  });
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute});
 
   RuleType get type;
 }
@@ -74,27 +56,14 @@ class Rules {
   List<Rule> get customRules => _customRules;
   set customRules(List<Rule> customRules) => _customRules;
 
-  Delta apply(
-    RuleType ruleType,
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta apply(RuleType ruleType, Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     for (final rule in _customRules + _rules) {
       if (rule.type != ruleType) {
         continue;
       }
       try {
         quillDebugPrint("[RULE-APPLY] essai rule=${rule.runtimeType} type=$ruleType index=$index len=$len data=$data");
-        final result = rule.apply(
-          document,
-          index,
-          len: len,
-          data: data,
-          attribute: attribute,
-        );
+        final result = rule.apply(document, index, len: len, data: data, attribute: attribute);
         if (result != null) {
           quillDebugPrint("[RULE-RESULT] rule=${rule.runtimeType} a retourné delta ops=${result.length}");
           return result..trim();
@@ -107,8 +76,6 @@ class Rules {
       }
     }
     quillDebugPrint("[RULE-NONE] aucune rule n'a matché pour type=$ruleType");
-    throw FormatException(
-      'Apply delta rules failed. No matching rule found for type: $ruleType',
-    );
+    throw FormatException('Apply delta rules failed. No matching rule found for type: $ruleType');
   }
 }

@@ -2,18 +2,12 @@ import 'package:flutter/material.dart';
 
 @immutable
 class QuillIconTheme {
-  const QuillIconTheme({
-    this.iconButtonSelectedData,
-    this.iconButtonUnselectedData,
-  });
+  const QuillIconTheme({this.iconButtonSelectedData, this.iconButtonUnselectedData});
 
   final IconButtonData? iconButtonUnselectedData;
   final IconButtonData? iconButtonSelectedData;
 
-  QuillIconTheme copyWith({
-    IconButtonData? iconButtonUnselectedData,
-    IconButtonData? iconButtonSelectedData,
-  }) {
+  QuillIconTheme copyWith({IconButtonData? iconButtonUnselectedData, IconButtonData? iconButtonSelectedData}) {
     return QuillIconTheme(
       iconButtonUnselectedData: iconButtonUnselectedData ?? this.iconButtonUnselectedData,
       iconButtonSelectedData: iconButtonSelectedData ?? this.iconButtonSelectedData,

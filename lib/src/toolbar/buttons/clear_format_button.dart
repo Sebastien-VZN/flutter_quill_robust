@@ -31,10 +31,7 @@ class QuillToolbarClearFormatButton
   Widget buildButton(BuildContext context) {
     return QuillToolbarIconButton(
       tooltip: tooltip(context),
-      icon: Icon(
-        iconData(context),
-        size: iconSize(context) * iconButtonFactor(context),
-      ),
+      icon: Icon(iconData(context), size: iconSize(context) * iconButtonFactor(context)),
       isSelected: false,
       onPressed: _sharedOnPressed,
       afterPressed: afterButtonPressed(context),

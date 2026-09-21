@@ -4,11 +4,7 @@ import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart';
 
 class QuillToolbarSelectHeaderStyleButtonsExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarSelectHeaderStyleButtonsExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarSelectHeaderStyleButtonsExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 class QuillToolbarSelectHeaderStyleButtonsOptions

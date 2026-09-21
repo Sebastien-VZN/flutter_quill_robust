@@ -56,10 +56,7 @@ abstract base class QuillContainer<T extends Node?> extends Node {
   /// it from its previous parent before adding it to this container.
   void add(T node) {
     if (node?.parent != null) {
-      developer.log(
-        "QuillContainer.add: node already has a parent — detaching first.",
-        name: "quill.container",
-      );
+      developer.log("QuillContainer.add: node already has a parent — detaching first.", name: "quill.container");
       node?.unlink();
     }
     node?.parent = this;
@@ -73,10 +70,7 @@ abstract base class QuillContainer<T extends Node?> extends Node {
   /// it from its previous parent before adding it to this container.
   void addFirst(T node) {
     if (node?.parent != null) {
-      developer.log(
-        "QuillContainer.addFirst: node already has a parent — detaching first.",
-        name: "quill.container",
-      );
+      developer.log("QuillContainer.addFirst: node already has a parent — detaching first.", name: "quill.container");
       node?.unlink();
     }
     node?.parent = this;
@@ -90,10 +84,7 @@ abstract base class QuillContainer<T extends Node?> extends Node {
   /// and returns without modifying the children list.
   void remove(T node) {
     if (node?.parent != this) {
-      developer.log(
-        "QuillContainer.remove: node does not belong to this container — skipping.",
-        name: "quill.container",
-      );
+      developer.log("QuillContainer.remove: node does not belong to this container — skipping.", name: "quill.container");
       return;
     }
     node?.parent = null;
@@ -144,10 +135,8 @@ abstract base class QuillContainer<T extends Node?> extends Node {
   }
 
   @override
-  String toPlainText([
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  ]) => children.map((e) => e.toPlainText(embedBuilders, unknownEmbedBuilder)).join();
+  String toPlainText([Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder]) =>
+      children.map((e) => e.toPlainText(embedBuilders, unknownEmbedBuilder)).join();
 
   @override
   int get length {
@@ -174,10 +163,7 @@ abstract base class QuillContainer<T extends Node?> extends Node {
     quillDebugPrint("[CONT-INSERT-IN] index=$index length=$length data=$data");
     if (index < 0 || index > length) {
       quillDebugPrint("[CONT-INSERT-GUARD] BLOQUÉ — index=$index hors [0,$length]");
-      developer.log(
-        "QuillContainer.insert: index $index out of bounds (length=$length) — skipping.",
-        name: "quill.container",
-      );
+      developer.log("QuillContainer.insert: index $index out of bounds (length=$length) — skipping.", name: "quill.container");
       return;
     }
 
@@ -204,10 +190,7 @@ abstract base class QuillContainer<T extends Node?> extends Node {
   @override
   void retain(int index, int? len, Style? style) {
     if (isEmpty) {
-      developer.log(
-        "QuillContainer.retain: container is empty — skipping.",
-        name: "quill.container",
-      );
+      developer.log("QuillContainer.retain: container is empty — skipping.", name: "quill.container");
       return;
     }
     final child = queryChild(index, false);
@@ -221,10 +204,7 @@ abstract base class QuillContainer<T extends Node?> extends Node {
   @override
   void delete(int index, int? len) {
     if (isEmpty) {
-      developer.log(
-        "QuillContainer.delete: container is empty — skipping.",
-        name: "quill.container",
-      );
+      developer.log("QuillContainer.delete: container is empty — skipping.", name: "quill.container");
       return;
     }
     final child = queryChild(index, false);

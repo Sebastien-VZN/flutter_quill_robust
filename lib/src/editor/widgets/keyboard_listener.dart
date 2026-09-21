@@ -40,9 +40,7 @@ class QuillKeyboardListenerState extends State<QuillKeyboardListener> {
   final QuillPressedKeys _pressedKeys = QuillPressedKeys();
 
   bool _keyEvent(KeyEvent event) {
-    _pressedKeys._updatePressedKeys(
-      HardwareKeyboard.instance.logicalKeysPressed,
-    );
+    _pressedKeys._updatePressedKeys(HardwareKeyboard.instance.logicalKeysPressed);
     return false;
   }
 
@@ -50,9 +48,7 @@ class QuillKeyboardListenerState extends State<QuillKeyboardListener> {
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(_keyEvent);
-    _pressedKeys._updatePressedKeys(
-      HardwareKeyboard.instance.logicalKeysPressed,
-    );
+    _pressedKeys._updatePressedKeys(HardwareKeyboard.instance.logicalKeysPressed);
   }
 
   @override
@@ -64,18 +60,12 @@ class QuillKeyboardListenerState extends State<QuillKeyboardListener> {
 
   @override
   Widget build(BuildContext context) {
-    return _QuillPressedKeysAccess(
-      pressedKeys: _pressedKeys,
-      child: widget.child,
-    );
+    return _QuillPressedKeysAccess(pressedKeys: _pressedKeys, child: widget.child);
   }
 }
 
 class _QuillPressedKeysAccess extends InheritedWidget {
-  const _QuillPressedKeysAccess({
-    required this.pressedKeys,
-    required super.child,
-  });
+  const _QuillPressedKeysAccess({required this.pressedKeys, required super.child});
 
   final QuillPressedKeys pressedKeys;
 

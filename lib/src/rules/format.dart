@@ -19,14 +19,10 @@ abstract class FormatRule extends Rule {
       quillDebugPrint('FormatRule.validateArgs — len is null, expected non-null');
     }
     if (data != null) {
-      quillDebugPrint(
-        'FormatRule.validateArgs — data is non-null, expected null: $data',
-      );
+      quillDebugPrint('FormatRule.validateArgs — data is non-null, expected null: $data');
     }
     if (attribute == null) {
-      quillDebugPrint(
-        'FormatRule.validateArgs — attribute is null, expected non-null',
-      );
+      quillDebugPrint('FormatRule.validateArgs — attribute is null, expected non-null');
     }
   }
 }
@@ -38,13 +34,7 @@ class ResolveLineFormatRule extends FormatRule {
   const ResolveLineFormatRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (attribute!.scope != FormatScope.block) {
       return null;
     }
@@ -82,12 +72,7 @@ class ResolveLineFormatRule extends FormatRule {
     return result;
   }
 
-  Delta _applyAttribute(
-    String text,
-    Operation op,
-    FormatAttribute attribute, {
-    bool firstOnly = false,
-  }) {
+  Delta _applyAttribute(String text, Operation op, FormatAttribute attribute, {bool firstOnly = false}) {
     final result = Delta();
     var offset = 0;
     var lf = text.indexOf('\n');
@@ -110,19 +95,14 @@ class ResolveLineFormatRule extends FormatRule {
     return result;
   }
 
-  Iterable<MapEntry<String, dynamic>> _getRemovedBlocks(
-    FormatAttribute attribute,
-    Operation op,
-  ) {
+  Iterable<MapEntry<String, dynamic>> _getRemovedBlocks(FormatAttribute attribute, Operation op) {
     // Enforce Block Format exclusivity by rule
     if (!FormatAttribute.exclusiveBlockKeys.contains(attribute.key)) {
       return <MapEntry<String, dynamic>>[];
     }
 
     return op.attributes?.keys
-            .where(
-              (key) => FormatAttribute.exclusiveBlockKeys.contains(key) && attribute.key != key && attribute.value != null,
-            )
+            .where((key) => FormatAttribute.exclusiveBlockKeys.contains(key) && attribute.key != key && attribute.value != null)
             .map((key) => MapEntry<String, dynamic>(key, null)) ??
         [];
   }
@@ -134,13 +114,7 @@ class FormatLinkAtCaretPositionRule extends FormatRule {
   const FormatLinkAtCaretPositionRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (attribute!.key != FormatAttribute.link.key || len! > 0) {
       return null;
     }
@@ -176,13 +150,7 @@ class ResolveInlineFormatRule extends FormatRule {
   const ResolveInlineFormatRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (attribute!.scope != FormatScope.inline) {
       return null;
     }
@@ -222,21 +190,13 @@ class ResolveImageFormatRule extends FormatRule {
   const ResolveImageFormatRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (attribute == null || attribute.key != FormatAttribute.style.key) {
       return null;
     }
 
     if (len != 1 || data != null) {
-      quillDebugPrint(
-        'FormatRule.applyRule — unexpected args (len=$len, data=$data), expected len=1 and data=null',
-      );
+      quillDebugPrint('FormatRule.applyRule — unexpected args (len=$len, data=$data), expected len=1 and data=null');
       return null;
     }
 

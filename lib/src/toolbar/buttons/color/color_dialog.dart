@@ -37,14 +37,10 @@ class ColorPickerDialogState extends State<ColorPickerDialog> {
     super.initState();
     if (widget.isToggledColor) {
       selectedColor = widget.isBackground
-          ? hexToColor(
-              widget.selectionStyle.attributes['background']?.stringValue,
-            )
+          ? hexToColor(widget.selectionStyle.attributes['background']?.stringValue)
           : hexToColor(widget.selectionStyle.attributes['color']?.stringValue);
     }
-    hexController = TextEditingController(
-      text: color_picker.colorToHex(selectedColor),
-    );
+    hexController = TextEditingController(text: color_picker.colorToHex(selectedColor));
   }
 
   @override
@@ -125,10 +121,7 @@ class ColorPickerDialogState extends State<ColorPickerDialog> {
                           selectedColor = hexToColor(value);
                           colorBoxSetState(() {});
                         },
-                        decoration: InputDecoration(
-                          labelText: context.loc.hex,
-                          border: const OutlineInputBorder(),
-                        ),
+                        decoration: InputDecoration(labelText: context.loc.hex, border: const OutlineInputBorder()),
                       ),
                     ),
                     const SizedBox(width: 10),

@@ -10,9 +10,7 @@ typedef SpaceShortcutEventHandler = bool Function(QuillText node, QuillControlle
 class SpaceShortcutEvent {
   SpaceShortcutEvent({required this.character, required this.handler}) {
     if (character == '\n' || character.trim().isEmpty) {
-      quillDebugPrint(
-        'SpaceShortcutEvent — character cannot be empty, a whitespace or a new line.',
-      );
+      quillDebugPrint('SpaceShortcutEvent — character cannot be empty, a whitespace or a new line.');
     }
   }
 
@@ -23,14 +21,8 @@ class SpaceShortcutEvent {
     return handler(node, controller);
   }
 
-  SpaceShortcutEvent copyWith({
-    String? character,
-    SpaceShortcutEventHandler? handler,
-  }) {
-    return SpaceShortcutEvent(
-      character: character ?? this.character,
-      handler: handler ?? this.handler,
-    );
+  SpaceShortcutEvent copyWith({String? character, SpaceShortcutEventHandler? handler}) {
+    return SpaceShortcutEvent(character: character ?? this.character, handler: handler ?? this.handler);
   }
 
   @override

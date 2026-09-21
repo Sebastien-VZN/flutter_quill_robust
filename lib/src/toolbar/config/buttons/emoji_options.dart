@@ -1,11 +1,7 @@
 import 'package:flutter_quill/flutter_quill.dart';
 
 class QuillToolbarEmojiButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarEmojiButtonExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarEmojiButtonExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 class QuillToolbarEmojiButtonOptions extends QuillToolbarBaseButtonOptions<QuillToolbarEmojiButtonOptions, QuillToolbarEmojiButtonExtraOptions> {

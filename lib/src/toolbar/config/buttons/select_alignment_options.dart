@@ -4,11 +4,7 @@ import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/toolbar/config/base_button_options.dart';
 
 class QuillToolbarSelectAlignmentButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarSelectAlignmentButtonExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarSelectAlignmentButtonExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 class QuillToolbarSelectAlignmentButtonOptions

@@ -28,11 +28,7 @@ void main() {
     final resolvedFocusNode = focusNode ?? FocusNode();
     await tester.pumpWidget(
       QuillTestApp.withScaffold(
-        QuillEditor.basic(
-          controller: resolvedController,
-          focusNode: resolvedFocusNode,
-          scrollController: scrollController ?? ScrollController(),
-        ),
+        QuillEditor.basic(controller: resolvedController, focusNode: resolvedFocusNode, scrollController: scrollController ?? ScrollController()),
       ),
     );
     await tester.pump();
@@ -47,12 +43,7 @@ void main() {
   /// remote value lags behind. We therefore first push the current document
   /// state, then pump once so the editor can sync, and only then send the
   /// delta updates one keystroke at a time.
-  Future<void> typeViaIme(
-    WidgetTester tester,
-    QuillController controller,
-    String text, {
-    int startOffset = 0,
-  }) async {
+  Future<void> typeViaIme(WidgetTester tester, QuillController controller, String text, {int startOffset = 0}) async {
     var current = controller.document.toPlainText();
     var caret = startOffset;
 
@@ -90,35 +81,20 @@ void main() {
 
       await typeViaIme(tester, controller, 'abcde');
 
-      expect(
-        controller.document.toPlainText(),
-        'abcde\n',
-        reason: 'all 5 characters must be inserted in order, none lost',
-      );
-      expect(
-        controller.selection,
-        const TextSelection.collapsed(offset: 5),
-        reason: 'caret must follow the typed text',
-      );
+      expect(controller.document.toPlainText(), 'abcde\n', reason: 'all 5 characters must be inserted in order, none lost');
+      expect(controller.selection, const TextSelection.collapsed(offset: 5), reason: 'caret must follow the typed text');
     });
 
     testWidgets('insertion at caret in start, middle and end of a line', (tester) async {
       final controller = buildController()
-        ..compose(
-          delta: Delta()..insert('abc\n'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('abc\n'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local);
       await pumpEditor(tester, controller: controller);
 
       await tester.tap(find.byType(QuillEditor));
       await tester.pump();
 
       Future<void> insertAtCaret(String char, int caret) async {
-        controller.updateSelection(
-          TextSelection.collapsed(offset: caret),
-          ChangeSource.local,
-        );
+        controller.updateSelection(TextSelection.collapsed(offset: caret), ChangeSource.local);
         // Let the editor push the updated value back to the IME so that
         // `_lastKnownRemoteTextEditingValue` is in sync before our next
         // fake IME keystroke.
@@ -145,40 +121,23 @@ void main() {
 
     testWidgets('backspace deletes the character before the caret', (tester) async {
       final controller = buildController()
-        ..compose(
-          delta: Delta()..insert('abc\n'),
-          textSelection: const TextSelection.collapsed(offset: 3),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('abc\n'), textSelection: const TextSelection.collapsed(offset: 3), source: ChangeSource.local);
       await pumpEditor(tester, controller: controller);
 
       await tester.tap(find.byType(QuillEditor));
       await tester.pump();
 
       // Simulate backspace: remove the char before caret (offset 3 -> 2).
-      tester.testTextInput.updateEditingValue(
-        const TextEditingValue(
-          text: 'ac\n',
-          selection: TextSelection.collapsed(offset: 2),
-        ),
-      );
+      tester.testTextInput.updateEditingValue(const TextEditingValue(text: 'ac\n', selection: TextSelection.collapsed(offset: 2)));
       await tester.pump();
 
-      expect(
-        controller.document.toPlainText(),
-        'ac\n',
-        reason: 'backspace must delete the character before the caret',
-      );
+      expect(controller.document.toPlainText(), 'ac\n', reason: 'backspace must delete the character before the caret');
       expect(controller.selection, const TextSelection.collapsed(offset: 2));
     });
 
     testWidgets('selection-only IME update does not modify the document', (tester) async {
       final controller = buildController()
-        ..compose(
-          delta: Delta()..insert('abc\n'),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('abc\n'), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local);
       await pumpEditor(tester, controller: controller);
 
       await tester.tap(find.byType(QuillEditor));
@@ -188,28 +147,15 @@ void main() {
       // Simulate the platform IME sending a selection-only update (same text,
       // caret moved): the diff between old/new EditingValue is empty so no
       // replaceText should be issued.
-      tester.testTextInput.updateEditingValue(
-        TextEditingValue(
-          text: before,
-          selection: const TextSelection.collapsed(offset: 2),
-        ),
-      );
+      tester.testTextInput.updateEditingValue(TextEditingValue(text: before, selection: const TextSelection.collapsed(offset: 2)));
       await tester.pump();
 
-      expect(
-        controller.document.toPlainText(),
-        before,
-        reason: 'selection-only update must not alter document text',
-      );
+      expect(controller.document.toPlainText(), before, reason: 'selection-only update must not alter document text');
     });
 
     testWidgets('composing-only IME update does not modify the document', (tester) async {
       final controller = buildController()
-        ..compose(
-          delta: Delta()..insert('abc\n'),
-          textSelection: const TextSelection.collapsed(offset: 1),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('abc\n'), textSelection: const TextSelection.collapsed(offset: 1), source: ChangeSource.local);
       await pumpEditor(tester, controller: controller);
 
       await tester.tap(find.byType(QuillEditor));
@@ -217,19 +163,11 @@ void main() {
 
       final before = controller.document.toPlainText();
       tester.testTextInput.updateEditingValue(
-        TextEditingValue(
-          text: before,
-          selection: const TextSelection.collapsed(offset: 1),
-          composing: const TextRange(start: 1, end: 3),
-        ),
+        TextEditingValue(text: before, selection: const TextSelection.collapsed(offset: 1), composing: const TextRange(start: 1, end: 3)),
       );
       await tester.pump();
 
-      expect(
-        controller.document.toPlainText(),
-        before,
-        reason: 'composing-only update must not alter document text',
-      );
+      expect(controller.document.toPlainText(), before, reason: 'composing-only update must not alter document text');
     });
   });
 
@@ -258,21 +196,12 @@ void main() {
 
     testWidgets('RichText mirrors document after backspace', (tester) async {
       final controller = buildController()
-        ..compose(
-          delta: Delta()..insert('abc\n'),
-          textSelection: const TextSelection.collapsed(offset: 3),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert('abc\n'), textSelection: const TextSelection.collapsed(offset: 3), source: ChangeSource.local);
       await pumpEditor(tester, controller: controller);
 
       await tester.tap(find.byType(QuillEditor));
       await tester.pump();
-      tester.testTextInput.updateEditingValue(
-        const TextEditingValue(
-          text: 'ac\n',
-          selection: TextSelection.collapsed(offset: 2),
-        ),
-      );
+      tester.testTextInput.updateEditingValue(const TextEditingValue(text: 'ac\n', selection: TextSelection.collapsed(offset: 2)));
       await tester.pump();
 
       expect(renderedRichText(tester), contains('ac'));
@@ -287,11 +216,7 @@ void main() {
       final line = document.root.queryChild(0, false).node! as Line;
       final leaf = line.queryChild(0, false).node! as Leaf;
 
-      expect(
-        () => leaf.insert(99, 'X', null),
-        returnsNormally,
-        reason: 'out-of-bounds leaf insert must be silently ignored',
-      );
+      expect(() => leaf.insert(99, 'X', null), returnsNormally, reason: 'out-of-bounds leaf insert must be silently ignored');
       expect(document.toPlainText(), 'ab\n', reason: 'document must be unchanged');
     });
 
@@ -299,11 +224,7 @@ void main() {
       final document = Document()..insert(0, 'ab');
       final line = document.root.queryChild(0, false).node! as Line;
 
-      expect(
-        () => line.insert(99, 'X', null),
-        returnsNormally,
-        reason: 'out-of-bounds line insert must be silently ignored',
-      );
+      expect(() => line.insert(99, 'X', null), returnsNormally, reason: 'out-of-bounds line insert must be silently ignored');
       expect(document.toPlainText(), 'ab\n');
     });
 
@@ -330,17 +251,9 @@ void main() {
 
       await typeViaIme(tester, controller, 'xyz');
 
-      expect(
-        focusNode.hasFocus,
-        isTrue,
-        reason: 'focus must survive a multi-keystroke burst',
-      );
+      expect(focusNode.hasFocus, isTrue, reason: 'focus must survive a multi-keystroke burst');
       await typeViaIme(tester, controller, 'Z', startOffset: 3);
-      expect(
-        controller.document.toPlainText(),
-        contains('Z'),
-        reason: 'input connection must still be alive after the burst',
-      );
+      expect(controller.document.toPlainText(), contains('Z'), reason: 'input connection must still be alive after the burst');
     });
   });
 }

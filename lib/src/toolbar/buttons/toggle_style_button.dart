@@ -108,12 +108,7 @@ class QuillToolbarToggleStyleButtonState extends QuillToolbarToggleStyleBaseButt
     if (childBuilder != null) {
       return childBuilder(
         options,
-        QuillToolbarToggleStyleButtonExtraOptions(
-          context: context,
-          controller: controller,
-          onPressed: _onPressed,
-          isToggled: currentValue,
-        ),
+        QuillToolbarToggleStyleButtonExtraOptions(context: context, controller: controller, onPressed: _onPressed, isToggled: currentValue),
       );
     }
     return UtilityWidgets.maybeTooltip(
@@ -149,9 +144,7 @@ class QuillToolbarToggleStyleButtonState extends QuillToolbarToggleStyleBaseButt
   void _toggleAttribute() {
     controller
       ..skipRequestKeyboard = !widget.attribute.isInline
-      ..formatSelection(
-        currentValue ? FormatAttribute.clone(widget.attribute, null) : widget.attribute,
-      );
+      ..formatSelection(currentValue ? FormatAttribute.clone(widget.attribute, null) : widget.attribute);
   }
 }
 

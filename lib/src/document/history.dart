@@ -4,13 +4,7 @@ import 'package:flutter_quill/src/document/structs/doc_change.dart';
 import 'package:flutter_quill/src/document/structs/history_changed.dart';
 
 class History {
-  History({
-    this.ignoreChange = false,
-    this.interval = 400,
-    this.maxStack = 100,
-    this.userOnly = false,
-    this.lastRecorded = 0,
-  });
+  History({this.ignoreChange = false, this.interval = 400, this.maxStack = 100, this.userOnly = false, this.lastRecorded = 0});
 
   HistoryStack stack = HistoryStack.empty();
 

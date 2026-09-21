@@ -34,10 +34,7 @@ abstract class QuillEditorTextBoundary {
   TextPosition getTrailingTextBoundaryAt(TextPosition position);
 
   TextRange getTextBoundaryAt(TextPosition position) {
-    return TextRange(
-      start: getLeadingTextBoundaryAt(position).offset,
-      end: getTrailingTextBoundaryAt(position).offset,
-    );
+    return TextRange(start: getLeadingTextBoundaryAt(position).offset, end: getTrailingTextBoundaryAt(position).offset);
   }
 }
 
@@ -55,9 +52,7 @@ class QuillEditorWhitespaceBoundary extends QuillEditorTextBoundary {
   @override
   TextPosition getLeadingTextBoundaryAt(TextPosition position) {
     for (var index = position.offset; index >= 0; index -= 1) {
-      if (!TextLayoutMetrics.isWhitespace(
-        textEditingValue.text.codeUnitAt(index),
-      )) {
+      if (!TextLayoutMetrics.isWhitespace(textEditingValue.text.codeUnitAt(index))) {
         return TextPosition(offset: index);
       }
     }
@@ -67,9 +62,7 @@ class QuillEditorWhitespaceBoundary extends QuillEditorTextBoundary {
   @override
   TextPosition getTrailingTextBoundaryAt(TextPosition position) {
     for (var index = position.offset; index < textEditingValue.text.length; index += 1) {
-      if (!TextLayoutMetrics.isWhitespace(
-        textEditingValue.text.codeUnitAt(index),
-      )) {
+      if (!TextLayoutMetrics.isWhitespace(textEditingValue.text.codeUnitAt(index))) {
         return TextPosition(offset: index + 1);
       }
     }
@@ -88,50 +81,22 @@ class QuillEditorCharacterBoundary extends QuillEditorTextBoundary {
 
   @override
   TextPosition getLeadingTextBoundaryAt(TextPosition position) {
-    final int endOffset = math.min(
-      position.offset + 1,
-      textEditingValue.text.length,
-    );
-    return TextPosition(
-      offset: CharacterRange.at(
-        textEditingValue.text,
-        position.offset,
-        endOffset,
-      ).stringBeforeLength,
-    );
+    final int endOffset = math.min(position.offset + 1, textEditingValue.text.length);
+    return TextPosition(offset: CharacterRange.at(textEditingValue.text, position.offset, endOffset).stringBeforeLength);
   }
 
   @override
   TextPosition getTrailingTextBoundaryAt(TextPosition position) {
-    final int endOffset = math.min(
-      position.offset + 1,
-      textEditingValue.text.length,
-    );
-    final range = CharacterRange.at(
-      textEditingValue.text,
-      position.offset,
-      endOffset,
-    );
-    return TextPosition(
-      offset: textEditingValue.text.length - range.stringAfterLength,
-    );
+    final int endOffset = math.min(position.offset + 1, textEditingValue.text.length);
+    final range = CharacterRange.at(textEditingValue.text, position.offset, endOffset);
+    return TextPosition(offset: textEditingValue.text.length - range.stringAfterLength);
   }
 
   @override
   TextRange getTextBoundaryAt(TextPosition position) {
-    final int endOffset = math.min(
-      position.offset + 1,
-      textEditingValue.text.length,
-    );
-    final range = CharacterRange.at(
-      textEditingValue.text,
-      position.offset,
-      endOffset,
-    );
-    return TextRange(
-      start: range.stringBeforeLength,
-      end: textEditingValue.text.length - range.stringAfterLength,
-    );
+    final int endOffset = math.min(position.offset + 1, textEditingValue.text.length);
+    final range = CharacterRange.at(textEditingValue.text, position.offset, endOffset);
+    return TextRange(start: range.stringBeforeLength, end: textEditingValue.text.length - range.stringAfterLength);
   }
 }
 
@@ -173,10 +138,7 @@ class QuillEditorLineBreak extends QuillEditorTextBoundary {
 
   @override
   TextPosition getTrailingTextBoundaryAt(TextPosition position) {
-    return TextPosition(
-      offset: textLayout.getLineAtOffset(position).end,
-      affinity: TextAffinity.upstream,
-    );
+    return TextPosition(offset: textLayout.getLineAtOffset(position).end, affinity: TextAffinity.upstream);
   }
 }
 
@@ -193,10 +155,7 @@ class QuillEditorDocumentBoundary extends QuillEditorTextBoundary {
 
   @override
   TextPosition getTrailingTextBoundaryAt(TextPosition position) {
-    return TextPosition(
-      offset: textEditingValue.text.length,
-      affinity: TextAffinity.upstream,
-    );
+    return TextPosition(offset: textEditingValue.text.length, affinity: TextAffinity.upstream);
   }
 }
 
@@ -204,10 +163,7 @@ class QuillEditorDocumentBoundary extends QuillEditorTextBoundary {
 
 // Expands the innerTextBoundary with outerTextBoundary.
 class QuillEditorExpandedTextBoundary extends QuillEditorTextBoundary {
-  QuillEditorExpandedTextBoundary(
-    this.innerTextBoundary,
-    this.outerTextBoundary,
-  );
+  QuillEditorExpandedTextBoundary(this.innerTextBoundary, this.outerTextBoundary);
 
   final QuillEditorTextBoundary innerTextBoundary;
   final QuillEditorTextBoundary outerTextBoundary;
@@ -215,25 +171,19 @@ class QuillEditorExpandedTextBoundary extends QuillEditorTextBoundary {
   @override
   TextEditingValue get textEditingValue {
     if (innerTextBoundary.textEditingValue != outerTextBoundary.textEditingValue) {
-      quillDebugPrint(
-        'CombinedTextBoundary.textEditingValue — inner != outer, returning inner',
-      );
+      quillDebugPrint('CombinedTextBoundary.textEditingValue — inner != outer, returning inner');
     }
     return innerTextBoundary.textEditingValue;
   }
 
   @override
   TextPosition getLeadingTextBoundaryAt(TextPosition position) {
-    return outerTextBoundary.getLeadingTextBoundaryAt(
-      innerTextBoundary.getLeadingTextBoundaryAt(position),
-    );
+    return outerTextBoundary.getLeadingTextBoundaryAt(innerTextBoundary.getLeadingTextBoundaryAt(position));
   }
 
   @override
   TextPosition getTrailingTextBoundaryAt(TextPosition position) {
-    return outerTextBoundary.getTrailingTextBoundaryAt(
-      innerTextBoundary.getTrailingTextBoundaryAt(position),
-    );
+    return outerTextBoundary.getTrailingTextBoundaryAt(innerTextBoundary.getTrailingTextBoundaryAt(position));
   }
 }
 
@@ -257,9 +207,7 @@ class QuillEditorCollapsedSelectionBoundary extends QuillEditorTextBoundary {
         ? innerTextBoundary.getLeadingTextBoundaryAt(position)
         : position.offset <= 0
         ? const TextPosition(offset: 0)
-        : innerTextBoundary.getLeadingTextBoundaryAt(
-            TextPosition(offset: position.offset - 1),
-          );
+        : innerTextBoundary.getLeadingTextBoundaryAt(TextPosition(offset: position.offset - 1));
   }
 
   @override
@@ -268,9 +216,7 @@ class QuillEditorCollapsedSelectionBoundary extends QuillEditorTextBoundary {
         ? innerTextBoundary.getTrailingTextBoundaryAt(position)
         : position.offset <= 0
         ? const TextPosition(offset: 0)
-        : innerTextBoundary.getTrailingTextBoundaryAt(
-            TextPosition(offset: position.offset - 1),
-          );
+        : innerTextBoundary.getTrailingTextBoundaryAt(TextPosition(offset: position.offset - 1));
   }
 }
 
@@ -286,9 +232,7 @@ class QuillEditorMixedBoundary extends QuillEditorTextBoundary {
   @override
   TextEditingValue get textEditingValue {
     if (leadingTextBoundary.textEditingValue != trailingTextBoundary.textEditingValue) {
-      quillDebugPrint(
-        'LeadingTrailingTextBoundary.textEditingValue — leading != trailing, returning leading',
-      );
+      quillDebugPrint('LeadingTrailingTextBoundary.textEditingValue — leading != trailing, returning leading');
     }
     return leadingTextBoundary.textEditingValue;
   }

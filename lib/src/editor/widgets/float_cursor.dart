@@ -7,10 +7,7 @@ const Radius _kFloatingCaretRadius = Radius.circular(1);
 /// Floating painter responsible for painting the floating cursor when
 /// floating mode is activated
 class FloatingCursorPainter {
-  FloatingCursorPainter({
-    required this.floatingCursorRect,
-    required this.style,
-  });
+  FloatingCursorPainter({required this.floatingCursorRect, required this.style});
 
   CursorStyle style;
 
@@ -22,9 +19,6 @@ class FloatingCursorPainter {
     final floatingCursorRect = this.floatingCursorRect;
     final floatingCursorColor = style.color.withValues(alpha: 0.75);
     if (floatingCursorRect == null) return;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(floatingCursorRect, _kFloatingCaretRadius),
-      floatingCursorPaint..color = floatingCursorColor,
-    );
+    canvas.drawRRect(RRect.fromRectAndRadius(floatingCursorRect, _kFloatingCaretRadius), floatingCursorPaint..color = floatingCursorColor);
   }
 }

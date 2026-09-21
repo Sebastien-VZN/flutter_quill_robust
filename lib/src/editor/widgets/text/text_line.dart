@@ -144,18 +144,14 @@ class _TextLineState extends State<TextLine> {
       var embed = widget.line.children.single as Embed;
       // Creates correct node for custom embed
       if (embed.value.type == BlockEmbed.customType) {
-        final customEmbed = CustomBlockEmbed.fromJsonString(
-          embed.value.stringVal ?? "",
-        );
+        final customEmbed = CustomBlockEmbed.fromJsonString(embed.value.stringVal ?? "");
         if (customEmbed != null) {
           embed = Embed(customEmbed);
         }
       }
     }
     final textSpan = _getTextSpanForWholeLine();
-    final strutStyle = StrutStyle.fromTextStyle(
-      textSpan.style ?? const TextStyle(),
-    );
+    final strutStyle = StrutStyle.fromTextStyle(textSpan.style ?? const TextStyle());
     final textAlign = _getTextAlign();
     final child = RichText(
       key: _richTextKey,
@@ -179,12 +175,7 @@ class _TextLineState extends State<TextLine> {
   InlineSpan _getTextSpanForWholeLine() {
     var lineStyle = _getLineStyle(widget.styles);
     if (!widget.line.hasEmbed) {
-      return _buildTextSpan(
-        widget.styles,
-        widget.line.children,
-        lineStyle,
-        widget.textSpanBuilder,
-      );
+      return _buildTextSpan(widget.styles, widget.line.children, lineStyle, widget.textSpanBuilder);
     }
 
     // The line could contain more than one Embed & more than one Text
@@ -193,35 +184,19 @@ class _TextLineState extends State<TextLine> {
     for (var child in widget.line.children) {
       if (child is Embed) {
         if (textNodes.isNotEmpty) {
-          textSpanChildren.add(
-            _buildTextSpan(
-              widget.styles,
-              textNodes,
-              lineStyle,
-              widget.textSpanBuilder,
-            ),
-          );
+          textSpanChildren.add(_buildTextSpan(widget.styles, textNodes, lineStyle, widget.textSpanBuilder));
           textNodes = LinkedList<Node>();
         }
         // Creates correct node for custom embed
         if (child.value.type == BlockEmbed.customType) {
-          final customEmbed = CustomBlockEmbed.fromJsonString(
-            child.value.stringVal ?? "",
-          );
+          final customEmbed = CustomBlockEmbed.fromJsonString(child.value.stringVal ?? "");
           if (customEmbed != null) {
             child = Embed(customEmbed)..applyStyle(child.style);
           }
         }
 
         if (child.value.type == BlockEmbed.formulaType) {
-          lineStyle = lineStyle.merge(
-            _getInlineTextStyle(
-              child.style,
-              widget.styles,
-              widget.line.style,
-              false,
-            ),
-          );
+          lineStyle = lineStyle.merge(_getInlineTextStyle(child.style, widget.styles, widget.line.style, false));
         }
         continue;
       }
@@ -231,14 +206,7 @@ class _TextLineState extends State<TextLine> {
     }
 
     if (textNodes.isNotEmpty) {
-      textSpanChildren.add(
-        _buildTextSpan(
-          widget.styles,
-          textNodes,
-          lineStyle,
-          widget.textSpanBuilder,
-        ),
-      );
+      textSpanChildren.add(_buildTextSpan(widget.styles, textNodes, lineStyle, widget.textSpanBuilder));
     }
 
     return TextSpan(style: lineStyle, children: textSpanChildren);
@@ -258,12 +226,7 @@ class _TextLineState extends State<TextLine> {
     return TextAlign.start;
   }
 
-  InlineSpan _buildTextSpan(
-    DefaultStyles defaultStyles,
-    LinkedList<Node> nodes,
-    TextStyle lineStyle,
-    TextSpanBuilder textSpanBuilder,
-  ) {
+  InlineSpan _buildTextSpan(DefaultStyles defaultStyles, LinkedList<Node> nodes, TextStyle lineStyle, TextSpanBuilder textSpanBuilder) {
     var result = nodes;
     if (nodes.isEmpty && kIsWeb) {
       result = LinkedList<Node>()..add(leaf.QuillText());
@@ -275,27 +238,13 @@ class _TextLineState extends State<TextLine> {
         (widget.composingRange.start < widget.line.documentOffset || widget.composingRange.end > widget.line.documentOffset + widget.line.length);
 
     if (isComposingRangeOutOfLine) {
-      final children = result
-          .map(
-            (node) => _getTextSpanFromNode(
-              defaultStyles,
-              node,
-              widget.line.style,
-              textSpanBuilder,
-            ),
-          )
-          .toList(growable: false);
+      final children = result.map((node) => _getTextSpanFromNode(defaultStyles, node, widget.line.style, textSpanBuilder)).toList(growable: false);
       return TextSpan(children: children, style: lineStyle);
     }
 
     final children = nodes
         .expand((node) {
-          final child = _getTextSpanFromNode(
-            defaultStyles,
-            node,
-            widget.line.style,
-            textSpanBuilder,
-          );
+          final child = _getTextSpanFromNode(defaultStyles, node, widget.line.style, textSpanBuilder);
           final isNodeInComposingRange =
               node.documentOffset <= widget.composingRange.start && widget.composingRange.end <= node.documentOffset + node.length;
           if (isNodeInComposingRange) {
@@ -311,15 +260,9 @@ class _TextLineState extends State<TextLine> {
 
   // split the text nodes into composing and non-composing nodes
   // and apply the composing style to the composing nodes
-  List<InlineSpan> _splitAndApplyComposingStyle(
-    Node node,
-    InlineSpan child,
-    TextSpanBuilder textSpanBuilder,
-  ) {
+  List<InlineSpan> _splitAndApplyComposingStyle(Node node, InlineSpan child, TextSpanBuilder textSpanBuilder) {
     if (widget.composingRange.isValid && !widget.composingRange.isCollapsed) {
-      quillDebugPrint(
-        "_splitAndApplyComposingStyle error : if(widget.composingRange.isValid && !widget.composingRange.isCollapsed) line 321",
-      );
+      quillDebugPrint("_splitAndApplyComposingStyle error : if(widget.composingRange.isValid && !widget.composingRange.isCollapsed) line 321");
       return [];
     }
 
@@ -332,32 +275,15 @@ class _TextLineState extends State<TextLine> {
     final textAfter = text.substring(composingEnd);
 
     final composingStyle =
-        child.style?.merge(
-          const TextStyle(decoration: TextDecoration.underline),
-        ) ??
-        const TextStyle(decoration: TextDecoration.underline);
+        child.style?.merge(const TextStyle(decoration: TextDecoration.underline)) ?? const TextStyle(decoration: TextDecoration.underline);
 
     final isLink = node.style.attributes[FormatAttribute.link.key]?.value != null;
     final recognizer = _getRecognizer(node, isLink);
 
     return [
       textSpanBuilder(context, node, 0, textBefore, child.style, recognizer),
-      textSpanBuilder(
-        context,
-        node,
-        composingStart,
-        textComposing,
-        composingStyle,
-        recognizer,
-      ),
-      textSpanBuilder(
-        context,
-        node,
-        composingEnd,
-        textAfter,
-        child.style,
-        recognizer,
-      ),
+      textSpanBuilder(context, node, composingStart, textComposing, composingStyle, recognizer),
+      textSpanBuilder(context, node, composingEnd, textAfter, child.style, recognizer),
     ];
   }
 
@@ -409,9 +335,7 @@ class _TextLineState extends State<TextLine> {
 
     // If the lineHeight attribute isn't null, then get just the height param instead whole TextStyle
     // to avoid modify the current style of the text line
-    textStyle = textStyle.merge(
-      textStyle.copyWith(height: x[lineHeight]?.height),
-    );
+    textStyle = textStyle.merge(textStyle.copyWith(height: x[lineHeight]?.height));
 
     textStyle = _applyCustomAttributes(textStyle, widget.line.style.attributes);
 
@@ -419,21 +343,14 @@ class _TextLineState extends State<TextLine> {
       final oldStyle = textStyle;
       textStyle = defaultStyles.placeHolder!.style;
       textStyle = textStyle.merge(
-        oldStyle.copyWith(
-          color: textStyle.color,
-          backgroundColor: textStyle.backgroundColor,
-          background: textStyle.background,
-        ),
+        oldStyle.copyWith(color: textStyle.color, backgroundColor: textStyle.backgroundColor, background: textStyle.background),
       );
     }
 
     return textStyle;
   }
 
-  TextStyle _applyCustomAttributes(
-    TextStyle textStyle,
-    Map<String, FormatAttribute> attributes,
-  ) {
+  TextStyle _applyCustomAttributes(TextStyle textStyle, Map<String, FormatAttribute> attributes) {
     if (widget.customStyleBuilder == null) {
       return textStyle;
     }
@@ -454,32 +371,17 @@ class _TextLineState extends State<TextLine> {
   ///
   /// Reduces text fontSize and shifts down or up. Increases fontWeight to maintain balance with normal text.
   /// Outputs characters individually to allow correct caret positioning and text selection.
-  InlineSpan _scriptSpan(
-    String text,
-    bool superScript,
-    TextStyle style,
-    DefaultStyles defaultStyles,
-  ) {
+  InlineSpan _scriptSpan(String text, bool superScript, TextStyle style, DefaultStyles defaultStyles) {
     if (text.isEmpty) {
-      quillDebugPrint(
-        'TextLine._buildText — text is empty, returning empty TextSpan',
-      );
+      quillDebugPrint('TextLine._buildText — text is empty, returning empty TextSpan');
       return const TextSpan(text: '');
     }
     //
     final lineStyle = style.fontSize == null || style.fontWeight == null ? _getLineStyle(defaultStyles) : null;
-    final fontWeight = FontWeight.lerp(
-      style.fontWeight ?? lineStyle?.fontWeight ?? FontWeight.normal,
-      FontWeight.w900,
-      0.25,
-    );
+    final fontWeight = FontWeight.lerp(style.fontWeight ?? lineStyle?.fontWeight ?? FontWeight.normal, FontWeight.w900, 0.25);
     final fontSize = style.fontSize ?? lineStyle?.fontSize ?? 16;
     final y = (superScript ? -0.4 : 0.14) * fontSize;
-    final charStyle = style.copyWith(
-      fontFeatures: <FontFeature>[],
-      fontWeight: fontWeight,
-      fontSize: fontSize * 0.7,
-    );
+    final charStyle = style.copyWith(fontFeatures: <FontFeature>[], fontWeight: fontWeight, fontSize: fontSize * 0.7);
     //
     final offset = Offset(0, y);
     final children = <WidgetSpan>[];
@@ -500,52 +402,25 @@ class _TextLineState extends State<TextLine> {
     return children[0];
   }
 
-  InlineSpan _getTextSpanFromNode(
-    DefaultStyles defaultStyles,
-    Node node,
-    Style lineStyle,
-    TextSpanBuilder textSpanBuilder,
-  ) {
+  InlineSpan _getTextSpanFromNode(DefaultStyles defaultStyles, Node node, Style lineStyle, TextSpanBuilder textSpanBuilder) {
     final textNode = node as leaf.QuillText;
     final nodeStyle = textNode.style;
     final isLink = nodeStyle.containsKey(FormatAttribute.link.key) && nodeStyle.attributes[FormatAttribute.link.key]!.value != null;
-    final style = _getInlineTextStyle(
-      nodeStyle,
-      defaultStyles,
-      lineStyle,
-      isLink,
-    );
+    final style = _getInlineTextStyle(nodeStyle, defaultStyles, lineStyle, isLink);
     if (!widget.controller.config.requireScriptFontFeatures && textNode.value.isNotEmpty) {
       if (nodeStyle.containsKey(FormatAttribute.script.key)) {
         final attr = nodeStyle.attributes[FormatAttribute.script.key];
         if (attr == FormatAttribute.superscript || attr == FormatAttribute.subscript) {
-          return _scriptSpan(
-            textNode.value,
-            attr == FormatAttribute.superscript,
-            style,
-            defaultStyles,
-          );
+          return _scriptSpan(textNode.value, attr == FormatAttribute.superscript, style, defaultStyles);
         }
       }
     }
 
     final recognizer = _getRecognizer(node, isLink);
-    return textSpanBuilder(
-      context,
-      textNode,
-      0,
-      textNode.value,
-      style,
-      recognizer,
-    );
+    return textSpanBuilder(context, textNode, 0, textNode.value, style, recognizer);
   }
 
-  TextStyle _getInlineTextStyle(
-    Style nodeStyle,
-    DefaultStyles defaultStyles,
-    Style lineStyle,
-    bool isLink,
-  ) {
+  TextStyle _getInlineTextStyle(Style nodeStyle, DefaultStyles defaultStyles, Style lineStyle, bool isLink) {
     var res = const TextStyle(); // This is inline text style
     final color = nodeStyle.attributes[FormatAttribute.color.key];
 
@@ -561,16 +436,9 @@ class _TextLineState extends State<TextLine> {
         if (k == FormatAttribute.underline.key || k == FormatAttribute.strikeThrough.key) {
           var textColor = defaultStyles.color;
           if (color?.stringValue != null) {
-            textColor = stringToColor(
-              value: color?.stringValue,
-              originalColor: textColor,
-              defaultStyles: defaultStyles,
-            );
+            textColor = stringToColor(value: color?.stringValue, originalColor: textColor, defaultStyles: defaultStyles);
           }
-          res = _merge(
-            res.copyWith(decorationColor: textColor),
-            s!.copyWith(decorationColor: textColor),
-          );
+          res = _merge(res.copyWith(decorationColor: textColor), s!.copyWith(decorationColor: textColor));
         } else if (k == FormatAttribute.link.key && !isLink) {
           // null value for link should be ignored
           // i.e. nodeStyle.attributes[FormatAttribute.link.key]!.value == null
@@ -583,9 +451,7 @@ class _TextLineState extends State<TextLine> {
     if (nodeStyle.containsKey(FormatAttribute.script.key)) {
       if (nodeStyle.attributes.values.contains(FormatAttribute.subscript)) {
         res = _merge(res, defaultStyles.subscript!);
-      } else if (nodeStyle.attributes.values.contains(
-        FormatAttribute.superscript,
-      )) {
+      } else if (nodeStyle.attributes.values.contains(FormatAttribute.superscript)) {
         res = _merge(res, defaultStyles.superscript!);
       }
     }
@@ -609,32 +475,19 @@ class _TextLineState extends State<TextLine> {
         case "huge":
           res = res.merge(defaultStyles.sizeHuge);
         default:
-          res = res.merge(
-            TextStyle(
-              fontSize: getFontSizeAsDouble(
-                size.stringValue,
-                defaultStyles: defaultStyles,
-              ),
-            ),
-          );
+          res = res.merge(TextStyle(fontSize: getFontSizeAsDouble(size.stringValue, defaultStyles: defaultStyles)));
       }
     }
 
     if (color != null && color.stringValue != null) {
       var textColor = defaultStyles.color;
-      textColor = stringToColor(
-        value: color.stringValue,
-        defaultStyles: defaultStyles,
-      );
+      textColor = stringToColor(value: color.stringValue, defaultStyles: defaultStyles);
       res = res.merge(TextStyle(color: textColor));
     }
 
     final background = nodeStyle.attributes[FormatAttribute.background.key];
     if (background != null && background.stringValue != null) {
-      final backgroundColor = stringToColor(
-        value: background.stringValue,
-        defaultStyles: defaultStyles,
-      );
+      final backgroundColor = stringToColor(value: background.stringValue, defaultStyles: defaultStyles);
       res = res.merge(TextStyle(backgroundColor: backgroundColor));
     }
 
@@ -689,10 +542,7 @@ class _TextLineState extends State<TextLine> {
       return;
     }
 
-    final isValidLink = LinkValidator.validate(
-      link,
-      legacyAddationalLinkPrefixes: widget.customLinkPrefixes,
-    );
+    final isValidLink = LinkValidator.validate(link, legacyAddationalLinkPrefixes: widget.customLinkPrefixes);
     if (!isValidLink) {
       link = 'https://$link';
     }
@@ -712,11 +562,7 @@ class _TextLineState extends State<TextLine> {
         await Clipboard.setData(ClipboardData(text: link));
       case LinkMenuAction.remove:
         final range = getLinkRange(node);
-        widget.controller.formatText(
-          range.start,
-          range.end - range.start,
-          FormatAttribute.link,
-        );
+        widget.controller.formatText(range.start, range.end - range.start, FormatAttribute.link);
       case LinkMenuAction.none:
         break;
     }
@@ -730,13 +576,7 @@ class _TextLineState extends State<TextLine> {
     if (b.decoration != null) {
       decorations.add(b.decoration);
     }
-    return a
-        .merge(b)
-        .apply(
-          decoration: TextDecoration.combine(
-            List.castFrom<dynamic, TextDecoration>(decorations),
-          ),
-        );
+    return a.merge(b).apply(decoration: TextDecoration.combine(List.castFrom<dynamic, TextDecoration>(decorations)));
   }
 }
 
@@ -797,10 +637,7 @@ class EditableTextLine extends RenderObjectWidget {
   }
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant RenderEditableTextLine renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, covariant RenderEditableTextLine renderObject) {
     renderObject
       ..setLine(line)
       ..setPadding(_getPadding())
@@ -953,9 +790,7 @@ class RenderEditableTextLine extends RenderEditableBox {
 
   void setPadding(EdgeInsetsGeometry p) {
     if (!p.isNonNegative) {
-      quillDebugPrint(
-        'RenderEditableTextLine.setPadding — padding is negative, ignoring',
-      );
+      quillDebugPrint('RenderEditableTextLine.setPadding — padding is negative, ignoring');
       return;
     }
     if (padding == p) {
@@ -994,17 +829,11 @@ class RenderEditableTextLine extends RenderEditableBox {
 
   bool containsCursor() {
     return _containsCursor ??= cursorCont.isFloatingCursorActive
-        ? line.containsOffset(
-            cursorCont.floatingCursorTextPosition.value!.offset,
-          )
+        ? line.containsOffset(cursorCont.floatingCursorTextPosition.value!.offset)
         : textSelection.isCollapsed && line.containsOffset(textSelection.baseOffset);
   }
 
-  RenderBox? _updateChild(
-    RenderBox? old,
-    RenderBox? newChild,
-    TextLineSlot slot,
-  ) {
+  RenderBox? _updateChild(RenderBox? old, RenderBox? newChild, TextLineSlot slot) {
     if (old != null) {
       dropChild(old);
       children.remove(slot);
@@ -1038,9 +867,7 @@ class RenderEditableTextLine extends RenderEditableBox {
     }
     _resolvedPadding = padding.resolve(textDirection);
     if (_resolvedPadding != null && !_resolvedPadding!.isNonNegative) {
-      quillDebugPrint(
-        'RenderEditableTextLine._resolvePadding — resolved padding is negative',
-      );
+      quillDebugPrint('RenderEditableTextLine._resolvePadding — resolved padding is negative');
     }
   }
 
@@ -1050,41 +877,26 @@ class RenderEditableTextLine extends RenderEditableBox {
   }
 
   @override
-  TextSelectionPoint getExtentEndpointForSelection(
-    TextSelection textSelection,
-  ) {
+  TextSelectionPoint getExtentEndpointForSelection(TextSelection textSelection) {
     return _getEndpointForSelection(textSelection, false);
   }
 
-  TextSelectionPoint _getEndpointForSelection(
-    TextSelection textSelection,
-    bool first,
-  ) {
+  TextSelectionPoint _getEndpointForSelection(TextSelection textSelection, bool first) {
     if (textSelection.isCollapsed) {
-      return TextSelectionPoint(
-        Offset(0, preferredLineHeight(textSelection.extent)) + getOffsetForCaret(textSelection.extent),
-        null,
-      );
+      return TextSelectionPoint(Offset(0, preferredLineHeight(textSelection.extent)) + getOffsetForCaret(textSelection.extent), null);
     }
     final boxes = _getBoxes(textSelection);
     if (boxes.isEmpty) {
-      quillDebugPrint(
-        'RenderEditableTextLine._getEndpointForSelection — boxes is empty, returning zero point',
-      );
+      quillDebugPrint('RenderEditableTextLine._getEndpointForSelection — boxes is empty, returning zero point');
       return const TextSelectionPoint(Offset.zero, TextDirection.ltr);
     }
     final targetBox = first ? boxes.first : boxes.last;
-    return TextSelectionPoint(
-      Offset(first ? targetBox.start : targetBox.end, targetBox.bottom),
-      targetBox.direction,
-    );
+    return TextSelectionPoint(Offset(first ? targetBox.start : targetBox.end, targetBox.bottom), targetBox.direction);
   }
 
   @override
   TextRange getLineBoundary(TextPosition position) {
-    final lineDy = getOffsetForCaret(
-      position,
-    ).translate(0, 0.5 * preferredLineHeight(position)).dy;
+    final lineDy = getOffsetForCaret(position).translate(0, 0.5 * preferredLineHeight(position)).dy;
     final lineBoxes = _getBoxes(
       TextSelection(baseOffset: 0, extentOffset: line.length - 1),
     ).where((element) => element.top < lineDy && element.bottom > lineDy).toList(growable: false);
@@ -1124,17 +936,11 @@ class RenderEditableTextLine extends RenderEditableBox {
 
   TextPosition? _getPosition(TextPosition textPosition, double dyScale) {
     if (textPosition.offset >= line.length) {
-      quillDebugPrint(
-        'RenderEditableTextLine._getPosition — offset=${textPosition.offset} >= line.length=${line.length}, returning null',
-      );
+      quillDebugPrint('RenderEditableTextLine._getPosition — offset=${textPosition.offset} >= line.length=${line.length}, returning null');
       return null;
     }
-    final offset = getOffsetForCaret(
-      textPosition,
-    ).translate(0, dyScale * preferredLineHeight(textPosition));
-    if (_body!.size.contains(
-      offset - (_body!.parentData! as BoxParentData).offset,
-    )) {
+    final offset = getOffsetForCaret(textPosition).translate(0, dyScale * preferredLineHeight(textPosition));
+    if (_body!.size.contains(offset - (_body!.parentData! as BoxParentData).offset)) {
       return getPositionForOffset(offset);
     }
     return null;
@@ -1142,9 +948,7 @@ class RenderEditableTextLine extends RenderEditableBox {
 
   @override
   TextPosition getPositionForOffset(Offset offset) {
-    return _body!.getPositionForOffset(
-      offset - (_body!.parentData! as BoxParentData).offset,
-    );
+    return _body!.getPositionForOffset(offset - (_body!.parentData! as BoxParentData).offset);
   }
 
   @override
@@ -1216,9 +1020,7 @@ class RenderEditableTextLine extends RenderEditableBox {
     for (final child in _children) {
       child.detach();
     }
-    cursorCont.floatingCursorTextPosition.removeListener(
-      _onFloatingCursorChange,
-    );
+    cursorCont.floatingCursorTextPosition.removeListener(_onFloatingCursorChange);
     if (_attachedToCursorController) {
       cursorCont.removeListener(markNeedsLayout);
       cursorCont.color.removeListener(safeMarkNeedsPaint);
@@ -1279,10 +1081,7 @@ class RenderEditableTextLine extends RenderEditableBox {
     final horizontalPadding = _resolvedPadding!.left + _resolvedPadding!.right;
     final verticalPadding = _resolvedPadding!.top + _resolvedPadding!.bottom;
     if (_body != null) {
-      return _body!.getMinIntrinsicHeight(
-            math.max(0, width - horizontalPadding),
-          ) +
-          verticalPadding;
+      return _body!.getMinIntrinsicHeight(math.max(0, width - horizontalPadding)) + verticalPadding;
     }
     return verticalPadding;
   }
@@ -1293,10 +1092,7 @@ class RenderEditableTextLine extends RenderEditableBox {
     final horizontalPadding = _resolvedPadding!.left + _resolvedPadding!.right;
     final verticalPadding = _resolvedPadding!.top + _resolvedPadding!.bottom;
     if (_body != null) {
-      return _body!.getMaxIntrinsicHeight(
-            math.max(0, width - horizontalPadding),
-          ) +
-          verticalPadding;
+      return _body!.getMaxIntrinsicHeight(math.max(0, width - horizontalPadding)) + verticalPadding;
     }
     return verticalPadding;
   }
@@ -1314,20 +1110,13 @@ class RenderEditableTextLine extends RenderEditableBox {
 
     _resolvePadding();
     if (_resolvedPadding == null) {
-      quillDebugPrint(
-        'RenderEditableTextLine.performLayout — resolvedPadding is null after resolve, skipping layout',
-      );
+      quillDebugPrint('RenderEditableTextLine.performLayout — resolvedPadding is null after resolve, skipping layout');
       size = constraints.smallest;
       return;
     }
 
     if (_body == null && _leading == null) {
-      size = constraints.constrain(
-        Size(
-          _resolvedPadding!.left + _resolvedPadding!.right,
-          _resolvedPadding!.top + _resolvedPadding!.bottom,
-        ),
-      );
+      size = constraints.constrain(Size(_resolvedPadding!.left + _resolvedPadding!.right, _resolvedPadding!.top + _resolvedPadding!.bottom));
       return;
     }
     final innerConstraints = constraints.deflate(_resolvedPadding!);
@@ -1335,22 +1124,12 @@ class RenderEditableTextLine extends RenderEditableBox {
     final indentWidth = textDirection == TextDirection.ltr ? _resolvedPadding!.left : _resolvedPadding!.right;
 
     _body!.layout(innerConstraints, parentUsesSize: true);
-    (_body!.parentData! as BoxParentData).offset = Offset(
-      _resolvedPadding!.left,
-      _resolvedPadding!.top,
-    );
+    (_body!.parentData! as BoxParentData).offset = Offset(_resolvedPadding!.left, _resolvedPadding!.top);
 
     if (_leading != null) {
-      final leadingConstraints = innerConstraints.copyWith(
-        minWidth: indentWidth,
-        maxWidth: indentWidth,
-        maxHeight: _body!.size.height,
-      );
+      final leadingConstraints = innerConstraints.copyWith(minWidth: indentWidth, maxWidth: indentWidth, maxHeight: _body!.size.height);
       _leading!.layout(leadingConstraints, parentUsesSize: true);
-      (_leading!.parentData! as BoxParentData).offset = Offset(
-        0,
-        _resolvedPadding!.top,
-      );
+      (_leading!.parentData! as BoxParentData).offset = Offset(0, _resolvedPadding!.top);
     }
 
     size = constraints.constrain(
@@ -1381,20 +1160,13 @@ class RenderEditableTextLine extends RenderEditableBox {
       } else {
         final parentData = _leading!.parentData! as BoxParentData;
         final effectiveOffset = offset + parentData.offset;
-        context.paintChild(
-          _leading!,
-          Offset(size.width - _leading!.size.width, effectiveOffset.dy),
-        );
+        context.paintChild(_leading!, Offset(size.width - _leading!.size.width, effectiveOffset.dy));
       }
     }
     final boxDecoration = decoration;
     if (boxDecoration != null) {
       final paintRect = offset & size;
-      boxDecoration.createBoxPainter().paint(
-        context.canvas,
-        paintRect.topLeft,
-        ImageConfiguration(size: paintRect.size),
-      );
+      boxDecoration.createBoxPainter().paint(context.canvas, paintRect.topLeft, ImageConfiguration(size: paintRect.size));
     }
 
     if (_body != null) {
@@ -1406,30 +1178,16 @@ class RenderEditableTextLine extends RenderEditableBox {
           if (item is! leaf.QuillText || !item.style.containsKey(FormatAttribute.inlineCode.key)) {
             continue;
           }
-          final textRange = TextSelection(
-            baseOffset: item.offset,
-            extentOffset: item.offset + item.length,
-          );
+          final textRange = TextSelection(baseOffset: item.offset, extentOffset: item.offset + item.length);
           final rects = _body!.getBoxesForSelection(textRange);
           final paint = Paint()..color = inlineCodeStyle.backgroundColor!;
           for (final box in rects) {
             final rect = box.toRect().translate(0, 1).shift(effectiveOffset);
             if (inlineCodeStyle.radius == null) {
-              final paintRect = Rect.fromLTRB(
-                rect.left - 2,
-                rect.top,
-                rect.right + 2,
-                rect.bottom,
-              );
+              final paintRect = Rect.fromLTRB(rect.left - 2, rect.top, rect.right + 2, rect.bottom);
               context.canvas.drawRect(paintRect, paint);
             } else {
-              final paintRect = RRect.fromLTRBR(
-                rect.left - 2,
-                rect.top,
-                rect.right + 2,
-                rect.bottom,
-                inlineCodeStyle.radius!,
-              );
+              final paintRect = RRect.fromLTRBR(rect.left - 2, rect.top, rect.right + 2, rect.bottom, inlineCodeStyle.radius!);
               context.canvas.drawRRect(paintRect, paint);
             }
           }
@@ -1454,12 +1212,8 @@ class RenderEditableTextLine extends RenderEditableBox {
         // Paint a small rect at the start of empty lines that
         // are contained by the selection.
         if (line.isEmpty && textSelection.baseOffset <= line.offset && textSelection.extentOffset > line.offset) {
-          final lineHeight = preferredLineHeight(
-            TextPosition(offset: line.offset),
-          );
-          _selectedRects?.add(
-            TextBox.fromLTRBD(0, 0, 3, lineHeight, textDirection),
-          );
+          final lineHeight = preferredLineHeight(TextPosition(offset: line.offset));
+          _selectedRects?.add(TextBox.fromLTRBD(0, 0, 3, lineHeight, textDirection));
         }
 
         _paintSelection(context, effectiveOffset);
@@ -1469,9 +1223,7 @@ class RenderEditableTextLine extends RenderEditableBox {
 
   void _paintSelection(PaintingContext context, Offset effectiveOffset) {
     if (_selectedRects == null) {
-      quillDebugPrint(
-        'RenderEditableTextLine._paintSelection — _selectedRects is null, skipping',
-      );
+      quillDebugPrint('RenderEditableTextLine._paintSelection — _selectedRects is null, skipping');
       return;
     }
     final paint = Paint()..color = color;
@@ -1480,26 +1232,14 @@ class RenderEditableTextLine extends RenderEditableBox {
     }
   }
 
-  void _paintCursor(
-    PaintingContext context,
-    Offset effectiveOffset,
-    bool lineHasEmbed,
-  ) {
+  void _paintCursor(PaintingContext context, Offset effectiveOffset, bool lineHasEmbed) {
     final position = cursorCont.isFloatingCursorActive
         ? TextPosition(
             offset: cursorCont.floatingCursorTextPosition.value!.offset - line.documentOffset,
             affinity: cursorCont.floatingCursorTextPosition.value!.affinity,
           )
-        : TextPosition(
-            offset: textSelection.extentOffset - line.documentOffset,
-            affinity: textSelection.base.affinity,
-          );
-    _cursorPainter.paint(
-      context.canvas,
-      effectiveOffset,
-      position,
-      lineHasEmbed,
-    );
+        : TextPosition(offset: textSelection.extentOffset - line.documentOffset, affinity: textSelection.base.affinity);
+    _cursorPainter.paint(context.canvas, effectiveOffset, position, lineHasEmbed);
   }
 
   @override
@@ -1511,9 +1251,7 @@ class RenderEditableTextLine extends RenderEditableBox {
         position: position,
         hitTest: (result, transformed) {
           if (transformed != position - childParentData.offset) {
-            quillDebugPrint(
-              'RenderEditableTextLine.hitTest — transformed=$transformed != expected ${position - childParentData.offset}',
-            );
+            quillDebugPrint('RenderEditableTextLine.hitTest — transformed=$transformed != expected ${position - childParentData.offset}');
           }
           return _leading!.hitTest(result, position: transformed);
         },
@@ -1534,12 +1272,7 @@ class RenderEditableTextLine extends RenderEditableBox {
   @override
   Rect getLocalRectForCaret(TextPosition position) {
     final caretOffset = getOffsetForCaret(position);
-    var rect = Rect.fromLTWH(
-      0,
-      0,
-      cursorWidth,
-      cursorHeight,
-    ).shift(caretOffset);
+    var rect = Rect.fromLTWH(0, 0, cursorWidth, cursorHeight).shift(caretOffset);
     final cursorOffset = cursorCont.style.offset;
     // Add additional cursor offset (generally only if on iOS).
     if (cursorOffset != null) rect = rect.shift(cursorOffset);
@@ -1549,14 +1282,9 @@ class RenderEditableTextLine extends RenderEditableBox {
   @override
   TextPosition globalToLocalPosition(TextPosition position) {
     if (!container.containsOffset(position.offset)) {
-      quillDebugPrint(
-        'RenderEditableTextLine.globalToLocalPosition — offset ${position.offset} not in container, clamping',
-      );
+      quillDebugPrint('RenderEditableTextLine.globalToLocalPosition — offset ${position.offset} not in container, clamping');
     }
-    return TextPosition(
-      offset: position.offset - container.documentOffset,
-      affinity: position.affinity,
-    );
+    return TextPosition(offset: position.offset - container.documentOffset, affinity: position.affinity);
   }
 
   void safeMarkNeedsPaint() {
@@ -1589,21 +1317,15 @@ class _TextLineElement extends RenderObjectElement {
   @override
   void forgetChild(Element child) {
     if (!_slotToChildren.containsValue(child)) {
-      quillDebugPrint(
-        'TextLineElement.forgetChild — child not in _slotToChildren, skipping',
-      );
+      quillDebugPrint('TextLineElement.forgetChild — child not in _slotToChildren, skipping');
       return;
     }
     if (child.slot is! TextLineSlot) {
-      quillDebugPrint(
-        'TextLineElement.forgetChild — child.slot is not a TextLineSlot, skipping',
-      );
+      quillDebugPrint('TextLineElement.forgetChild — child.slot is not a TextLineSlot, skipping');
       return;
     }
     if (!_slotToChildren.containsKey(child.slot)) {
-      quillDebugPrint(
-        'TextLineElement.forgetChild — _slotToChildren does not contain child.slot, skipping',
-      );
+      quillDebugPrint('TextLineElement.forgetChild — _slotToChildren does not contain child.slot, skipping');
       return;
     }
     _slotToChildren.remove(child.slot);
@@ -1621,9 +1343,7 @@ class _TextLineElement extends RenderObjectElement {
   void update(EditableTextLine newWidget) {
     super.update(newWidget);
     if (widget != newWidget) {
-      quillDebugPrint(
-        'TextLineElement.update — widget does not equal newWidget after super.update',
-      );
+      quillDebugPrint('TextLineElement.update — widget does not equal newWidget after super.update');
     }
     _updateChild(widget.leading, TextLineSlot.leading);
     _updateChild(widget.body, TextLineSlot.body);
@@ -1634,40 +1354,28 @@ class _TextLineElement extends RenderObjectElement {
     // assert(child is RenderBox);
     _updateRenderObject(child, slot);
     if (!renderObject.children.keys.contains(slot)) {
-      quillDebugPrint(
-        'TextLineElement.insertRenderObjectChild — renderObject does not contain slot after update',
-      );
+      quillDebugPrint('TextLineElement.insertRenderObjectChild — renderObject does not contain slot after update');
     }
   }
 
   @override
   void removeRenderObjectChild(RenderObject child, TextLineSlot? slot) {
     if (child is! RenderBox) {
-      quillDebugPrint(
-        'TextLineElement.removeRenderObjectChild — child is not a RenderBox, skipping',
-      );
+      quillDebugPrint('TextLineElement.removeRenderObjectChild — child is not a RenderBox, skipping');
       return;
     }
     if (renderObject.children[slot!] != child) {
-      quillDebugPrint(
-        'TextLineElement.removeRenderObjectChild — renderObject children[slot] does not equal child, skipping',
-      );
+      quillDebugPrint('TextLineElement.removeRenderObjectChild — renderObject children[slot] does not equal child, skipping');
       return;
     }
     _updateRenderObject(null, slot);
     if (renderObject.children.keys.contains(slot)) {
-      quillDebugPrint(
-        'TextLineElement.removeRenderObjectChild — renderObject still contains slot after removal',
-      );
+      quillDebugPrint('TextLineElement.removeRenderObjectChild — renderObject still contains slot after removal');
     }
   }
 
   @override
-  void moveRenderObjectChild(
-    RenderObject child,
-    dynamic oldSlot,
-    dynamic newSlot,
-  ) {
+  void moveRenderObjectChild(RenderObject child, dynamic oldSlot, dynamic newSlot) {
     throw UnimplementedError();
   }
 

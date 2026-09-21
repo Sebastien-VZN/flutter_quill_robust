@@ -65,10 +65,7 @@ class QuillRawEditorMultiChildRenderObject extends MultiChildRenderObjectWidget 
   }
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant RenderEditor renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, covariant RenderEditor renderObject) {
     renderObject
       ..offset = offset
       ..document = document

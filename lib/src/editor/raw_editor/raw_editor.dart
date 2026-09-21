@@ -8,24 +8,15 @@ import 'package:flutter_quill/src/editor/raw_editor/raw_editor_state.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_selection.dart';
 
 class QuillRawEditor extends StatefulWidget {
-  QuillRawEditor({
-    required this.config,
-    required this.controller,
-    this.dragOffsetNotifier,
-    super.key,
-  }) {
+  QuillRawEditor({required this.config, required this.controller, this.dragOffsetNotifier, super.key}) {
     if (config.maxHeight != null && config.maxHeight! <= 0) {
       quillDebugPrint('QuillRawEditor — maxHeight must be greater than 0');
     }
     if (config.minHeight != null && config.minHeight! < 0) {
-      quillDebugPrint(
-        'QuillRawEditor — minHeight must be greater than or equal to 0',
-      );
+      quillDebugPrint('QuillRawEditor — minHeight must be greater than or equal to 0');
     }
     if (config.maxHeight != null && config.minHeight != null && config.maxHeight! < config.minHeight!) {
-      quillDebugPrint(
-        'QuillRawEditor — maxHeight must be greater than or equal to minHeight',
-      );
+      quillDebugPrint('QuillRawEditor — maxHeight must be greater than or equal to minHeight');
     }
   }
 

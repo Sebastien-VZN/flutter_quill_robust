@@ -30,12 +30,7 @@ void main() async {
     await runCommand('dart', ['format', '-l', '150', '--set-exit-if-changed', ...batch]);
   }
 
-  await runCommand('flutter', [
-    'build',
-    'web',
-    '--release',
-    '--dart-define=CI=true',
-  ], workingDirectory: 'example');
+  await runCommand('flutter', ['build', 'web', '--release', '--dart-define=CI=true'], workingDirectory: 'example');
 
   debugPrint('');
 
@@ -46,19 +41,9 @@ void main() async {
   debugPrint('Checks completed.');
 }
 
-Future<void> runCommand(
-  String executable,
-  List<String> arguments, {
-  String? workingDirectory,
-}) async {
-  debugPrint(
-    "Running '$executable ${arguments.join(' ')}' in directory '${workingDirectory ?? 'root'}'...",
-  );
-  final result = await Process.run(
-    executable,
-    arguments,
-    workingDirectory: workingDirectory,
-  );
+Future<void> runCommand(String executable, List<String> arguments, {String? workingDirectory}) async {
+  debugPrint("Running '$executable ${arguments.join(' ')}' in directory '${workingDirectory ?? 'root'}'...");
+  final result = await Process.run(executable, arguments, workingDirectory: workingDirectory);
   debugPrint(result.stdout.toString());
   debugPrint(result.stderr.toString());
 }

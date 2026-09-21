@@ -34,36 +34,19 @@ class QuillTestApp extends StatelessWidget {
   ///
   /// Either [home] or [scaffoldBody] must be provided.
   /// Throws an [ArgumentError] if both are provided.
-  QuillTestApp({
-    required this.home,
-    required this.scaffoldBody,
-    this.onLocalizationsAvailable,
-    super.key,
-  }) {
+  QuillTestApp({required this.home, required this.scaffoldBody, this.onLocalizationsAvailable, super.key}) {
     if (home != null && scaffoldBody != null) {
       throw ArgumentError('Either the home or scaffoldBody must be null');
     }
   }
 
   /// Creates a [QuillTestApp] with a [Scaffold] wrapping the given [body] widget.
-  factory QuillTestApp.withScaffold(
-    Widget body, {
-    LocalizationsAvailableCallback? onLocalizationsAvailable,
-  }) => QuillTestApp(
-    home: null,
-    scaffoldBody: body,
-    onLocalizationsAvailable: onLocalizationsAvailable,
-  );
+  factory QuillTestApp.withScaffold(Widget body, {LocalizationsAvailableCallback? onLocalizationsAvailable}) =>
+      QuillTestApp(home: null, scaffoldBody: body, onLocalizationsAvailable: onLocalizationsAvailable);
 
   /// Creates a [QuillTestApp] with the specified [home] widget.
-  factory QuillTestApp.home(
-    Widget home, {
-    LocalizationsAvailableCallback? onLocalizationsAvailable,
-  }) => QuillTestApp(
-    home: home,
-    scaffoldBody: null,
-    onLocalizationsAvailable: onLocalizationsAvailable,
-  );
+  factory QuillTestApp.home(Widget home, {LocalizationsAvailableCallback? onLocalizationsAvailable}) =>
+      QuillTestApp(home: home, scaffoldBody: null, onLocalizationsAvailable: onLocalizationsAvailable);
 
   /// The home widget for the application.
   ///

@@ -20,10 +20,7 @@ class ClipboardMonitor {
     if (kIsWeb) return;
 
     if (add) {
-      _timer = Timer.periodic(
-        const Duration(seconds: 1),
-        (timer) => _update(listener),
-      );
+      _timer = Timer.periodic(const Duration(seconds: 1), (timer) => _update(listener));
     } else {
       _timer?.cancel();
     }
@@ -165,12 +162,7 @@ class QuillToolbarClipboardButtonState extends QuillToolbarToggleStyleBaseButton
     if (childBuilder != null) {
       return childBuilder(
         options,
-        QuillToolbarToggleStyleButtonExtraOptions(
-          context: context,
-          controller: controller,
-          onPressed: _onPressed,
-          isToggled: currentValue,
-        ),
+        QuillToolbarToggleStyleButtonExtraOptions(context: context, controller: controller, onPressed: _onPressed, isToggled: currentValue),
       );
     }
 

@@ -17,13 +17,7 @@ class Style {
       final attr = FormatAttribute.fromKeyValue(key, value);
       return MapEntry<String, FormatAttribute>(
         key,
-        attr ??
-            FormatAttribute(
-              key: key,
-              scope: FormatScope.metadata,
-              value: value,
-              valueType: FormatAttribute.inferValueType(value),
-            ),
+        attr ?? FormatAttribute(key: key, scope: FormatScope.metadata, value: value, valueType: FormatAttribute.inferValueType(value)),
       );
     });
     return Style.attr(result);
@@ -33,17 +27,13 @@ class Style {
 
   final Map<String, FormatAttribute> _attributes;
 
-  Map<String, dynamic>? toJson() => _attributes.isEmpty
-      ? null
-      : _attributes.map<String, dynamic>(
-          (_, attribute) => MapEntry<String, dynamic>(attribute.key, attribute.value),
-        );
+  Map<String, dynamic>? toJson() =>
+      _attributes.isEmpty ? null : _attributes.map<String, dynamic>((_, attribute) => MapEntry<String, dynamic>(attribute.key, attribute.value));
 
   Iterable<String> get keys => _attributes.keys;
 
-  Iterable<FormatAttribute> get values => _attributes.values.sorted(
-    (a, b) => FormatAttribute.getRegistryOrder(a) - FormatAttribute.getRegistryOrder(b),
-  );
+  Iterable<FormatAttribute> get values =>
+      _attributes.values.sorted((a, b) => FormatAttribute.getRegistryOrder(a) - FormatAttribute.getRegistryOrder(b));
 
   Map<String, FormatAttribute> get attributes => _attributes;
 
@@ -130,9 +120,7 @@ class Style {
 
   @override
   int get hashCode {
-    final hashes = _attributes.entries.map(
-      (entry) => hash2(entry.key, entry.value),
-    );
+    final hashes = _attributes.entries.map((entry) => hash2(entry.key, entry.value));
     return hashObjects(hashes);
   }
 

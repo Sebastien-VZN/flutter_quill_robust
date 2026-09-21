@@ -30,8 +30,6 @@ class QuillSearchConfig {
   /// [enableSearchHistory] - would allow selection of previous searches.
 
   QuillSearchConfig copyWith({SearchEmbedMode? searchEmbedMode}) {
-    return QuillSearchConfig(
-      searchEmbedMode: searchEmbedMode ?? this.searchEmbedMode,
-    );
+    return QuillSearchConfig(searchEmbedMode: searchEmbedMode ?? this.searchEmbedMode);
   }
 }

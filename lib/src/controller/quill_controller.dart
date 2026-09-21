@@ -34,13 +34,8 @@ class QuillController extends ChangeNotifier {
     this.readOnly = false,
   });
 
-  factory QuillController.basic({
-    QuillControllerConfig config = const QuillControllerConfig(),
-  }) => QuillController(
-    config: config,
-    document: Document(),
-    selection: const TextSelection.collapsed(offset: 0),
-  );
+  factory QuillController.basic({QuillControllerConfig config = const QuillControllerConfig()}) =>
+      QuillController(config: config, document: Document(), selection: const TextSelection.collapsed(offset: 0));
 
   final QuillControllerConfig config;
 
@@ -169,10 +164,7 @@ class QuillController extends ChangeNotifier {
   }
 
   void _indentSelectionEachLine(bool isIncrease) {
-    final styles = document.collectAllStylesWithOffset(
-      selection.start,
-      selection.end - selection.start,
-    );
+    final styles = document.collectAllStylesWithOffset(selection.start, selection.end - selection.start);
     for (final style in styles) {
       final indent = style.value.attributes[FormatAttribute.indent.key];
       final formatIndex = math.max(style.offset, selection.start);
@@ -187,9 +179,7 @@ class QuillController extends ChangeNotifier {
       } else if (isIncrease) {
         if (indent.intValue == null) continue;
         if (indent.intValue! < 5) {
-          formatAttribute = FormatAttribute.getIndentLevel(
-            indent.intValue! + 1,
-          );
+          formatAttribute = FormatAttribute.getIndentLevel(indent.intValue! + 1);
         }
       } else {
         if (indent.intValue == null) continue;
@@ -204,28 +194,19 @@ class QuillController extends ChangeNotifier {
 
   /// Returns all styles and Embed for each node within selection
   List<StyledNodeEntry> getAllIndividualSelectionStylesAndEmbed() {
-    final stylesAndEmbed = document.collectAllIndividualStyleAndEmbed(
-      selection.start,
-      selection.end - selection.start,
-    );
+    final stylesAndEmbed = document.collectAllIndividualStyleAndEmbed(selection.start, selection.end - selection.start);
     return stylesAndEmbed;
   }
 
   /// Returns plain text for each node within selection
   String getPlainText() {
-    final text = document.getPlainText(
-      selection.start,
-      selection.end - selection.start,
-    );
+    final text = document.getPlainText(selection.start, selection.end - selection.start);
     return text;
   }
 
   /// Returns all styles for any character within the specified text range.
   List<Style> getAllSelectionStyles() {
-    final styles = document.collectAllStyles(
-      selection.start,
-      selection.end - selection.start,
-    )..add(toggledStyle);
+    final styles = document.collectAllStyles(selection.start, selection.end - selection.start)..add(toggledStyle);
     return styles;
   }
 
@@ -253,22 +234,10 @@ class QuillController extends ChangeNotifier {
 
   /// clear editor
   void clear() {
-    replaceText(
-      0,
-      plainTextEditingValue.text.length - 1,
-      '',
-      const TextSelection.collapsed(offset: 0),
-    );
+    replaceText(0, plainTextEditingValue.text.length - 1, '', const TextSelection.collapsed(offset: 0));
   }
 
-  void replaceText(
-    int index,
-    int len,
-    Object? data,
-    TextSelection? textSelection, {
-    bool ignoreFocus = false,
-    bool shouldNotifyListeners = true,
-  }) {
+  void replaceText(int index, int len, Object? data, TextSelection? textSelection, {bool ignoreFocus = false, bool shouldNotifyListeners = true}) {
     quillDebugPrint(
       "[CTRL-IN] replaceText(index=$index, len=$len, data=$data, sel=$textSelection, ignoreFocus=$ignoreFocus, notify=$shouldNotifyListeners)",
     );
@@ -284,19 +253,11 @@ class QuillController extends ChangeNotifier {
       quillDebugPrint("[CTRL-DOC] document.replace retourné: delta=${delta == null ? 'NULL' : 'ops=${delta.length} isEmpty=${delta.isEmpty}'}");
 
       /// Remove block styles as they can only be attached to line endings
-      style = Style.attr(
-        Map<String, FormatAttribute>.fromEntries(
-          toggledStyle.attributes.entries.where(
-            (a) => a.value.scope != FormatScope.block,
-          ),
-        ),
-      );
+      style = Style.attr(Map<String, FormatAttribute>.fromEntries(toggledStyle.attributes.entries.where((a) => a.value.scope != FormatScope.block)));
       var shouldRetainDelta = style.isNotEmpty && delta != null && delta.isNotEmpty && delta.length <= 2 && delta.last.isInsert;
       if (shouldRetainDelta && style.isNotEmpty && delta.length == 2 && delta.last.data == '\n') {
         // if all attributes are inline, shouldRetainDelta should be false
-        final anyAttributeNotInline = style.values.any(
-          (attr) => !attr.isInline,
-        );
+        final anyAttributeNotInline = style.values.any((attr) => !attr.isInline);
         if (!anyAttributeNotInline) {
           shouldRetainDelta = false;
         }
@@ -319,10 +280,7 @@ class QuillController extends ChangeNotifier {
           ..delete(len);
         final positionDelta = getPositionDelta(user, delta);
         _updateSelection(
-          textSelection.copyWith(
-            baseOffset: textSelection.baseOffset + positionDelta,
-            extentOffset: textSelection.extentOffset + positionDelta,
-          ),
+          textSelection.copyWith(baseOffset: textSelection.baseOffset + positionDelta, extentOffset: textSelection.extentOffset + positionDelta),
           insertNewline: data == '\n',
         );
       }
@@ -350,12 +308,7 @@ class QuillController extends ChangeNotifier {
     });
   }
 
-  void formatText(
-    int index,
-    int len,
-    FormatAttribute? attribute, {
-    bool shouldNotifyListeners = true,
-  }) {
+  void formatText(int index, int len, FormatAttribute? attribute, {bool shouldNotifyListeners = true}) {
     if (len == 0 && attribute!.key != FormatAttribute.link.key) {
       // Add the attribute to our toggledStyle.
       // It will be used later upon insertion.
@@ -378,37 +331,20 @@ class QuillController extends ChangeNotifier {
     }
   }
 
-  void formatSelection(
-    FormatAttribute? attribute, {
-    bool shouldNotifyListeners = true,
-  }) {
-    formatText(
-      selection.start,
-      selection.end - selection.start,
-      attribute,
-      shouldNotifyListeners: shouldNotifyListeners,
-    );
+  void formatSelection(FormatAttribute? attribute, {bool shouldNotifyListeners = true}) {
+    formatText(selection.start, selection.end - selection.start, attribute, shouldNotifyListeners: shouldNotifyListeners);
   }
 
   void moveCursorToStart() {
-    updateSelection(
-      const TextSelection.collapsed(offset: 0),
-      ChangeSource.local,
-    );
+    updateSelection(const TextSelection.collapsed(offset: 0), ChangeSource.local);
   }
 
   void moveCursorToPosition(int position) {
-    updateSelection(
-      TextSelection.collapsed(offset: position),
-      ChangeSource.local,
-    );
+    updateSelection(TextSelection.collapsed(offset: position), ChangeSource.local);
   }
 
   void moveCursorToEnd() {
-    updateSelection(
-      TextSelection.collapsed(offset: plainTextEditingValue.text.length),
-      ChangeSource.local,
-    );
+    updateSelection(TextSelection.collapsed(offset: plainTextEditingValue.text.length), ChangeSource.local);
   }
 
   void updateSelection(TextSelection textSelection, ChangeSource source) {
@@ -416,21 +352,14 @@ class QuillController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void compose({
-    required Delta delta,
-    required TextSelection textSelection,
-    required ChangeSource source,
-  }) {
+  void compose({required Delta delta, required TextSelection textSelection, required ChangeSource source}) {
     if (delta.isNotEmpty) {
       document.compose(delta, source);
     }
 
     final copy = selection.copyWith(
       baseOffset: delta.transformPosition(selection.baseOffset, force: false),
-      extentOffset: delta.transformPosition(
-        selection.extentOffset,
-        force: false,
-      ),
+      extentOffset: delta.transformPosition(selection.extentOffset, force: false),
     );
     if (selection != copy) {
       _updateSelection(textSelection);
@@ -467,22 +396,14 @@ class QuillController extends ChangeNotifier {
     super.dispose();
   }
 
-  void _updateSelection(
-    TextSelection textSelection, {
-    bool insertNewline = false,
-  }) {
+  void _updateSelection(TextSelection textSelection, {bool insertNewline = false}) {
     _selection = textSelection;
     final end = document.length - 1;
-    _selection = selection.copyWith(
-      baseOffset: math.min(selection.baseOffset, end),
-      extentOffset: math.min(selection.extentOffset, end),
-    );
+    _selection = selection.copyWith(baseOffset: math.min(selection.baseOffset, end), extentOffset: math.min(selection.extentOffset, end));
     if (keepStyleOnNewLine) {
       if (insertNewline && selection.start > 0) {
         final style = document.collectStyle(selection.start - 1, 0);
-        final ignoredStyles = style.attributes.values.where(
-          (s) => !s.isInline || s.key == FormatAttribute.link.key,
-        );
+        final ignoredStyles = style.attributes.values.where((s) => !s.isInline || s.key == FormatAttribute.link.key);
         toggledStyle = style.removeAll(ignoredStyles.toSet());
       } else {
         toggledStyle = const Style();
@@ -525,11 +446,7 @@ class QuillController extends ChangeNotifier {
     /// where a paste triggered immediately after copy (notably via the Android IME
     /// or the selection toolbar, which call this method fire-and-forget through
     /// `unawaited`) would read an empty clipboard and silently do nothing.
-    _pastePlainText = document.getPlainText(
-      selection.start,
-      selection.end - selection.start,
-      includeEmbeds: true,
-    );
+    _pastePlainText = document.getPlainText(selection.start, selection.end - selection.start, includeEmbeds: true);
 
     if (!selection.isCollapsed) {
       /// Populate the system clipboard immediately with the plain text so a
@@ -545,12 +462,7 @@ class QuillController extends ChangeNotifier {
       if (!copy) {
         if (readOnly) return false;
         final sel = selection;
-        replaceText(
-          sel.start,
-          sel.end - sel.start,
-          '',
-          TextSelection.collapsed(offset: sel.start),
-        );
+        replaceText(sel.start, sel.end - sel.start, '', TextSelection.collapsed(offset: sel.start));
       }
       return true;
     }
@@ -600,11 +512,7 @@ class QuillController extends ChangeNotifier {
 
     if (plainText != null) {
       final plainTextToPaste = await getTextToPaste(plainText);
-      if (pastePlainTextOrDelta(
-        plainTextToPaste,
-        pastePlainText: _pastePlainText,
-        pasteDelta: _pasteDelta,
-      )) {
+      if (pastePlainTextOrDelta(plainTextToPaste, pastePlainText: _pastePlainText, pasteDelta: _pasteDelta)) {
         updateEditor?.call();
         return true;
       }
@@ -629,26 +537,13 @@ class QuillController extends ChangeNotifier {
     bool ignoreFocus = false,
     bool shouldNotifyListeners = true,
   }) {
-    final containsEmbed = insertedText.codeUnits.contains(
-      Embed.kObjectReplacementInt,
-    );
+    final containsEmbed = insertedText.codeUnits.contains(Embed.kObjectReplacementInt);
     final result = containsEmbed ? _adjustInsertedText(insertedText) : insertedText;
-    replaceText(
-      index,
-      len,
-      result,
-      textSelection,
-      ignoreFocus: ignoreFocus,
-      shouldNotifyListeners: shouldNotifyListeners,
-    );
+    replaceText(index, len, result, textSelection, ignoreFocus: ignoreFocus, shouldNotifyListeners: shouldNotifyListeners);
     _applyPasteStyleAndEmbed(result, index, containsEmbed);
   }
 
-  void _applyPasteStyleAndEmbed(
-    String insertedText,
-    int start,
-    bool containsEmbed,
-  ) {
+  void _applyPasteStyleAndEmbed(String insertedText, int start, bool containsEmbed) {
     if (insertedText == pastePlainText && pastePlainText != '' || containsEmbed) {
       final pos = start;
       for (final p in pasteStyleAndEmbed) {

@@ -7,11 +7,7 @@ import 'package:flutter_quill/src/toolbar/base_button/stateless_base_button.dart
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart';
 
 class QuillToolbarSearchButton extends QuillToolbarBaseButtonStateless<QuillToolbarSearchButtonOptions, QuillToolbarSearchButtonExtraOptions> {
-  const QuillToolbarSearchButton({
-    required super.controller,
-    super.key,
-    this._options,
-  });
+  const QuillToolbarSearchButton({required super.controller, super.key, this._options});
 
   final QuillToolbarSearchButtonOptions? _options;
 
@@ -27,11 +23,8 @@ class QuillToolbarSearchButton extends QuillToolbarBaseButtonStateless<QuillTool
     unawaited(
       showDialog<String>(
         context: context,
-        builder: (_) => QuillToolbarSearchDialog(
-          controller: controller,
-          dialogTheme: options?.dialogTheme,
-          searchBarAlignment: options?.searchBarAlignment,
-        ),
+        builder: (_) =>
+            QuillToolbarSearchDialog(controller: controller, dialogTheme: options?.dialogTheme, searchBarAlignment: options?.searchBarAlignment),
       ),
     );
   }
@@ -40,10 +33,7 @@ class QuillToolbarSearchButton extends QuillToolbarBaseButtonStateless<QuillTool
   Widget buildButton(BuildContext context) {
     return QuillToolbarIconButton(
       tooltip: tooltip(context),
-      icon: Icon(
-        iconData(context),
-        size: iconSize(context) * iconButtonFactor(context),
-      ),
+      icon: Icon(iconData(context), size: iconSize(context) * iconButtonFactor(context)),
       isSelected: false,
       onPressed: () => _sharedOnPressed(context),
       afterPressed: afterButtonPressed(context),

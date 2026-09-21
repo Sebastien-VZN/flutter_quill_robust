@@ -12,12 +12,10 @@ final standardCharactersShortcutEvents = List<CharacterShortcutEvent>.unmodifiab
 
 /// These all the common SpaceShortcutEvent that are implemented
 /// by the package and correspond with markdown syntax
-final standardSpaceShorcutEvents = List<SpaceShortcutEvent>.unmodifiable(
-  <SpaceShortcutEvent>[
-    formatOrderedNumberToList,
-    formatHyphenToBulletList,
-    formatHeaderToHeaderStyle,
-    formatHeader2ToHeaderStyle,
-    formatHeader3ToHeaderStyle,
-  ],
-);
+final standardSpaceShorcutEvents = List<SpaceShortcutEvent>.unmodifiable(<SpaceShortcutEvent>[
+  formatOrderedNumberToList,
+  formatHyphenToBulletList,
+  formatHeaderToHeaderStyle,
+  formatHeader2ToHeaderStyle,
+  formatHeader3ToHeaderStyle,
+]);

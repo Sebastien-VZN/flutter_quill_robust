@@ -1,11 +1,7 @@
 import 'package:flutter_quill/src/editor_toolbar_controller_shared/quill_config.dart';
 
 class QuillToolbarClearFormatButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarClearFormatButtonExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarClearFormatButtonExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 class QuillToolbarClearFormatButtonOptions

@@ -19,23 +19,13 @@ import '../common/utils/quill_test_app.dart';
 void main() {
   QuillController buildController(Delta delta, {TextSelection? selection}) {
     final controller = QuillController.basic()
-      ..compose(
-        delta: delta,
-        textSelection: selection ?? const TextSelection.collapsed(offset: 0),
-        source: ChangeSource.local,
-      );
+      ..compose(delta: delta, textSelection: selection ?? const TextSelection.collapsed(offset: 0), source: ChangeSource.local);
     return controller;
   }
 
   Future<void> pumpEditor(WidgetTester tester, QuillController controller) async {
     await tester.pumpWidget(
-      QuillTestApp.withScaffold(
-        QuillEditor.basic(
-          controller: controller,
-          focusNode: FocusNode(),
-          scrollController: ScrollController(),
-        ),
-      ),
+      QuillTestApp.withScaffold(QuillEditor.basic(controller: controller, focusNode: FocusNode(), scrollController: ScrollController())),
     );
     await tester.pump();
   }
@@ -62,11 +52,7 @@ void main() {
     await pumpEditor(tester, indented);
     final indentedLeft = bodyLeft(tester);
 
-    expect(
-      indentedLeft,
-      greaterThan(plainLeft),
-      reason: 'indent level 1 must shift the body right relative to a plain paragraph',
-    );
+    expect(indentedLeft, greaterThan(plainLeft), reason: 'indent level 1 must shift the body right relative to a plain paragraph');
   });
 
   testWidgets('higher indent level produces strictly more right shift', (tester) async {
@@ -86,11 +72,7 @@ void main() {
     await pumpEditor(tester, l3);
     final l3Left = bodyLeft(tester);
 
-    expect(
-      l3Left,
-      greaterThan(l1Left),
-      reason: 'indent level 3 must indent more than level 1',
-    );
+    expect(l3Left, greaterThan(l1Left), reason: 'indent level 3 must indent more than level 1');
   });
 
   testWidgets('indent level 1 has a non-zero shift', (tester) async {
@@ -106,10 +88,6 @@ void main() {
     await pumpEditor(tester, indented);
     final indentedLeft = bodyLeft(tester);
 
-    expect(
-      indentedLeft - plainLeft,
-      greaterThan(0.0),
-      reason: 'indent must produce a positive left shift',
-    );
+    expect(indentedLeft - plainLeft, greaterThan(0.0), reason: 'indent must produce a positive left shift');
   });
 }

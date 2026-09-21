@@ -20,14 +20,10 @@ class QuillToolbarFontFamilyButton extends QuillToolbarBaseButton<QuillToolbarFo
     // production. Les options sont déjà construites et finales, on loggue
     // simplement les violations d'invariants.
     if (options.items != null && options.items!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarFontFamilyButton — items is empty, will use defaults',
-      );
+      quillDebugPrint('QuillToolbarFontFamilyButton — items is empty, will use defaults');
     }
     if (options.initialValue != null && options.initialValue!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarFontFamilyButton — initialValue is empty, ignoring',
-      );
+      quillDebugPrint('QuillToolbarFontFamilyButton — initialValue is empty, ignoring');
     }
   }
 
@@ -136,12 +132,7 @@ class QuillToolbarFontFamilyButtonState
                     currentValue = _defaultDisplayText;
                   }
                   if (keyName != null) {
-                    controller.formatSelection(
-                      FormatAttribute.fromKeyValue(
-                        FormatAttribute.font.key,
-                        newValue == 'Clear' ? null : newValue,
-                      ),
-                    );
+                    controller.formatSelection(FormatAttribute.fromKeyValue(FormatAttribute.font.key, newValue == 'Clear' ? null : newValue));
                     options.onSelected?.call(newValue);
                   }
                 });
@@ -159,17 +150,9 @@ class QuillToolbarFontFamilyButtonState
           builder: (context) {
             final isMaterial3 = Theme.of(context).useMaterial3;
             if (!isMaterial3) {
-              return RawMaterialButton(
-                onPressed: _onPressed,
-                child: _buildContent(context),
-              );
+              return RawMaterialButton(onPressed: _onPressed, child: _buildContent(context));
             }
-            return QuillToolbarIconButton(
-              isSelected: false,
-              iconTheme: iconTheme,
-              onPressed: _onPressed,
-              icon: _buildContent(context),
-            );
+            return QuillToolbarIconButton(isSelected: false, iconTheme: iconTheme, onPressed: _onPressed, icon: _buildContent(context));
           },
         ),
       ),

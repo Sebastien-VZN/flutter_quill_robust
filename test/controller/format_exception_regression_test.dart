@@ -28,28 +28,16 @@ void main() {
 
     test('formatting collapsed caret with a custom inline attribute does not throw', () {
       final document = Document()..insert(0, 'hello');
-      const sizeAttr = FormatAttribute(
-        key: 'size',
-        scope: FormatScope.inline,
-        value: 'huge',
-        valueType: FormatValueType.nullableString,
-      );
+      const sizeAttr = FormatAttribute(key: 'size', scope: FormatScope.inline, value: 'huge', valueType: FormatValueType.nullableString);
 
-      expect(
-        () => document.format(2, 0, sizeAttr),
-        returnsNormally,
-      );
+      expect(() => document.format(2, 0, sizeAttr), returnsNormally);
     });
 
     test('formatting with len > 0 still applies the attribute', () {
       final document = Document()..insert(0, 'hello');
       final delta = document.format(0, 5, FormatAttribute.bold);
 
-      expect(
-        delta.isNotEmpty,
-        isTrue,
-        reason: 'a real range must still produce a formatting delta',
-      );
+      expect(delta.isNotEmpty, isTrue, reason: 'a real range must still produce a formatting delta');
       final ops = document.toDelta().toList();
       expect(ops.first.attributes?['bold'], isTrue);
     });
@@ -60,20 +48,13 @@ void main() {
       // locks that behavior in so the fix for inline attrs does not regress it.
       final document = Document()..insert(0, 'hello');
 
-      expect(
-        () => document.format(2, 0, FormatAttribute.h1),
-        returnsNormally,
-      );
+      expect(() => document.format(2, 0, FormatAttribute.h1), returnsNormally);
     });
   });
 
   group('QuillController.formatText at collapsed caret (full pipeline)', () {
     test('toggle bold at caret does not throw and stages toggledStyle', () {
-      final controller = QuillController.basic()
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 0),
-          ChangeSource.local,
-        );
+      final controller = QuillController.basic()..updateSelection(const TextSelection.collapsed(offset: 0), ChangeSource.local);
 
       expect(
         () => controller.formatSelection(FormatAttribute.bold),
@@ -85,21 +66,14 @@ void main() {
 
     test('typing after toggling bold at caret applies the staged style', () {
       final controller = QuillController.basic()
-        ..updateSelection(
-          const TextSelection.collapsed(offset: 0),
-          ChangeSource.local,
-        )
+        ..updateSelection(const TextSelection.collapsed(offset: 0), ChangeSource.local)
         ..formatSelection(FormatAttribute.bold)
         // Now simulate a keystroke — the staged toggledStyle must be applied.
         ..replaceText(0, 0, 'A', const TextSelection.collapsed(offset: 1));
 
       expect(controller.document.toPlainText(), startsWith('A'));
       final firstOp = controller.document.toDelta().toList().first;
-      expect(
-        firstOp.attributes?['bold'],
-        isTrue,
-        reason: 'the staged bold style must be applied to the newly typed char',
-      );
+      expect(firstOp.attributes?['bold'], isTrue, reason: 'the staged bold style must be applied to the newly typed char');
     });
   });
 }

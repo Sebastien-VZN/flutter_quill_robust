@@ -21,9 +21,7 @@ abstract class InsertRule extends Rule {
       quillDebugPrint('InsertRule.validateArgs — data is null, expected non-null');
     }
     if (attribute != null) {
-      quillDebugPrint(
-        'InsertRule.validateArgs — attribute is non-null, expected null: $attribute',
-      );
+      quillDebugPrint('InsertRule.validateArgs — attribute is non-null, expected null: $attribute');
     }
   }
 }
@@ -37,13 +35,7 @@ class PreserveLineStyleOnSplitRule extends InsertRule {
   const PreserveLineStyleOnSplitRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is! String || data != '\n') {
       return null;
     }
@@ -90,13 +82,7 @@ class PreserveBlockStyleOnInsertRule extends InsertRule {
   const PreserveBlockStyleOnInsertRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is! String || !data.contains('\n')) {
       // Only interested in text containing at least one newline character.
       return null;
@@ -105,9 +91,7 @@ class PreserveBlockStyleOnInsertRule extends InsertRule {
 
     // Look for the next newline.
     final nextNewLine = _getNextNewLine(itr);
-    final lineStyle = Style.fromJson(
-      nextNewLine.operation?.attributes ?? <String, dynamic>{},
-    );
+    final lineStyle = Style.fromJson(nextNewLine.operation?.attributes ?? <String, dynamic>{});
 
     final blockStyle = lineStyle.getBlocksExceptHeader();
     // Are we currently in a block? If not then ignore.
@@ -138,9 +122,7 @@ class PreserveBlockStyleOnInsertRule extends InsertRule {
         // we don't want to insert a newline after the last chunk of text, so -1
         final blockAttributes = blockStyle.isEmpty
             ? null
-            : blockStyle.map<String, dynamic>(
-                (_, attribute) => MapEntry<String, dynamic>(attribute.key, attribute.value),
-              );
+            : blockStyle.map<String, dynamic>((_, attribute) => MapEntry<String, dynamic>(attribute.key, attribute.value));
         delta.insert('\n', attributes: blockAttributes);
       }
     }
@@ -175,13 +157,7 @@ class AutoExitBlockRule extends InsertRule {
   }
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is! String || data != '\n') {
       return null;
     }
@@ -216,10 +192,7 @@ class AutoExitBlockRule extends InsertRule {
     final nextNewLine = _getNextNewLine(itr);
     if (nextNewLine.operation != null &&
         nextNewLine.operation!.attributes != null &&
-        Style.fromJson(
-              nextNewLine.operation!.attributes,
-            ).getBlockExceptHeader() ==
-            blockStyle) {
+        Style.fromJson(nextNewLine.operation!.attributes).getBlockExceptHeader() == blockStyle) {
       // We are not at the end of this block, ignore.
       return null;
     }
@@ -227,9 +200,7 @@ class AutoExitBlockRule extends InsertRule {
     // Here we now know that the line after `cur` is not in the same block
     // therefore we can exit this block.
     final attributes = cur.attributes ?? <String, dynamic>{};
-    final k = attributes.keys.firstWhere(
-      FormatAttribute.blockKeysExceptHeader.contains,
-    );
+    final k = attributes.keys.firstWhere(FormatAttribute.blockKeysExceptHeader.contains);
     attributes[k] = null;
     // retain(1) should be '\n', set it with no attribute
     return Delta()
@@ -248,13 +219,7 @@ class ResetLineFormatOnNewLineRule extends InsertRule {
   const ResetLineFormatOnNewLineRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is! String || data != '\n') {
       return null;
     }
@@ -284,21 +249,13 @@ class InsertEmbedsRule extends InsertRule {
   const InsertEmbedsRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is String) {
       return null;
     }
 
     if (data is! Map) {
-      quillDebugPrint(
-        'InsertRule.applyRule — data is not a Map (type=${data.runtimeType}), aborting',
-      );
+      quillDebugPrint('InsertRule.applyRule — data is not a Map (type=${data.runtimeType}), aborting');
       return null;
     }
     // data is promoted to Map by the is! guard above
@@ -379,18 +336,12 @@ class AutoFormatMultipleLinksRule extends InsertRule {
 
   /// A regular expression to match a single-line URL
   @internal
-  static RegExp get singleLineUrlRegExp => RegExp(
-    r'^https?:\/\/[\w\-]+(\.[\w\-]+)*(:\d+)?([\/\?#].*)?$',
-    caseSensitive: false,
-  );
+  static RegExp get singleLineUrlRegExp => RegExp(r'^https?:\/\/[\w\-]+(\.[\w\-]+)*(:\d+)?([\/\?#].*)?$', caseSensitive: false);
 
   /// A regular expression to detect a URL anywhere in the text, even if it's in the middle of other content.
   /// Used to resolve bug https://github.com/singerdmx/flutter-quill/issues/1432
   @internal
-  static RegExp get urlInTextRegExp => RegExp(
-    r'https?:\/\/[\w\-]+(\.[\w\-]+)*(:\d+)?([\/\?#][^\s]*)?',
-    caseSensitive: false,
-  );
+  static RegExp get urlInTextRegExp => RegExp(r'https?:\/\/[\w\-]+(\.[\w\-]+)*(:\d+)?([\/\?#][^\s]*)?', caseSensitive: false);
 
   @Deprecated(
     'Deprecated and will be removed in future-releasese as this is not the place to store regex.\n'
@@ -417,10 +368,7 @@ class AutoFormatMultipleLinksRule extends InsertRule {
     int? len,
     Object? data,
     FormatAttribute? attribute,
-    @Deprecated(
-      'No longer used and will be silently ignored and removed in future releases.',
-    )
-    Object? extraData,
+    @Deprecated('No longer used and will be silently ignored and removed in future releases.') Object? extraData,
   }) {
     // Only format when inserting text.
     if (data is! String) return null;
@@ -489,12 +437,7 @@ class AutoFormatMultipleLinksRule extends InsertRule {
         ..retain(separationLength, attributes: FormatAttribute.link.toJson())
         ..retain(
           link.length,
-          attributes: FormatAttribute(
-            key: "link",
-            scope: FormatScope.inline,
-            value: link,
-            valueType: FormatValueType.nullableString,
-          ).toJson(),
+          attributes: FormatAttribute(key: "link", scope: FormatScope.inline, value: link, valueType: FormatValueType.nullableString).toJson(),
         );
 
       // Update reference index.
@@ -519,13 +462,7 @@ class AutoFormatLinksRule extends InsertRule {
   const AutoFormatLinksRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is! String || data != ' ') {
       return null;
     }
@@ -549,12 +486,7 @@ class AutoFormatLinksRule extends InsertRule {
       }
 
       attributes.addAll(
-        FormatAttribute(
-          key: "link",
-          scope: FormatScope.inline,
-          value: link.toString(),
-          valueType: FormatValueType.nullableString,
-        ).toJson(),
+        FormatAttribute(key: "link", scope: FormatScope.inline, value: link.toString(), valueType: FormatValueType.nullableString).toJson(),
       );
       return Delta()
         ..retain(index + (len ?? 0) - cand.length)
@@ -572,13 +504,7 @@ class PreserveInlineStylesRule extends InsertRule {
   const PreserveInlineStylesRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     if (data is! String || data.contains('\n')) {
       return null;
     }
@@ -608,9 +534,7 @@ class PreserveInlineStylesRule extends InsertRule {
           final currData = currLine.data is String ? currLine.data! as String : null;
           if (currData?.startsWith('\n') == true) {
             if (prevData.trimRight().isEmpty) {
-              final back = DeltaIterator(
-                documentDelta,
-              ).skip(index - prevData.length);
+              final back = DeltaIterator(documentDelta).skip(index - prevData.length);
 
               /// Prevent link attribute from propagating over line break
               if (back != null && back.data is String && back.attributes?.containsKey(FormatAttribute.link.key) != true) {
@@ -652,13 +576,7 @@ class CatchAllInsertRule extends InsertRule {
   const CatchAllInsertRule();
 
   @override
-  Delta applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     return Delta()
       ..retain(index + (len ?? 0))
       ..insert(data);
@@ -669,9 +587,7 @@ _NextNewLine _getNextNewLine(DeltaIterator iterator) {
   Operation op;
   for (var skipped = 0; iterator.hasNext; skipped += op.length!) {
     op = iterator.next();
-    final lineBreak = (op.data is String ? op.data as String? : '')!.indexOf(
-      '\n',
-    );
+    final lineBreak = (op.data is String ? op.data as String? : '')!.indexOf('\n');
     if (lineBreak >= 0) {
       return _NextNewLine(op, skipped);
     }

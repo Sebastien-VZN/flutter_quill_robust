@@ -9,11 +9,7 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       expect(isDesktop, false);
 
-      for (final desktopPlatform in [
-        TargetPlatform.macOS,
-        TargetPlatform.linux,
-        TargetPlatform.windows,
-      ]) {
+      for (final desktopPlatform in [TargetPlatform.macOS, TargetPlatform.linux, TargetPlatform.windows]) {
         debugDefaultTargetPlatformOverride = desktopPlatform;
         expect(isDesktopApp, true);
 
@@ -25,10 +21,7 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       expect(isMobile, false);
 
-      for (final mobilePlatform in [
-        TargetPlatform.android,
-        TargetPlatform.iOS,
-      ]) {
+      for (final mobilePlatform in [TargetPlatform.android, TargetPlatform.iOS]) {
         debugDefaultTargetPlatformOverride = mobilePlatform;
         expect(isMobile, true);
 

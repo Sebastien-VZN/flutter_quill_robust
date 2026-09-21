@@ -91,9 +91,7 @@ class Document {
     }
     if (value is! String && value is! Embeddable) {
       quillDebugPrint("[DOC-INSERT-IN] value is! String && value is! Embeddable return null");
-      quillDebugPrint(
-        "ERROR : insert value is! String && value is! Embeddable return null",
-      );
+      quillDebugPrint("ERROR : insert value is! String && value is! Embeddable return null");
       return null;
     }
 
@@ -102,20 +100,12 @@ class Document {
       value = value.toJson();
     } else if ((data! as String).isEmpty) {
       quillDebugPrint("[DOC-INSERT-IN] data empty string return null");
-      quillDebugPrint(
-        "insert value (data! as String).isEmpty is Embeddable return null",
-      );
+      quillDebugPrint("insert value (data! as String).isEmpty is Embeddable return null");
       return null;
     }
 
     quillDebugPrint("[DOC-INSERT-RULES] _rules.apply RuleType.insert index=$index data=$value len=$replaceLength");
-    final delta = _rules.apply(
-      RuleType.insert,
-      this,
-      index,
-      data: value,
-      len: replaceLength,
-    );
+    final delta = _rules.apply(RuleType.insert, this, index, data: value, len: replaceLength);
     compose(delta, ChangeSource.local);
     quillDebugPrint("[DOC-INSERT-RESULT] delta retourné: ops=${delta.length} isEmpty=${delta.isEmpty}");
     return delta;
@@ -158,9 +148,7 @@ class Document {
 
     if (data is! String && data is! Embeddable && data is! Delta) {
       quillDebugPrint("[DOC-REPLACE-IN] data type invalide return null");
-      quillDebugPrint(
-        "replace value data is! String && data is! Embeddable && data is! Delta return null",
-      );
+      quillDebugPrint("replace value data is! String && data is! Embeddable && data is! Delta return null");
       return null;
     }
 
@@ -228,13 +216,7 @@ class Document {
       return delta;
     }
 
-    final formatDelta = _rules.apply(
-      RuleType.format,
-      this,
-      index,
-      len: len,
-      attribute: attribute,
-    );
+    final formatDelta = _rules.apply(RuleType.format, this, index, len: len, attribute: attribute);
     if (formatDelta.isNotEmpty) {
       compose(formatDelta, ChangeSource.local);
       delta = delta.compose(formatDelta);
@@ -294,10 +276,7 @@ class Document {
   /// Returns all styles and Embed for each node within selection
   List<StyledNodeEntry> collectAllIndividualStyleAndEmbed(int index, int len) {
     final res = queryChild(index);
-    return (res.node! as Line).collectAllIndividualStylesAndEmbed(
-      res.offset,
-      len,
-    );
+    return (res.node! as Line).collectAllIndividualStylesAndEmbed(res.offset, len);
   }
 
   /// Returns all styles for any character within the specified text range.
@@ -341,11 +320,7 @@ class Document {
   set unknownEmbedBuilder(EmbedBuilder? unknownEmbedBuilder) => _unknownEmbedBuilder = unknownEmbedBuilder;
 
   /// Returns plain text within the specified text range.
-  String getPlainText(
-    int index,
-    int len, {
-    @internal bool includeEmbeds = false,
-  }) {
+  String getPlainText(int index, int len, {@internal bool includeEmbeds = false}) {
     final res = queryChild(index);
     return (res.node! as Line).getPlainText(
       res.offset,
@@ -372,32 +347,14 @@ class Document {
   /// Search given [substring] in the whole document
   /// Supports [caseSensitive] and [wholeWord] options
   /// Returns correspondent offsets
-  List<int> search(
-    String substring, {
-    bool caseSensitive = false,
-    bool wholeWord = false,
-  }) {
+  List<int> search(String substring, {bool caseSensitive = false, bool wholeWord = false}) {
     final matches = <int>[];
     for (final node in _root.children) {
       if (node is Line) {
-        _searchLine(
-          substring,
-          caseSensitive,
-          wholeWord,
-          _searchConfig?.searchEmbedMode ?? SearchEmbedMode.none,
-          node,
-          matches,
-        );
+        _searchLine(substring, caseSensitive, wholeWord, _searchConfig?.searchEmbedMode ?? SearchEmbedMode.none, node, matches);
       } else if (node is Block) {
         for (final line in Iterable.castFrom<dynamic, Line>(node.children)) {
-          _searchLine(
-            substring,
-            caseSensitive,
-            wholeWord,
-            _searchConfig?.searchEmbedMode ?? SearchEmbedMode.none,
-            line,
-            matches,
-          );
+          _searchLine(substring, caseSensitive, wholeWord, _searchConfig?.searchEmbedMode ?? SearchEmbedMode.none, line, matches);
         }
       } else {
         throw StateError('Unreachable.');
@@ -406,14 +363,7 @@ class Document {
     return matches;
   }
 
-  void _searchLine(
-    String substring,
-    bool caseSensitive,
-    bool wholeWord,
-    SearchEmbedMode searchEmbedMode,
-    Line line,
-    List<int> matches,
-  ) {
+  void _searchLine(String substring, bool caseSensitive, bool wholeWord, SearchEmbedMode searchEmbedMode, Line line, List<int> matches) {
     var index = -1;
     final lineText = line.toPlainText();
     var pattern = RegExp.escape(substring);
@@ -543,9 +493,7 @@ class Document {
     }
     if (_delta != _root.toDelta()) {
       quillDebugPrint("[DOC-COMPOSE-MISMATCH] delta mismatch after compose");
-      quillDebugPrint(
-        'Document.compose — Compose failed: delta mismatch after compose',
-      );
+      quillDebugPrint('Document.compose — Compose failed: delta mismatch after compose');
     }
     // Guard: debugPrint replaces assert for production safety.
     cachedPlainText = null;
@@ -580,13 +528,7 @@ class Document {
     return res;
   }
 
-  static void _autoAppendNewlineAfterEmbeddable(
-    int i,
-    List<Operation> ops,
-    Operation op,
-    Delta res,
-    String type,
-  ) {
+  static void _autoAppendNewlineAfterEmbeddable(int i, List<Operation> ops, Operation op, Delta res, String type) {
     final nextOpIsEmbed = i + 1 < ops.length && ops[i + 1].isInsert && ops[i + 1].data is Map && (ops[i + 1].data! as Map).containsKey(type);
     if (nextOpIsEmbed && op.data is String && (op.data! as String).isNotEmpty && !(op.data! as String).endsWith('\n')) {
       res.push(Operation.insert('\n'));
@@ -617,19 +559,14 @@ class Document {
   }
 
   /// Returns plain text representation of this document.
-  String toPlainText([
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  ]) => cachedPlainText ??= _root.children.map((e) => e.toPlainText(embedBuilders, unknownEmbedBuilder)).join();
+  String toPlainText([Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder]) =>
+      cachedPlainText ??= _root.children.map((e) => e.toPlainText(embedBuilders, unknownEmbedBuilder)).join();
 
   @visibleForTesting
   @internal
   void loadDocument(Delta doc) {
     if (doc.isEmpty) {
-      throw ArgumentError.value(
-        doc.toString(),
-        'Document Delta cannot be empty.',
-      );
+      throw ArgumentError.value(doc.toString(), 'Document Delta cannot be empty.');
     }
 
     if (!(doc.last.data! as String).endsWith('\n')) {
@@ -640,9 +577,7 @@ class Document {
     var offset = 0;
     for (final op in doc.toList()) {
       if (!op.isInsert) {
-        quillDebugPrint(
-          "'Document can only contain insert operations but ${op.key} found.",
-        );
+        quillDebugPrint("'Document can only contain insert operations but ${op.key} found.");
         return;
       }
       final style = op.attributes != null ? Style.fromJson(op.attributes) : null;

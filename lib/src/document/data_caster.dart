@@ -15,9 +15,7 @@ class DataCaster {
   static int? toInt(Object? value, {String? context}) {
     if (value == null) return null;
     if (value is int) return value;
-    quillDebugPrint(
-      "DataCaster.toInt — type mismatch${context != null ? " ($context)" : ""} — expected int, got ${value.runtimeType}: $value",
-    );
+    quillDebugPrint("DataCaster.toInt — type mismatch${context != null ? " ($context)" : ""} — expected int, got ${value.runtimeType}: $value");
     return null;
   }
 
@@ -26,9 +24,7 @@ class DataCaster {
   static String? toStr(Object? value, {String? context}) {
     if (value == null) return null;
     if (value is String) return value;
-    quillDebugPrint(
-      "DataCaster.toStr — type mismatch${context != null ? " ($context)" : ""} — expected String, got ${value.runtimeType}: $value",
-    );
+    quillDebugPrint("DataCaster.toStr — type mismatch${context != null ? " ($context)" : ""} — expected String, got ${value.runtimeType}: $value");
     return null;
   }
 
@@ -37,9 +33,7 @@ class DataCaster {
   static bool? toBool(Object? value, {String? context}) {
     if (value == null) return null;
     if (value is bool) return value;
-    quillDebugPrint(
-      "DataCaster.toBool — type mismatch${context != null ? " ($context)" : ""} — expected bool, got ${value.runtimeType}: $value",
-    );
+    quillDebugPrint("DataCaster.toBool — type mismatch${context != null ? " ($context)" : ""} — expected bool, got ${value.runtimeType}: $value");
     return null;
   }
 
@@ -50,9 +44,7 @@ class DataCaster {
     if (value == null) return null;
     if (value is double) return value;
     if (value is int) return value.toDouble();
-    quillDebugPrint(
-      "DataCaster.toDouble — type mismatch${context != null ? " ($context)" : ""} — expected num, got ${value.runtimeType}: $value",
-    );
+    quillDebugPrint("DataCaster.toDouble — type mismatch${context != null ? " ($context)" : ""} — expected num, got ${value.runtimeType}: $value");
     return null;
   }
 }

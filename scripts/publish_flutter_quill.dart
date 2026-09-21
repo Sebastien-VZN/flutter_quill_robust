@@ -52,9 +52,7 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
   if (version.startsWith('v')) {
-    debugPrint(
-      '❌ Version ($version) should not start with `v`, as the script will add it to the tag.',
-    );
+    debugPrint('❌ Version ($version) should not start with `v`, as the script will add it to the tag.');
     exit(1);
   }
   final confirmPublish = args.elementAtOrNull(1) == '-$_confirmPublishOptionName';
@@ -63,51 +61,27 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
   if (!_isGitClean()) {
-    debugPrint(
-      '❌ Git working directory is not clean. Commit all changes and try again.',
-    );
+    debugPrint('❌ Git working directory is not clean. Commit all changes and try again.');
     exit(1);
   }
 
-  debugPrint(
-    'ℹ️ Checking if the version `$version` is already published on pub.dev...',
-  );
+  debugPrint('ℹ️ Checking if the version `$version` is already published on pub.dev...');
   if (await _isPackageVersionPublished(version)) {
-    debugPrint(
-      '❌ The version `$version` of the `$_packageName` package is already published on pub.dev.',
-    );
-    debugPrint(
-      '📦 Check the package page on pub.dev: https://pub.dev/packages/$_packageName/versions',
-    );
+    debugPrint('❌ The version `$version` of the `$_packageName` package is already published on pub.dev.');
+    debugPrint('📦 Check the package page on pub.dev: https://pub.dev/packages/$_packageName/versions');
     debugPrint('⚠️ Choose a different version and try again.');
     exit(1);
   }
-  await updatePubspecVersion(
-    newVersion: version,
-    pubspecFilePath: _targetPubspecYaml,
-  );
-  checkPubspecVersion(
-    expectedVersion: version,
-    pubspecFilePath: _targetPubspecYaml,
-  );
-  updateChangelogVersion(
-    newVersion: version,
-    changelogFilePath: _targetChangelog,
-  );
+  await updatePubspecVersion(newVersion: version, pubspecFilePath: _targetPubspecYaml);
+  checkPubspecVersion(expectedVersion: version, pubspecFilePath: _targetPubspecYaml);
+  updateChangelogVersion(newVersion: version, changelogFilePath: _targetChangelog);
 
   try {
     // To update pubspec.lock of the example
-    debugPrint(
-      'ℹ️ Running `flutter pub get` in the example directory to update `pubspec.lock`...',
-    );
+    debugPrint('ℹ️ Running `flutter pub get` in the example directory to update `pubspec.lock`...');
     Process.runSync('flutter', ['pub', 'get', '-C', _exampleDirectory]);
 
-    Process.runSync('git', [
-      'add',
-      _targetPubspecYaml,
-      _targetChangelog,
-      _targetExamplePubspecLock,
-    ]);
+    Process.runSync('git', ['add', _targetPubspecYaml, _targetChangelog, _targetExamplePubspecLock]);
 
     if (_isGitClean()) {
       debugPrint(
@@ -136,11 +110,7 @@ Future<void> main(List<String> args) async {
     final tagName = 'v$version';
 
     debugPrint('ℹ️ Committing changes...');
-    Process.runSync('git', [
-      'commit',
-      '-m',
-      'chore(release): prepare to publish $version',
-    ]);
+    Process.runSync('git', ['commit', '-m', 'chore(release): prepare to publish $version']);
 
     debugPrint('ℹ️ Creating git tag `$tagName`...');
     Process.runSync('git', ['tag', tagName]);
@@ -183,8 +153,6 @@ Future<bool> _isPackageVersionPublished(String version) async {
     case 404:
       return false;
     default:
-      throw StateError(
-        'Unexpected response status code: ${response.statusCode}\nResponse Body: ${response.body}',
-      );
+      throw StateError('Unexpected response status code: ${response.statusCode}\nResponse Body: ${response.body}');
   }
 }

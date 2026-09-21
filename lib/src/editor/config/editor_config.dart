@@ -349,39 +349,19 @@ class QuillEditorConfig {
   final ValueChanged<String>? onLaunchUrl;
 
   // Returns whether gesture is handled
-  final bool Function(
-    TapDownDetails details,
-    TextPosition Function(Offset offset),
-  )?
-  onTapDown;
+  final bool Function(TapDownDetails details, TextPosition Function(Offset offset))? onTapDown;
 
   // Returns whether gesture is handled
-  final bool Function(
-    TapUpDetails details,
-    TextPosition Function(Offset offset),
-  )?
-  onTapUp;
+  final bool Function(TapUpDetails details, TextPosition Function(Offset offset))? onTapUp;
 
   // Returns whether gesture is handled
-  final bool Function(
-    LongPressStartDetails details,
-    TextPosition Function(Offset offset),
-  )?
-  onSingleLongTapStart;
+  final bool Function(LongPressStartDetails details, TextPosition Function(Offset offset))? onSingleLongTapStart;
 
   // Returns whether gesture is handled
-  final bool Function(
-    LongPressMoveUpdateDetails details,
-    TextPosition Function(Offset offset),
-  )?
-  onSingleLongTapMoveUpdate;
+  final bool Function(LongPressMoveUpdateDetails details, TextPosition Function(Offset offset))? onSingleLongTapMoveUpdate;
 
   // Returns whether gesture is handled
-  final bool Function(
-    LongPressEndDetails details,
-    TextPosition Function(Offset offset),
-  )?
-  onSingleLongTapEnd;
+  final bool Function(LongPressEndDetails details, TextPosition Function(Offset offset))? onSingleLongTapEnd;
 
   final Iterable<EmbedBuilder>? embedBuilders;
   final EmbedBuilder? unknownEmbedBuilder;

@@ -20,14 +20,10 @@ class QuillToolbarFontSizeButton extends QuillToolbarBaseButton<QuillToolbarFont
     // production. Les options sont déjà construites et finales, on loggue
     // simplement les violations d'invariants.
     if (options.items != null && options.items!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarFontSizeButton — items is empty, will use defaults',
-      );
+      quillDebugPrint('QuillToolbarFontSizeButton — items is empty, will use defaults');
     }
     if (options.initialValue != null && options.initialValue!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarFontSizeButton — initialValue is empty, ignoring',
-      );
+      quillDebugPrint('QuillToolbarFontSizeButton — initialValue is empty, ignoring');
     }
   }
 
@@ -41,14 +37,7 @@ class QuillToolbarFontSizeButtonState
   final _menuController = MenuController();
 
   Map<String, String> get _items {
-    final fontSizes =
-        options.items ??
-        {
-          context.loc.small: 'small',
-          context.loc.large: 'large',
-          context.loc.huge: 'huge',
-          context.loc.clear: '0',
-        };
+    final fontSizes = options.items ?? {context.loc.small: 'small', context.loc.large: 'large', context.loc.huge: 'huge', context.loc.clear: '0'};
     return fontSizes;
   }
 
@@ -127,32 +116,19 @@ class QuillToolbarFontSizeButtonState
                 currentValue = _defaultDisplayText;
               }
               if (keyName != null) {
-                controller.formatSelection(
-                  FormatAttribute.fromKeyValue(
-                    FormatAttribute.size.key,
-                    newValue == '0' ? null : newValue,
-                  ),
-                );
+                controller.formatSelection(FormatAttribute.fromKeyValue(FormatAttribute.size.key, newValue == '0' ? null : newValue));
                 options.onSelected?.call(newValue);
               }
             });
           },
-          child: Text(
-            fontSize.key,
-            style: TextStyle(
-              color: fontSize.value == '0' ? options.defaultItemColor : null,
-            ),
-          ),
+          child: Text(fontSize.key, style: TextStyle(color: fontSize.value == '0' ? options.defaultItemColor : null)),
         );
       }).toList(),
       child: Builder(
         builder: (context) {
           final isMaterial3 = Theme.of(context).useMaterial3;
           if (!isMaterial3) {
-            return RawMaterialButton(
-              onPressed: _onDropdownButtonPressed,
-              child: _buildContent(context),
-            );
+            return RawMaterialButton(onPressed: _onDropdownButtonPressed, child: _buildContent(context));
           }
           return QuillToolbarIconButton(
             tooltip: tooltip,

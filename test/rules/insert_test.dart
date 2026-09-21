@@ -33,11 +33,7 @@ void main() {
           ..retain(6)
           ..insert('X', attributes: <String, dynamic>{'bold': true}),
       );
-      expect(
-        rule.apply(document, 16, data: 'X', len: 0),
-        null,
-        reason: 'insertion with no attributes',
-      );
+      expect(rule.apply(document, 16, data: 'X', len: 0), null, reason: 'insertion with no attributes');
     });
 
     test('Insert at start of line', () {
@@ -66,11 +62,7 @@ void main() {
           ..retain(13)
           ..insert('X', attributes: <String, dynamic>{'bold': true}),
       );
-      expect(
-        rule.apply(document, 14, data: 'X', len: 0),
-        null,
-        reason: 'insertion before "plain" has no attributes',
-      );
+      expect(rule.apply(document, 14, data: 'X', len: 0), null, reason: 'insertion before "plain" has no attributes');
     });
 
     test('Insert on first line of document with bold text', () {
@@ -106,11 +98,7 @@ void main() {
         ..insert('data\n', attributes: <String, dynamic>{'bold': true});
       final document = Document.fromDelta(delta);
       //
-      expect(
-        rule.apply(document, 0, data: 'X', len: 0),
-        null,
-        reason: 'Insert before image must pickup inline attribute for the image',
-      );
+      expect(rule.apply(document, 0, data: 'X', len: 0), null, reason: 'Insert before image must pickup inline attribute for the image');
       expect(
         rule.apply(document, 1, data: 'X', len: 0),
         Delta()
@@ -122,10 +110,7 @@ void main() {
 
     test('Insert around image with inline attribute', () {
       final delta = Delta()
-        ..insert(
-          <String, String>{'image': 'url'},
-          attributes: <String, dynamic>{'bold': true},
-        )
+        ..insert(<String, String>{'image': 'url'}, attributes: <String, dynamic>{'bold': true})
         ..insert('data\n', attributes: <String, dynamic>{'bold': true});
       final document = Document.fromDelta(delta);
       //
@@ -160,21 +145,12 @@ void main() {
 
     test('Insert around multiple images', () {
       final delta = Delta()
-        ..insert(
-          <String, String>{'image': 'url'},
-          attributes: <String, dynamic>{'bold': true},
-        )
-        ..insert(
-          <String, String>{'image': 'url2'},
-          attributes: <String, dynamic>{'italic': true},
-        )
+        ..insert(<String, String>{'image': 'url'}, attributes: <String, dynamic>{'bold': true})
+        ..insert(<String, String>{'image': 'url2'}, attributes: <String, dynamic>{'italic': true})
         ..insert('data\n', attributes: <String, dynamic>{'underline': true});
       final document = Document.fromDelta(delta);
       //
-      expect(
-        rule.apply(document, 0, data: 'X', len: 0),
-        Delta()..insert('X', attributes: <String, dynamic>{'bold': true}),
-      );
+      expect(rule.apply(document, 0, data: 'X', len: 0), Delta()..insert('X', attributes: <String, dynamic>{'bold': true}));
       expect(
         rule.apply(document, 1, data: 'X', len: 0),
         Delta()
@@ -191,15 +167,9 @@ void main() {
 
     test('Insert around mix of text and images', () {
       final delta = Delta()
-        ..insert(
-          <String, String>{'image': 'url'},
-          attributes: <String, dynamic>{'bold': true},
-        )
+        ..insert(<String, String>{'image': 'url'}, attributes: <String, dynamic>{'bold': true})
         ..insert('p\n')
-        ..insert(
-          <String, String>{'image': 'url2'},
-          attributes: <String, dynamic>{'italic': true},
-        )
+        ..insert(<String, String>{'image': 'url2'}, attributes: <String, dynamic>{'italic': true})
         ..insert('data\n', attributes: <String, dynamic>{'underline': true});
       final document = Document.fromDelta(delta);
       //
@@ -214,15 +184,9 @@ void main() {
     test('Insert around images with NL', () {
       final delta = Delta()
         ..insert('\n\n\n', attributes: <String, dynamic>{'strike': true})
-        ..insert(
-          <String, String>{'image': 'url'},
-          attributes: <String, dynamic>{'bold': true},
-        )
+        ..insert(<String, String>{'image': 'url'}, attributes: <String, dynamic>{'bold': true})
         ..insert('\n\n\n', attributes: <String, dynamic>{'strike': true})
-        ..insert(
-          <String, String>{'image': 'url2'},
-          attributes: <String, dynamic>{'italic': true},
-        )
+        ..insert(<String, String>{'image': 'url2'}, attributes: <String, dynamic>{'italic': true})
         ..insert('data\n', attributes: <String, dynamic>{'underline': true});
       final document = Document.fromDelta(delta);
       //
@@ -263,20 +227,13 @@ void main() {
         ..insert('\n\n', attributes: <String, dynamic>{'list': 'ordered'})
         ..insert('D', attributes: <String, dynamic>{'strike': true})
         ..insert('\n', attributes: <String, dynamic>{'list': 'ordered'})
-        ..insert(
-          <String, String>{'image': 'url'},
-          attributes: <String, dynamic>{'bold': true},
-        )
+        ..insert(<String, String>{'image': 'url'}, attributes: <String, dynamic>{'bold': true})
         ..insert('\n', attributes: <String, dynamic>{'list': 'ordered'})
         ..insert(' plain\n');
       final document = Document.fromDelta(delta);
       //
       expect(rule.apply(document, 0, data: 'X', len: 0), null);
-      expect(
-        rule.apply(document, 5, data: 'X', len: 0),
-        null,
-        reason: '1. plain text',
-      );
+      expect(rule.apply(document, 5, data: 'X', len: 0), null, reason: '1. plain text');
       expect(
         rule.apply(document, 11, data: 'X', len: 0),
         Delta()
@@ -307,18 +264,12 @@ void main() {
       );
       expect(rule.apply(document, 20, data: 'X', len: 0), null);
       //
-      expect(
-        rule.apply(document, 16, data: LogicalKeyboardKey.enter, len: 0),
-        null,
-      );
+      expect(rule.apply(document, 16, data: LogicalKeyboardKey.enter, len: 0), null);
     });
 
     test('Insert around link, insert within link label', () {
       final delta = Delta()
-        ..insert(
-          <String, String>{'image': 'imageUrl'},
-          attributes: <String, dynamic>{'link': 'linkURL'},
-        )
+        ..insert(<String, String>{'image': 'imageUrl'}, attributes: <String, dynamic>{'link': 'linkURL'})
         ..insert('data\n')
         ..insert('link', attributes: <String, dynamic>{'link': 'linkURL', 'bold': true})
         ..insert('\n');
@@ -376,10 +327,7 @@ void main() {
       final document = Document.fromDelta(delta);
 
       for (final link in validLinks) {
-        expect(
-          rule.apply(document, 0, data: link, len: 0),
-          Delta()..insert(link, attributes: {'link': link}),
-        );
+        expect(rule.apply(document, 0, data: link, len: 0), Delta()..insert(link, attributes: {'link': link}));
       }
     });
 

@@ -34,13 +34,7 @@ class QuillStyles extends InheritedWidget {
 /// paragraphs.
 @immutable
 class DefaultTextBlockStyle {
-  const DefaultTextBlockStyle(
-    this.style,
-    this.horizontalSpacing,
-    this.verticalSpacing,
-    this.lineSpacing,
-    this.decoration,
-  );
+  const DefaultTextBlockStyle(this.style, this.horizontalSpacing, this.verticalSpacing, this.lineSpacing, this.decoration);
 
   /// Base text style for a text block.
   final TextStyle style;
@@ -163,17 +157,7 @@ class InlineCodeStyle {
   }
 
   @override
-  int get hashCode => Object.hash(
-    style,
-    header1,
-    header2,
-    header3,
-    header4,
-    header5,
-    header6,
-    backgroundColor,
-    radius,
-  );
+  int get hashCode => Object.hash(style, header1, header2, header3, header4, header5, header6, backgroundColor, radius);
 }
 
 @immutable
@@ -290,20 +274,12 @@ class DefaultStyles {
   DefaultStyles getInstance(BuildContext context) {
     final themeData = Theme.of(context);
     final defaultTextStyle = DefaultTextStyle.of(context);
-    final baseStyle = defaultTextStyle.style.copyWith(
-      fontSize: 16,
-      height: 1.15,
-      decoration: TextDecoration.none,
-    );
+    final baseStyle = defaultTextStyle.style.copyWith(fontSize: 16, height: 1.15, decoration: TextDecoration.none);
     const baseHorizontalSpacing = HorizontalSpacing.zero;
     const baseVerticalSpacing = VerticalSpacing(6, 0);
     final fontFamily = themeData.isCupertino ? 'Menlo' : 'Roboto Mono';
 
-    final inlineCodeStyle = TextStyle(
-      fontSize: 14,
-      color: themeData.colorScheme.primary.withValues(alpha: 0.8),
-      fontFamily: fontFamily,
-    );
+    final inlineCodeStyle = TextStyle(fontSize: 14, color: themeData.colorScheme.primary.withValues(alpha: 0.8), fontFamily: fontFamily);
 
     return DefaultStyles(
       h1: DefaultTextBlockStyle(
@@ -411,27 +387,11 @@ class DefaultStyles {
         VerticalSpacing.zero,
         null,
       ),
-      lineHeightDouble: DefaultTextBlockStyle(
-        baseStyle.copyWith(height: 2),
-        baseHorizontalSpacing,
-        VerticalSpacing.zero,
-        VerticalSpacing.zero,
-        null,
-      ),
-      paragraph: DefaultTextBlockStyle(
-        baseStyle,
-        baseHorizontalSpacing,
-        VerticalSpacing.zero,
-        VerticalSpacing.zero,
-        null,
-      ),
+      lineHeightDouble: DefaultTextBlockStyle(baseStyle.copyWith(height: 2), baseHorizontalSpacing, VerticalSpacing.zero, VerticalSpacing.zero, null),
+      paragraph: DefaultTextBlockStyle(baseStyle, baseHorizontalSpacing, VerticalSpacing.zero, VerticalSpacing.zero, null),
       bold: const TextStyle(fontWeight: FontWeight.bold),
-      subscript: const TextStyle(
-        fontFeatures: [FontFeature.liningFigures(), FontFeature.subscripts()],
-      ),
-      superscript: const TextStyle(
-        fontFeatures: [FontFeature.liningFigures(), FontFeature.superscripts()],
-      ),
+      subscript: const TextStyle(fontFeatures: [FontFeature.liningFigures(), FontFeature.subscripts()]),
+      superscript: const TextStyle(fontFeatures: [FontFeature.liningFigures(), FontFeature.superscripts()]),
       italic: const TextStyle(fontStyle: FontStyle.italic),
       small: const TextStyle(fontSize: 12),
       underline: const TextStyle(decoration: TextDecoration.underline),
@@ -440,50 +400,26 @@ class DefaultStyles {
         backgroundColor: themeData.brightness == Brightness.dark ? Colors.black87 : Colors.grey.shade100,
         radius: const Radius.circular(3),
         style: inlineCodeStyle,
-        header1: inlineCodeStyle.copyWith(
-          fontSize: 32,
-          fontWeight: FontWeight.w500,
-        ),
-        header2: inlineCodeStyle.copyWith(
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
-        ),
-        header3: inlineCodeStyle.copyWith(
-          fontSize: 18,
-          fontWeight: FontWeight.w500,
-        ),
+        header1: inlineCodeStyle.copyWith(fontSize: 32, fontWeight: FontWeight.w500),
+        header2: inlineCodeStyle.copyWith(fontSize: 22, fontWeight: FontWeight.w500),
+        header3: inlineCodeStyle.copyWith(fontSize: 18, fontWeight: FontWeight.w500),
       ),
-      link: TextStyle(
-        color: themeData.colorScheme.secondary,
-        decoration: TextDecoration.underline,
-      ),
+      link: TextStyle(color: themeData.colorScheme.secondary, decoration: TextDecoration.underline),
       placeHolder: DefaultTextBlockStyle(
-        defaultTextStyle.style.copyWith(
-          fontSize: 20,
-          height: 1.5,
-          color: Colors.grey.withValues(alpha: 0.6),
-        ),
+        defaultTextStyle.style.copyWith(fontSize: 20, height: 1.5, color: Colors.grey.withValues(alpha: 0.6)),
         baseHorizontalSpacing,
         VerticalSpacing.zero,
         VerticalSpacing.zero,
         null,
       ),
-      lists: DefaultListBlockStyle(
-        baseStyle,
-        baseHorizontalSpacing,
-        baseVerticalSpacing,
-        const VerticalSpacing(0, 6),
-        null,
-      ),
+      lists: DefaultListBlockStyle(baseStyle, baseHorizontalSpacing, baseVerticalSpacing, const VerticalSpacing(0, 6), null),
       quote: DefaultTextBlockStyle(
         TextStyle(color: baseStyle.color!.withValues(alpha: 0.6)),
         baseHorizontalSpacing,
         baseVerticalSpacing,
         const VerticalSpacing(6, 2),
         BoxDecoration(
-          border: Border(
-            left: BorderSide(width: 4, color: Colors.grey.shade300),
-          ),
+          border: Border(left: BorderSide(width: 4, color: Colors.grey.shade300)),
         ),
       ),
       code: DefaultTextBlockStyle(
@@ -496,32 +432,11 @@ class DefaultStyles {
         baseHorizontalSpacing,
         baseVerticalSpacing,
         VerticalSpacing.zero,
-        BoxDecoration(
-          color: themeData.brightness == Brightness.dark ? Colors.black87 : Colors.grey.shade50,
-          borderRadius: BorderRadius.circular(2),
-        ),
+        BoxDecoration(color: themeData.brightness == Brightness.dark ? Colors.black87 : Colors.grey.shade50, borderRadius: BorderRadius.circular(2)),
       ),
-      indent: DefaultTextBlockStyle(
-        baseStyle,
-        baseHorizontalSpacing,
-        baseVerticalSpacing,
-        const VerticalSpacing(0, 6),
-        null,
-      ),
-      align: DefaultTextBlockStyle(
-        baseStyle,
-        baseHorizontalSpacing,
-        VerticalSpacing.zero,
-        VerticalSpacing.zero,
-        null,
-      ),
-      leading: DefaultTextBlockStyle(
-        baseStyle,
-        baseHorizontalSpacing,
-        VerticalSpacing.zero,
-        VerticalSpacing.zero,
-        null,
-      ),
+      indent: DefaultTextBlockStyle(baseStyle, baseHorizontalSpacing, baseVerticalSpacing, const VerticalSpacing(0, 6), null),
+      align: DefaultTextBlockStyle(baseStyle, baseHorizontalSpacing, VerticalSpacing.zero, VerticalSpacing.zero, null),
+      leading: DefaultTextBlockStyle(baseStyle, baseHorizontalSpacing, VerticalSpacing.zero, VerticalSpacing.zero, null),
       sizeSmall: const TextStyle(fontSize: 10),
       sizeLarge: const TextStyle(fontSize: 18),
       sizeHuge: const TextStyle(fontSize: 22),

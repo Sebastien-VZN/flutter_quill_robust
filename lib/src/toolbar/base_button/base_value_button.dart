@@ -8,12 +8,7 @@ import 'package:meta/meta.dart';
 @internal
 abstract class QuillToolbarBaseButton<T extends QuillToolbarBaseButtonOptions<T, E>, E extends QuillToolbarBaseButtonExtraOptions>
     extends StatefulWidget {
-  const QuillToolbarBaseButton({
-    required this.controller,
-    required this.options,
-    this.baseOptions,
-    super.key,
-  });
+  const QuillToolbarBaseButton({required this.controller, required this.options, this.baseOptions, super.key});
 
   final T options;
 
@@ -53,10 +48,8 @@ abstract class QuillToolbarCommonButtonState<
 
   QuillToolbarButtonOptionsChildBuilder<T, E> get childBuilder => _optionsResolver.childBuilder;
 
-  QuillToolbarButtonOptionsResolver<T, E> get _optionsResolver => QuillToolbarButtonOptionsResolver<T, E>(
-    baseOptions: widget.baseOptions,
-    specificOptions: options,
-  );
+  QuillToolbarButtonOptionsResolver<T, E> get _optionsResolver =>
+      QuillToolbarButtonOptionsResolver<T, E>(baseOptions: widget.baseOptions, specificOptions: options);
 }
 
 /// The [W] is the widget that creates this State

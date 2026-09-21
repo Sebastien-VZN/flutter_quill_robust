@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
 class QuillToolbarSearchButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarSearchButtonExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarSearchButtonExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 class QuillToolbarSearchButtonOptions extends QuillToolbarBaseButtonOptions<QuillToolbarSearchButtonOptions, QuillToolbarSearchButtonExtraOptions> {

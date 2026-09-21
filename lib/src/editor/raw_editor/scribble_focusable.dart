@@ -95,9 +95,7 @@ class _ScribbleFocusableState extends State<ScribbleFocusable> implements Scribb
     final intersection = calculatedBounds.intersect(rect);
     final result = HitTestResult();
     WidgetsBinding.instance.hitTestInView(result, intersection.center, viewId);
-    return result.path.any(
-      (entry) => entry.target == _renderBoxForEditor || entry.target == _renderBoxForBounds,
-    );
+    return result.path.any((entry) => entry.target == _renderBoxForEditor || entry.target == _renderBoxForBounds);
   }
 
   @override

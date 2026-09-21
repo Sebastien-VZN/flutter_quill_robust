@@ -54,9 +54,7 @@ class _QuillToolbarSelectLineHeightStyleDropdownButtonState extends QuillToolbar
   }
 
   @override
-  void didUpdateWidget(
-    covariant QuillToolbarSelectLineHeightStyleDropdownButton oldWidget,
-  ) {
+  void didUpdateWidget(covariant QuillToolbarSelectLineHeightStyleDropdownButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller == widget.controller) {
       return;
@@ -79,9 +77,7 @@ class _QuillToolbarSelectLineHeightStyleDropdownButtonState extends QuillToolbar
   FormatAttribute _getLineHeightValue() {
     final attr = widget.controller.toolbarButtonToggler[FormatAttribute.lineHeight.key];
     if (attr != null) {
-      widget.controller.toolbarButtonToggler.remove(
-        FormatAttribute.lineHeight.key,
-      );
+      widget.controller.toolbarButtonToggler.remove(FormatAttribute.lineHeight.key);
       return attr;
     }
     return widget.controller.getSelectionStyle().attributes[FormatAttribute.lineHeight.key] ?? FormatAttribute.lineHeight;
@@ -97,12 +93,7 @@ class _QuillToolbarSelectLineHeightStyleDropdownButtonState extends QuillToolbar
 
   List<FormatAttribute> get lineHeightAttributes {
     return widget.options.attributes ??
-        [
-          FormatAttribute.lineHeightNormal,
-          FormatAttribute.lineHeightTight,
-          FormatAttribute.lineHeightOneAndHalf,
-          FormatAttribute.lineHeightDouble,
-        ];
+        [FormatAttribute.lineHeightNormal, FormatAttribute.lineHeightTight, FormatAttribute.lineHeightOneAndHalf, FormatAttribute.lineHeightDouble];
   }
 
   void _onPressed(FormatAttribute e) {
@@ -146,25 +137,14 @@ class _QuillToolbarSelectLineHeightStyleDropdownButtonState extends QuillToolbar
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                _label(_selectedItem),
-                style: widget.options.textStyle ?? TextStyle(fontSize: iconSize / 1.15),
-              ),
+              Text(_label(_selectedItem), style: widget.options.textStyle ?? TextStyle(fontSize: iconSize / 1.15)),
               Icon(Icons.arrow_drop_down, size: iconSize * iconButtonFactor),
             ],
           );
           if (!isMaterial3) {
-            return RawMaterialButton(
-              onPressed: _onDropdownButtonPressed,
-              child: child,
-            );
+            return RawMaterialButton(onPressed: _onDropdownButtonPressed, child: child);
           }
-          return _QuillToolbarLineHeightIcon(
-            iconTheme: iconTheme,
-            tooltip: tooltip,
-            onPressed: _onDropdownButtonPressed,
-            child: child,
-          );
+          return _QuillToolbarLineHeightIcon(iconTheme: iconTheme, tooltip: tooltip, onPressed: _onDropdownButtonPressed, child: child);
         },
       ),
     );
@@ -181,12 +161,7 @@ class _QuillToolbarSelectLineHeightStyleDropdownButtonState extends QuillToolbar
 }
 
 class _QuillToolbarLineHeightIcon extends StatelessWidget {
-  const _QuillToolbarLineHeightIcon({
-    required this.tooltip,
-    required this.iconTheme,
-    required this.onPressed,
-    required this.child,
-  });
+  const _QuillToolbarLineHeightIcon({required this.tooltip, required this.iconTheme, required this.onPressed, required this.child});
 
   final Row child;
   final void Function() onPressed;
@@ -195,12 +170,6 @@ class _QuillToolbarLineHeightIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return QuillToolbarIconButton(
-      icon: child,
-      isSelected: false,
-      iconTheme: iconTheme,
-      tooltip: tooltip,
-      onPressed: onPressed,
-    );
+    return QuillToolbarIconButton(icon: child, isSelected: false, iconTheme: iconTheme, tooltip: tooltip, onPressed: onPressed);
   }
 }

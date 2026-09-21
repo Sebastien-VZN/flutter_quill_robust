@@ -8,11 +8,8 @@ const _codeChar = '`';
 final CharacterShortcutEvent formatAsterisksToItalic = CharacterShortcutEvent(
   key: 'Format single asterisks to italic',
   character: _asterisk,
-  handler: (controller) => handleFormatByWrappingWithSingleCharacter(
-    controller: controller,
-    character: _asterisk,
-    formatStyle: SingleCharacterFormatStyle.italic,
-  ),
+  handler: (controller) =>
+      handleFormatByWrappingWithSingleCharacter(controller: controller, character: _asterisk, formatStyle: SingleCharacterFormatStyle.italic),
 );
 
 final CharacterShortcutEvent formatStrikeToStrikethrough = CharacterShortcutEvent(
@@ -28,9 +25,6 @@ final CharacterShortcutEvent formatStrikeToStrikethrough = CharacterShortcutEven
 final CharacterShortcutEvent formatCodeCharToInlineCode = CharacterShortcutEvent(
   key: 'Format single code to inline code style',
   character: _codeChar,
-  handler: (controller) => handleFormatByWrappingWithSingleCharacter(
-    controller: controller,
-    character: _codeChar,
-    formatStyle: SingleCharacterFormatStyle.code,
-  ),
+  handler: (controller) =>
+      handleFormatByWrappingWithSingleCharacter(controller: controller, character: _codeChar, formatStyle: SingleCharacterFormatStyle.code),
 );

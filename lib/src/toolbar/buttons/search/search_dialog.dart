@@ -37,20 +37,10 @@ class QuillToolbarSearchDialogChildBuilderExtraOptions {
   final bool wholeWord;
 }
 
-typedef QuillToolbarSearchDialogChildBuilder =
-    Widget Function(
-      QuillToolbarSearchDialogChildBuilderExtraOptions extraOptions,
-    );
+typedef QuillToolbarSearchDialogChildBuilder = Widget Function(QuillToolbarSearchDialogChildBuilderExtraOptions extraOptions);
 
 class QuillToolbarSearchDialog extends StatefulWidget {
-  const QuillToolbarSearchDialog({
-    required this.controller,
-    this.dialogTheme,
-    this.text,
-    this.childBuilder,
-    this.searchBarAlignment,
-    super.key,
-  });
+  const QuillToolbarSearchDialog({required this.controller, this.dialogTheme, this.text, this.childBuilder, this.searchBarAlignment, super.key});
 
   final QuillController controller;
   final QuillDialogTheme? dialogTheme;
@@ -148,11 +138,7 @@ class QuillToolbarSearchDialogState extends State<QuillToolbarSearchDialog> {
           Expanded(
             child: TextField(
               style: widget.dialogTheme?.inputTextStyle,
-              decoration: InputDecoration(
-                isDense: true,
-                suffixText: matchShown,
-                suffixStyle: widget.dialogTheme?.labelTextStyle,
-              ),
+              decoration: InputDecoration(isDense: true, suffixText: matchShown, suffixStyle: widget.dialogTheme?.labelTextStyle),
               autofocus: true,
               onChanged: _textChanged,
               textInputAction: TextInputAction.done,
@@ -183,11 +169,7 @@ class QuillToolbarSearchDialogState extends State<QuillToolbarSearchDialog> {
               controlAffinity: ListTileControlAffinity.leading,
               visualDensity: VisualDensity.compact,
               contentPadding: EdgeInsets.zero,
-              title: Text(
-                context.loc.caseSensitive,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              title: Text(context.loc.caseSensitive, maxLines: 1, overflow: TextOverflow.ellipsis),
               value: _caseSensitive,
               onChanged: (value) {
                 setState(() {
@@ -202,11 +184,7 @@ class QuillToolbarSearchDialogState extends State<QuillToolbarSearchDialog> {
               controlAffinity: ListTileControlAffinity.leading,
               visualDensity: VisualDensity.compact,
               contentPadding: EdgeInsets.zero,
-              title: Text(
-                context.loc.wholeWord,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              title: Text(context.loc.wholeWord, maxLines: 1, overflow: TextOverflow.ellipsis),
               value: _wholeWord,
               onChanged: (value) {
                 setState(() {
@@ -251,10 +229,7 @@ class QuillToolbarSearchDialogState extends State<QuillToolbarSearchDialog> {
   void _findText() {
     void clearSelection() {
       widget.controller.updateSelection(
-        TextSelection(
-          baseOffset: widget.controller.selection.baseOffset,
-          extentOffset: widget.controller.selection.baseOffset,
-        ),
+        TextSelection(baseOffset: widget.controller.selection.baseOffset, extentOffset: widget.controller.selection.baseOffset),
         ChangeSource.local,
       );
     }
@@ -269,11 +244,7 @@ class QuillToolbarSearchDialogState extends State<QuillToolbarSearchDialog> {
     }
     setState(() {
       final currPos = _offsets.isNotEmpty ? _offsets[_index] : 0;
-      _offsets = widget.controller.document.search(
-        _text,
-        caseSensitive: _caseSensitive,
-        wholeWord: _wholeWord,
-      );
+      _offsets = widget.controller.document.search(_text, caseSensitive: _caseSensitive, wholeWord: _wholeWord);
       _index = 0;
       if (_offsets.isEmpty) {
         clearSelection();
@@ -299,10 +270,7 @@ class QuillToolbarSearchDialogState extends State<QuillToolbarSearchDialog> {
     if (leaf is Embed) {
       len = 1;
     }
-    widget.controller.updateSelection(
-      TextSelection(baseOffset: offset, extentOffset: offset + len),
-      ChangeSource.local,
-    );
+    widget.controller.updateSelection(TextSelection(baseOffset: offset, extentOffset: offset + len), ChangeSource.local);
   }
 
   void _moveToPrevious() {

@@ -20,15 +20,11 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
   TextRange _expandNonCollapsedRange(TextEditingValue value) {
     final selection = value.selection;
     if (!selection.isValid) {
-      quillDebugPrint(
-        '_expandNonCollapsedRange — selection is invalid, returning empty range',
-      );
+      quillDebugPrint('_expandNonCollapsedRange — selection is invalid, returning empty range');
       return TextRange.empty;
     }
     if (selection.isCollapsed) {
-      quillDebugPrint(
-        '_expandNonCollapsedRange — selection is collapsed, returning selection as-is',
-      );
+      quillDebugPrint('_expandNonCollapsedRange — selection is collapsed, returning selection as-is');
       return selection;
     }
     final atomicBoundary = QuillEditorCharacterBoundary(value);
@@ -43,9 +39,7 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
   Object? invoke(T intent, [BuildContext? context]) {
     final selection = state.textEditingValue.selection;
     if (!selection.isValid) {
-      quillDebugPrint(
-        'DeleteTextAction.invoke — selection is invalid, returning null',
-      );
+      quillDebugPrint('DeleteTextAction.invoke — selection is invalid, returning null');
       return null;
     }
 
@@ -53,12 +47,7 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
       if (!selection.isCollapsed) {
         return Actions.invoke(
           context!,
-          ReplaceTextIntent(
-            state.textEditingValue,
-            '',
-            _expandNonCollapsedRange(state.textEditingValue),
-            SelectionChangedCause.keyboard,
-          ),
+          ReplaceTextIntent(state.textEditingValue, '', _expandNonCollapsedRange(state.textEditingValue), SelectionChangedCause.keyboard),
         );
       }
 
@@ -69,12 +58,7 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
       if (!textBoundary.textEditingValue.selection.isCollapsed) {
         return Actions.invoke(
           context!,
-          ReplaceTextIntent(
-            state.textEditingValue,
-            '',
-            _expandNonCollapsedRange(textBoundary.textEditingValue),
-            SelectionChangedCause.keyboard,
-          ),
+          ReplaceTextIntent(state.textEditingValue, '', _expandNonCollapsedRange(textBoundary.textEditingValue), SelectionChangedCause.keyboard),
         );
       }
 
@@ -83,9 +67,7 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
         ReplaceTextIntent(
           textBoundary.textEditingValue,
           '',
-          textBoundary.getTextBoundaryAt(
-            textBoundary.textEditingValue.selection.base,
-          ),
+          textBoundary.getTextBoundaryAt(textBoundary.textEditingValue.selection.base),
           SelectionChangedCause.keyboard,
         ),
       );
@@ -105,14 +87,7 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
         for (final key in style.attributes.keys) {
           if (FormatAttribute.inlineKeys.contains(key)) {
             if (!target.containsKey(key)) {
-              target = target.put(
-                FormatAttribute(
-                  key: key,
-                  scope: FormatScope.inline,
-                  value: null,
-                  valueType: FormatValueType.nullableString,
-                ),
-              );
+              target = target.put(FormatAttribute(key: key, scope: FormatScope.inline, value: null, valueType: FormatValueType.nullableString));
             }
           }
         }
@@ -120,15 +95,9 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
         /// Backspace at start of empty line should remove any block attributes
         final nextStyle = state.controller.getSelectionStyle();
         if (state.controller.document.getPlainText(start, 1) == '\n') {
-          if (nextStyle.attributes.values.any(
-            (a) => a.scope == FormatScope.block,
-          )) {
-            for (final attr in nextStyle.values.where(
-              (a) => a.scope == FormatScope.block,
-            )) {
-              state.controller.formatSelection(
-                FormatAttribute.clone(attr, null),
-              );
+          if (nextStyle.attributes.values.any((a) => a.scope == FormatScope.block)) {
+            for (final attr in nextStyle.values.where((a) => a.scope == FormatScope.block)) {
+              state.controller.formatSelection(FormatAttribute.clone(attr, null));
               target.attributes.removeWhere((k, v) => k == attr.key);
             }
           }
@@ -149,11 +118,7 @@ class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extend
 }
 
 class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementIntent> extends ContextAction<T> {
-  QuillEditorUpdateTextSelectionAction(
-    this.state,
-    this.ignoreNonCollapsedSelection,
-    this.getTextBoundariesForIntent,
-  );
+  QuillEditorUpdateTextSelectionAction(this.state, this.ignoreNonCollapsedSelection, this.getTextBoundariesForIntent);
 
   final QuillRawEditorState state;
   final bool ignoreNonCollapsedSelection;
@@ -163,9 +128,7 @@ class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementInt
   Object? invoke(T intent, [BuildContext? context]) {
     final selection = state.textEditingValue.selection;
     if (!selection.isValid) {
-      quillDebugPrint(
-        'ExtendSelectionByCharacterBoundaryAction.invoke — selection is invalid, returning null',
-      );
+      quillDebugPrint('ExtendSelectionByCharacterBoundaryAction.invoke — selection is invalid, returning null');
       return null;
     }
 
@@ -177,9 +140,7 @@ class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementInt
         return selection;
       }
       if (selection.isCollapsed) {
-        quillDebugPrint(
-          'collapse — selection is already collapsed, returning as-is',
-        );
+        quillDebugPrint('collapse — selection is already collapsed, returning as-is');
         return selection;
       }
       return selection.copyWith(
@@ -189,14 +150,7 @@ class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementInt
     }
 
     if (!selection.isCollapsed && !ignoreNonCollapsedSelection && collapseSelection) {
-      return Actions.invoke(
-        context!,
-        UpdateSelectionIntent(
-          state.textEditingValue,
-          collapse(selection),
-          SelectionChangedCause.keyboard,
-        ),
-      );
+      return Actions.invoke(context!, UpdateSelectionIntent(state.textEditingValue, collapse(selection), SelectionChangedCause.keyboard));
     }
 
     final textBoundary = getTextBoundariesForIntent(intent);
@@ -205,14 +159,7 @@ class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementInt
       return null;
     }
     if (!textBoundarySelection.isCollapsed && !ignoreNonCollapsedSelection && collapseSelection) {
-      return Actions.invoke(
-        context!,
-        UpdateSelectionIntent(
-          state.textEditingValue,
-          collapse(textBoundarySelection),
-          SelectionChangedCause.keyboard,
-        ),
-      );
+      return Actions.invoke(context!, UpdateSelectionIntent(state.textEditingValue, collapse(textBoundarySelection), SelectionChangedCause.keyboard));
     }
 
     final extent = textBoundarySelection.extent;
@@ -226,22 +173,11 @@ class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementInt
         (selection.baseOffset < selection.extentOffset != newSelection.baseOffset < newSelection.extentOffset)) {
       return Actions.invoke(
         context!,
-        UpdateSelectionIntent(
-          state.textEditingValue,
-          TextSelection.fromPosition(selection.base),
-          SelectionChangedCause.keyboard,
-        ),
+        UpdateSelectionIntent(state.textEditingValue, TextSelection.fromPosition(selection.base), SelectionChangedCause.keyboard),
       );
     }
 
-    return Actions.invoke(
-      context!,
-      UpdateSelectionIntent(
-        textBoundary.textEditingValue,
-        newSelection,
-        SelectionChangedCause.keyboard,
-      ),
-    );
+    return Actions.invoke(context!, UpdateSelectionIntent(textBoundary.textEditingValue, newSelection, SelectionChangedCause.keyboard));
   }
 
   @override
@@ -249,27 +185,16 @@ class QuillEditorUpdateTextSelectionAction<T extends DirectionalCaretMovementInt
 }
 
 class QuillEditorExtendSelectionOrCaretPositionAction extends ContextAction<ExtendSelectionToNextWordBoundaryOrCaretLocationIntent> {
-  QuillEditorExtendSelectionOrCaretPositionAction(
-    this.state,
-    this.getTextBoundariesForIntent,
-  );
+  QuillEditorExtendSelectionOrCaretPositionAction(this.state, this.getTextBoundariesForIntent);
 
   final QuillRawEditorState state;
-  final QuillEditorTextBoundary Function(
-    ExtendSelectionToNextWordBoundaryOrCaretLocationIntent intent,
-  )
-  getTextBoundariesForIntent;
+  final QuillEditorTextBoundary Function(ExtendSelectionToNextWordBoundaryOrCaretLocationIntent intent) getTextBoundariesForIntent;
 
   @override
-  Object? invoke(
-    ExtendSelectionToNextWordBoundaryOrCaretLocationIntent intent, [
-    BuildContext? context,
-  ]) {
+  Object? invoke(ExtendSelectionToNextWordBoundaryOrCaretLocationIntent intent, [BuildContext? context]) {
     final selection = state.textEditingValue.selection;
     if (!selection.isValid) {
-      quillDebugPrint(
-        'SelectionExtensionAction.invoke — selection is invalid, returning null',
-      );
+      quillDebugPrint('SelectionExtensionAction.invoke — selection is invalid, returning null');
       return null;
     }
 
@@ -290,14 +215,7 @@ class QuillEditorExtendSelectionOrCaretPositionAction extends ContextAction<Exte
           )
         : textBoundarySelection.extendTo(newExtent);
 
-    return Actions.invoke(
-      context!,
-      UpdateSelectionIntent(
-        textBoundary.textEditingValue,
-        newSelection,
-        SelectionChangedCause.keyboard,
-      ),
-    );
+    return Actions.invoke(context!, UpdateSelectionIntent(textBoundary.textEditingValue, newSelection, SelectionChangedCause.keyboard));
   }
 
   @override
@@ -315,21 +233,14 @@ class ExpandSelectionToDocumentBoundaryAction extends ContextAction<ExpandSelect
   final QuillRawEditorState state;
 
   @override
-  Object? invoke(
-    ExpandSelectionToDocumentBoundaryIntent intent, [
-    BuildContext? context,
-  ]) {
+  Object? invoke(ExpandSelectionToDocumentBoundaryIntent intent, [BuildContext? context]) {
     final currentSelection = state.controller.selection;
     final documentLength = state.controller.document.length;
 
     final newSelection = intent.forward ? currentSelection.copyWith(extentOffset: documentLength) : currentSelection.copyWith(extentOffset: 0);
     return Actions.invoke(
       context ?? (throw StateError('BuildContext should not be null.')),
-      UpdateSelectionIntent(
-        state.textEditingValue,
-        newSelection,
-        SelectionChangedCause.keyboard,
-      ),
+      UpdateSelectionIntent(state.textEditingValue, newSelection, SelectionChangedCause.keyboard),
     );
   }
 }
@@ -344,10 +255,7 @@ class ExpandSelectionToLineBreakAction extends ContextAction<ExpandSelectionToLi
 
   final QuillRawEditorState state;
   @override
-  Object? invoke(
-    ExpandSelectionToLineBreakIntent intent, [
-    BuildContext? context,
-  ]) {
+  Object? invoke(ExpandSelectionToLineBreakIntent intent, [BuildContext? context]) {
     // Plain text of the document (needed to find line breaks)
     final text = state.controller.plainTextEditingValue.text;
 
@@ -368,27 +276,18 @@ class ExpandSelectionToLineBreakAction extends ContextAction<ExpandSelectionToLi
       // Ensure (searchStartOffset - 1) is not negative to avoid [RangeError]
       final safePreviousSearchOffset = (searchStartOffset > 0) ? (searchStartOffset - 1) : 0;
 
-      final previousLineBreak = text.lastIndexOf(
-        '\n',
-        safePreviousSearchOffset,
-      );
+      final previousLineBreak = text.lastIndexOf('\n', safePreviousSearchOffset);
 
       final noPreviousLineBreak = previousLineBreak == -1;
       return noPreviousLineBreak ? 0 : previousLineBreak;
     }();
 
     // Create a new selection, extending it to the line break was found
-    final newSelection = currentSelection.copyWith(
-      extentOffset: targetLineBreak,
-    );
+    final newSelection = currentSelection.copyWith(extentOffset: targetLineBreak);
 
     return Actions.invoke(
       context ?? (throw StateError('BuildContext should not be null.')),
-      UpdateSelectionIntent(
-        state.textEditingValue,
-        newSelection,
-        SelectionChangedCause.keyboard,
-      ),
+      UpdateSelectionIntent(state.textEditingValue, newSelection, SelectionChangedCause.keyboard),
     );
   }
 }
@@ -405,9 +304,7 @@ class QuillEditorUpdateTextSelectionToAdjacentLineAction<T extends DirectionalCa
     final runSelection = _runSelection;
     if (runSelection == null) {
       if (_verticalMovementRun != null) {
-        quillDebugPrint(
-          '_verticalMovementRun is not null when runSelection is null, clearing',
-        );
+        quillDebugPrint('_verticalMovementRun is not null when runSelection is null, clearing');
         _verticalMovementRun = null;
       }
       return;
@@ -428,9 +325,7 @@ class QuillEditorUpdateTextSelectionToAdjacentLineAction<T extends DirectionalCa
   @override
   void invoke(T intent, [BuildContext? context]) {
     if (!state.textEditingValue.selection.isValid) {
-      quillDebugPrint(
-        'DirectionalMovementAction.invoke — selection is invalid, skipping',
-      );
+      quillDebugPrint('DirectionalMovementAction.invoke — selection is invalid, skipping');
       return;
     }
 
@@ -440,11 +335,7 @@ class QuillEditorUpdateTextSelectionToAdjacentLineAction<T extends DirectionalCa
       return;
     }
 
-    final currentRun =
-        _verticalMovementRun ??
-        state.renderEditor.startVerticalCaretMovement(
-          state.renderEditor.selection.extent,
-        );
+    final currentRun = _verticalMovementRun ?? state.renderEditor.startVerticalCaretMovement(state.renderEditor.selection.extent);
 
     final shouldMove = intent.forward ? currentRun.moveNext() : currentRun.movePrevious();
     final newExtent = shouldMove
@@ -452,14 +343,7 @@ class QuillEditorUpdateTextSelectionToAdjacentLineAction<T extends DirectionalCa
         : (intent.forward ? TextPosition(offset: state.textEditingValue.text.length) : const TextPosition(offset: 0));
     final newSelection = collapseSelection ? TextSelection.fromPosition(newExtent) : value.selection.extendTo(newExtent);
 
-    Actions.invoke(
-      context!,
-      UpdateSelectionIntent(
-        value,
-        newSelection,
-        SelectionChangedCause.keyboard,
-      ),
-    );
+    Actions.invoke(context!, UpdateSelectionIntent(value, newSelection, SelectionChangedCause.keyboard));
     if (state.textEditingValue.selection == newSelection) {
       _verticalMovementRun = currentRun;
       _runSelection = newSelection;
@@ -479,14 +363,7 @@ class QuillEditorSelectAllAction extends ContextAction<SelectAllTextIntent> {
   Object? invoke(SelectAllTextIntent intent, [BuildContext? context]) {
     return Actions.invoke(
       context!,
-      UpdateSelectionIntent(
-        state.textEditingValue,
-        TextSelection(
-          baseOffset: 0,
-          extentOffset: state.textEditingValue.text.length,
-        ),
-        intent.cause,
-      ),
+      UpdateSelectionIntent(state.textEditingValue, TextSelection(baseOffset: 0, extentOffset: state.textEditingValue.text.length), intent.cause),
     );
   }
 
@@ -575,10 +452,7 @@ class QuillEditorToggleTextStyleAction extends Action<ToggleTextStyleIntent> {
 
   final QuillRawEditorState state;
 
-  bool _isStyleActive(
-    FormatAttribute styleAttr,
-    Map<String, FormatAttribute> attrs,
-  ) {
+  bool _isStyleActive(FormatAttribute styleAttr, Map<String, FormatAttribute> attrs) {
     if (styleAttr.key == FormatAttribute.list.key) {
       final attribute = attrs[styleAttr.key];
       if (attribute == null) {
@@ -591,13 +465,8 @@ class QuillEditorToggleTextStyleAction extends Action<ToggleTextStyleIntent> {
 
   @override
   void invoke(ToggleTextStyleIntent intent, [BuildContext? context]) {
-    final isActive = _isStyleActive(
-      intent.attribute,
-      state.controller.getSelectionStyle().attributes,
-    );
-    state.controller.formatSelection(
-      isActive ? FormatAttribute.clone(intent.attribute, null) : intent.attribute,
-    );
+    final isActive = _isStyleActive(intent.attribute, state.controller.getSelectionStyle().attributes);
+    state.controller.formatSelection(isActive ? FormatAttribute.clone(intent.attribute, null) : intent.attribute);
   }
 
   @override
@@ -638,9 +507,7 @@ class QuillEditorOpenSearchAction extends ContextAction<OpenSearchIntent> {
   @override
   Future<void> invoke(OpenSearchIntent intent, [BuildContext? context]) async {
     if (context == null) {
-      throw ArgumentError(
-        'The context should not be null to use invoke() method',
-      );
+      throw ArgumentError('The context should not be null to use invoke() method');
     }
     await showDialog<String>(
       barrierColor: Colors.transparent,
@@ -708,9 +575,7 @@ class QuillEditorApplyCheckListAction extends Action<QuillEditorApplyCheckListIn
 
   @override
   void invoke(QuillEditorApplyCheckListIntent intent, [BuildContext? context]) {
-    state.controller.formatSelection(
-      _getIsToggled() ? FormatAttribute.clone(FormatAttribute.unchecked, null) : FormatAttribute.unchecked,
-    );
+    state.controller.formatSelection(_getIsToggled() ? FormatAttribute.clone(FormatAttribute.unchecked, null) : FormatAttribute.unchecked);
   }
 
   @override
@@ -733,11 +598,7 @@ class QuillEditorApplyLinkAction extends Action<QuillEditorApplyLinkIntent> {
     final textLink = await showDialog<QuillTextLink>(
       context: state.context,
       builder: (context) {
-        return LinkStyleDialog(
-          text: initialTextLink.text,
-          link: initialTextLink.link,
-          dialogTheme: state.widget.config.dialogTheme,
-        );
+        return LinkStyleDialog(text: initialTextLink.text, link: initialTextLink.link, dialogTheme: state.widget.config.dialogTheme);
       },
     );
 
@@ -755,18 +616,13 @@ class NavigateToDocumentBoundaryAction extends ContextAction<ScrollToDocumentBou
   final QuillRawEditorState state;
 
   @override
-  Object? invoke(
-    ScrollToDocumentBoundaryIntent intent, [
-    BuildContext? context,
-  ]) {
+  Object? invoke(ScrollToDocumentBoundaryIntent intent, [BuildContext? context]) {
     return Actions.invoke(
       context!,
       UpdateSelectionIntent(
         state.textEditingValue,
         intent.forward
-            ? TextSelection.collapsed(
-                offset: state.controller.plainTextEditingValue.text.length,
-              )
+            ? TextSelection.collapsed(offset: state.controller.plainTextEditingValue.text.length)
             : const TextSelection.collapsed(offset: 0),
         SelectionChangedCause.keyboard,
       ),
@@ -818,9 +674,7 @@ class QuillEditorUpdateTextSelectionToAdjacentPageAction<T extends DirectionalCa
     final runSelection = _runSelection;
     if (runSelection == null) {
       if (_verticalMovementRun != null) {
-        quillDebugPrint(
-          '_verticalMovementRun is not null when runSelection is null, clearing',
-        );
+        quillDebugPrint('_verticalMovementRun is not null when runSelection is null, clearing');
         _verticalMovementRun = null;
       }
       return;
@@ -841,9 +695,7 @@ class QuillEditorUpdateTextSelectionToAdjacentPageAction<T extends DirectionalCa
   @override
   void invoke(T intent, [BuildContext? context]) {
     if (!state.textEditingValue.selection.isValid) {
-      quillDebugPrint(
-        'DirectionalMovementAction.invoke — selection is invalid, skipping',
-      );
+      quillDebugPrint('DirectionalMovementAction.invoke — selection is invalid, skipping');
       return;
     }
 
@@ -853,23 +705,14 @@ class QuillEditorUpdateTextSelectionToAdjacentPageAction<T extends DirectionalCa
       return;
     }
 
-    final currentRun = state.renderEditor.startVerticalCaretMovement(
-      state.renderEditor.selection.extent,
-    );
+    final currentRun = state.renderEditor.startVerticalCaretMovement(state.renderEditor.selection.extent);
 
     final pageOffset = 0.8 * state.scrollController.position.viewportDimension;
     currentRun.moveVertical(intent.forward ? pageOffset : -pageOffset);
     final newExtent = currentRun.current;
     final newSelection = collapseSelection ? TextSelection.fromPosition(newExtent) : value.selection.extendTo(newExtent);
 
-    Actions.invoke(
-      context!,
-      UpdateSelectionIntent(
-        value,
-        newSelection,
-        SelectionChangedCause.keyboard,
-      ),
-    );
+    Actions.invoke(context!, UpdateSelectionIntent(value, newSelection, SelectionChangedCause.keyboard));
     if (state.textEditingValue.selection == newSelection) {
       _verticalMovementRun = currentRun;
       _runSelection = newSelection;

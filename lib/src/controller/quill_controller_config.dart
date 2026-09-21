@@ -3,10 +3,7 @@ import 'package:flutter_quill/src/controller/clipboard/quill_clipboard_config.da
 export 'clipboard/quill_clipboard_config.dart';
 
 class QuillControllerConfig {
-  const QuillControllerConfig({
-    this.requireScriptFontFeatures = false,
-    this.clipboardConfig,
-  });
+  const QuillControllerConfig({this.requireScriptFontFeatures = false, this.clipboardConfig});
 
   final QuillClipboardConfig? clipboardConfig;
 

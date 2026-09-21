@@ -94,8 +94,6 @@ class QuillToolbarToggleCheckListButtonState
   void _toggleAttribute() {
     controller
       ..skipRequestKeyboard = !options.shouldRequestKeyboard
-      ..formatSelection(
-        currentValue ? FormatAttribute.clone(FormatAttribute.unchecked, null) : FormatAttribute.unchecked,
-      );
+      ..formatSelection(currentValue ? FormatAttribute.clone(FormatAttribute.unchecked, null) : FormatAttribute.unchecked);
   }
 }

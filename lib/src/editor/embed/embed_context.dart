@@ -15,13 +15,7 @@ import 'package:meta/meta.dart';
 /// * [EmbedBuilder]
 class EmbedContext {
   @internal
-  EmbedContext({
-    required this.controller,
-    required this.node,
-    required this.readOnly,
-    required this.inline,
-    required this.textStyle,
-  });
+  EmbedContext({required this.controller, required this.node, required this.readOnly, required this.inline, required this.textStyle});
 
   /// The [QuillController] managing the editor's state.
   final QuillController controller;

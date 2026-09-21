@@ -21,14 +21,10 @@ abstract class DeleteRule extends Rule {
       quillDebugPrint('DeleteRule.validateArgs — len is null, expected non-null');
     }
     if (data != null) {
-      quillDebugPrint(
-        'DeleteRule.validateArgs — data is non-null, expected null: $data',
-      );
+      quillDebugPrint('DeleteRule.validateArgs — data is non-null, expected null: $data');
     }
     if (attribute != null) {
-      quillDebugPrint(
-        'DeleteRule.validateArgs — attribute is non-null, expected null: $attribute',
-      );
+      quillDebugPrint('DeleteRule.validateArgs — attribute is non-null, expected null: $attribute');
     }
   }
 }
@@ -38,13 +34,7 @@ class EnsureLastLineBreakDeleteRule extends DeleteRule {
   const EnsureLastLineBreakDeleteRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     final itr = DeltaIterator(document.toDelta())..skip(index + len!);
 
     return Delta()
@@ -60,13 +50,7 @@ class CatchAllDeleteRule extends DeleteRule {
   const CatchAllDeleteRule();
 
   @override
-  Delta applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     final itr = DeltaIterator(document.toDelta())..skip(index + len!);
 
     return Delta()
@@ -86,13 +70,7 @@ class PreserveLineStyleOnMergeRule extends DeleteRule {
   const PreserveLineStyleOnMergeRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     final itr = DeltaIterator(document.toDelta())..skip(index);
     var op = itr.next(1);
     if (op.data != '\n') {
@@ -150,9 +128,7 @@ class PreserveLineStyleOnMergeRule extends DeleteRule {
         continue;
       }
 
-      var attributes = op.attributes?.map<String, dynamic>(
-        (key, dynamic value) => MapEntry<String, dynamic>(key, null),
-      );
+      var attributes = op.attributes?.map<String, dynamic>((key, dynamic value) => MapEntry<String, dynamic>(key, null));
 
       if (isNotPlain) {
         attributes ??= <String, dynamic>{};
@@ -175,13 +151,7 @@ class EnsureEmbedLineRule extends DeleteRule {
   const EnsureEmbedLineRule();
 
   @override
-  Delta? applyRule(
-    Document document,
-    int index, {
-    int? len,
-    Object? data,
-    FormatAttribute? attribute,
-  }) {
+  Delta? applyRule(Document document, int index, {int? len, Object? data, FormatAttribute? attribute}) {
     final itr = DeltaIterator(document.toDelta());
 
     var op = itr.skip(index);

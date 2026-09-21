@@ -115,9 +115,7 @@ abstract base class Node extends LinkedListEntry<Node> {
   @override
   void insertBefore(Node entry) {
     if (entry.parent != null || parent == null) {
-      quillDebugPrint(
-        'Node.insertBefore — invalid state (entry.parent=${entry.parent}, parent=$parent), aborting',
-      );
+      quillDebugPrint('Node.insertBefore — invalid state (entry.parent=${entry.parent}, parent=$parent), aborting');
       return;
     }
     entry.parent = parent;
@@ -128,9 +126,7 @@ abstract base class Node extends LinkedListEntry<Node> {
   @override
   void insertAfter(Node entry) {
     if (entry.parent != null || parent == null) {
-      quillDebugPrint(
-        'Node.insertAfter — invalid state (entry.parent=${entry.parent}, parent=$parent), aborting',
-      );
+      quillDebugPrint('Node.insertAfter — invalid state (entry.parent=${entry.parent}, parent=$parent), aborting');
       return;
     }
     entry.parent = parent;
@@ -157,10 +153,7 @@ abstract base class Node extends LinkedListEntry<Node> {
 
   Node newInstance();
 
-  String toPlainText([
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  ]);
+  String toPlainText([Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder]);
 
   Delta toDelta();
 

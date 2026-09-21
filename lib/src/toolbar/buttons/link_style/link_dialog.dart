@@ -11,15 +11,7 @@ import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
 import 'package:meta/meta.dart';
 
 class LinkDialog extends StatefulWidget {
-  const LinkDialog({
-    required this.validateLink,
-    super.key,
-    this.dialogTheme,
-    this.link,
-    this.text,
-    this.legacyLinkRegExp,
-    this.action,
-  });
+  const LinkDialog({required this.validateLink, super.key, this.dialogTheme, this.link, this.text, this.legacyLinkRegExp, this.action});
 
   final QuillDialogTheme? dialogTheme;
   final String? link;
@@ -36,9 +28,7 @@ class LinkDialogState extends State<LinkDialog> {
   late String _link;
   late String _text;
 
-  @Deprecated(
-    'Will be removed in future-releases, please migrate to QuillToolbarLinkStyleButtonOptions.validateLink.',
-  )
+  @Deprecated('Will be removed in future-releases, please migrate to QuillToolbarLinkStyleButtonOptions.validateLink.')
   RegExp get linkRegExp {
     return widget.legacyLinkRegExp ?? AutoFormatMultipleLinksRule.singleLineUrlRegExp;
   }

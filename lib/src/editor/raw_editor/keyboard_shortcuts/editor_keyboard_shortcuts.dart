@@ -53,10 +53,7 @@ class EditorKeyboardShortcuts extends StatelessWidget {
       /// Merge with widget.configurations.customShortcuts
       /// first to allow user's defined shortcuts to take
       /// priority when activation triggers are the same
-      shortcuts: mergeMaps<ShortcutActivator, Intent>(
-        {...?customShortcuts},
-        {...defaultSinlgeActivatorIntents()},
-      ),
+      shortcuts: mergeMaps<ShortcutActivator, Intent>({...?customShortcuts}, {...defaultSinlgeActivatorIntents()}),
       child: Actions(
         actions: mergeMaps<Type, Action<Intent>>(actions, {...?customActions}),
         child: Focus(
@@ -120,9 +117,7 @@ class EditorKeyboardShortcuts extends StatelessWidget {
   }
 
   KeyEventResult _handleSpaceKey(KeyEvent event) {
-    final child = controller.document.queryChild(
-      controller.selection.baseOffset,
-    );
+    final child = controller.document.queryChild(controller.selection.baseOffset);
     if (child.node == null) {
       return KeyEventResult.ignored;
     }
@@ -153,9 +148,7 @@ class EditorKeyboardShortcuts extends StatelessWidget {
   }
 
   KeyEventResult _handleTabKey(KeyEvent event) {
-    final child = controller.document.queryChild(
-      controller.selection.baseOffset,
-    );
+    final child = controller.document.queryChild(controller.selection.baseOffset);
 
     KeyEventResult insertTabCharacter() {
       if (readOnly) {
@@ -167,10 +160,7 @@ class EditorKeyboardShortcuts extends StatelessWidget {
         controller.replaceText(controller.selection.baseOffset, 0, '\t', null);
         final selection = controller.selection;
         controller.updateSelection(
-          controller.selection.copyWith(
-            baseOffset: selection.baseOffset + 1,
-            extentOffset: selection.baseOffset + 1,
-          ),
+          controller.selection.copyWith(baseOffset: selection.baseOffset + 1, extentOffset: selection.baseOffset + 1),
           ChangeSource.local,
         );
       }

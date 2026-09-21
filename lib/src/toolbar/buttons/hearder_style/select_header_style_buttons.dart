@@ -67,27 +67,16 @@ class QuillToolbarSelectHeaderStyleButtonsState extends QuillToolbarSelectHeader
   }
 
   List<FormatAttribute> get _attributes {
-    return options.attributes ??
-        const [
-          FormatAttribute.header,
-          FormatAttribute.h1,
-          FormatAttribute.h2,
-          FormatAttribute.h3,
-        ];
+    return options.attributes ?? const [FormatAttribute.header, FormatAttribute.h1, FormatAttribute.h2, FormatAttribute.h3];
   }
 
   @override
   Widget build(BuildContext context) {
     if (!_attributes.every((element) => _valueToText.keys.contains(element))) {
-      quillDebugPrint(
-        'QuillToolbarSelectHeaderStyleButtons.build — All attributes must be one of them: header, h1, h2 or h3',
-      );
+      quillDebugPrint('QuillToolbarSelectHeaderStyleButtons.build — All attributes must be one of them: header, h1, h2 or h3');
     }
 
-    final style = TextStyle(
-      fontWeight: FontWeight.w600,
-      fontSize: iconSize * 0.7,
-    );
+    final style = TextStyle(fontWeight: FontWeight.w600, fontSize: iconSize * 0.7);
 
     final childBuilder = this.childBuilder;
 
@@ -95,11 +84,7 @@ class QuillToolbarSelectHeaderStyleButtonsState extends QuillToolbarSelectHeader
       if (childBuilder != null) {
         return childBuilder(
           options,
-          QuillToolbarSelectHeaderStyleButtonsExtraOptions(
-            controller: controller,
-            context: context,
-            onPressed: () => _sharedOnPressed(attribute),
-          ),
+          QuillToolbarSelectHeaderStyleButtonsExtraOptions(controller: controller, context: context, onPressed: () => _sharedOnPressed(attribute)),
         );
       }
 
@@ -113,9 +98,7 @@ class QuillToolbarSelectHeaderStyleButtonsState extends QuillToolbarSelectHeader
           onPressed: () => _sharedOnPressed(attribute),
           icon: Text(
             _valueToText[attribute] ?? (throw ArgumentError.notNull('attribute')),
-            style: style.copyWith(
-              color: isSelected ? iconTheme?.iconButtonSelectedData?.color : iconTheme?.iconButtonUnselectedData?.color,
-            ),
+            style: style.copyWith(color: isSelected ? iconTheme?.iconButtonSelectedData?.color : iconTheme?.iconButtonUnselectedData?.color),
           ),
         ),
       );
@@ -143,9 +126,7 @@ class QuillToolbarSelectHeaderStyleButtonsState extends QuillToolbarSelectHeader
   }
 
   @override
-  void didUpdateWidget(
-    covariant QuillToolbarSelectHeaderStyleButtons oldWidget,
-  ) {
+  void didUpdateWidget(covariant QuillToolbarSelectHeaderStyleButtons oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != controller) {
       oldWidget.controller.removeListener(_didChangeEditingValue);

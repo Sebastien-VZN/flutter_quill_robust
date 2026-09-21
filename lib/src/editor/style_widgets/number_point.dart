@@ -35,11 +35,7 @@ class QuillNumberPoint extends StatelessWidget {
         width: width,
         padding: EdgeInsetsDirectional.only(end: padding),
         color: backgroundColor,
-        child: Text(
-          withDot ? '$index.' : index,
-          style: style,
-          textAlign: textAlign,
-        ),
+        child: Text(withDot ? '$index.' : index, style: style, textAlign: textAlign),
       );
     }
     return Container(
@@ -47,11 +43,7 @@ class QuillNumberPoint extends StatelessWidget {
       width: width,
       padding: EdgeInsetsDirectional.only(end: padding),
       color: backgroundColor,
-      child: Text(
-        withDot ? '$index.' : index,
-        style: style,
-        textAlign: textAlign,
-      ),
+      child: Text(withDot ? '$index.' : index, style: style, textAlign: textAlign),
     );
   }
 }

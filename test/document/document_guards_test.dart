@@ -186,11 +186,7 @@ void main() {
   group("QuillController.compose named parameters", () {
     test("compose with named parameters works correctly", () {
       final controller = QuillController.basic()
-        ..compose(
-          delta: Delta()..insert("test"),
-          textSelection: const TextSelection.collapsed(offset: 0),
-          source: ChangeSource.local,
-        );
+        ..compose(delta: Delta()..insert("test"), textSelection: const TextSelection.collapsed(offset: 0), source: ChangeSource.local);
       expect(controller.document.toPlainText(), contains("test"));
     });
   });

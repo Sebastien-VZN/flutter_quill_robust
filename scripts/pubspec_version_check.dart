@@ -4,10 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:yaml/yaml.dart';
 
 /// Validate a version to match with the version in pubspec.yaml file
-void checkPubspecVersion({
-  required String expectedVersion,
-  required String pubspecFilePath,
-}) {
+void checkPubspecVersion({required String expectedVersion, required String pubspecFilePath}) {
   if (expectedVersion.isEmpty) {
     debugPrint('The version is empty.');
     exit(1);
@@ -31,7 +28,5 @@ void checkPubspecVersion({
     );
     exit(1);
   }
-  debugPrint(
-    'The version ($expectedVersion) match the version in pubspec.yaml',
-  );
+  debugPrint('The version ($expectedVersion) match the version in pubspec.yaml');
 }

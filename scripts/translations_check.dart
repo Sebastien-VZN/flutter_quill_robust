@@ -30,29 +30,21 @@ Future<void> main(List<String> args) async {
   final templateArbFile = File(path.join(arbDir, templateArbFileName));
   debugPrint('The file path to template arb file: ${templateArbFile.path}');
   final templateArb = jsonDecode(await templateArbFile.readAsString()) as Map<String, Object?>;
-  debugPrint(
-    'The length of the current translation keys: ${templateArb.keys.length}',
-  );
+  debugPrint('The length of the current translation keys: ${templateArb.keys.length}');
   final newTranslationKeysLength = templateArb.keys.length;
 
   if (newTranslationKeysLength > _expectedTranslationKeysLength) {
-    debugPrint(
-      "You have add a new keys, please update the '_expectedTranslationKeysLength' value",
-    );
+    debugPrint("You have add a new keys, please update the '_expectedTranslationKeysLength' value");
     debugPrint('$newTranslationKeysLength > $_expectedTranslationKeysLength');
     exit(1);
   }
   if (newTranslationKeysLength < _expectedTranslationKeysLength) {
-    debugPrint(
-      "You have removed some keys, please update the '_expectedTranslationKeysLength' value",
-    );
+    debugPrint("You have removed some keys, please update the '_expectedTranslationKeysLength' value");
     debugPrint('$newTranslationKeysLength < $_expectedTranslationKeysLength');
     exit(1);
   }
   if (newTranslationKeysLength != _expectedTranslationKeysLength) {
-    debugPrint(
-      "It's looks like you have modified the keys length without updating the `_expectedTranslationKeysLength` value",
-    );
+    debugPrint("It's looks like you have modified the keys length without updating the `_expectedTranslationKeysLength` value");
     debugPrint('$newTranslationKeysLength != $_expectedTranslationKeysLength');
     exit(1);
   }

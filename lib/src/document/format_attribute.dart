@@ -19,15 +19,7 @@ enum FormatScope {
 ///
 /// Compensates for Dart's lack of union types: valueType provides an explicit,
 /// without relying on `dynamic` or generic type parameters.
-enum FormatValueType {
-  boolean,
-  string,
-  nullableString,
-  integer,
-  nullableInteger,
-  number,
-  nullableNumber,
-}
+enum FormatValueType { boolean, string, nullableString, integer, nullableInteger, number, nullableNumber }
 
 /// A single format attribute for rich text, identified by [key] and [scope].
 ///
@@ -40,20 +32,10 @@ enum FormatValueType {
 /// [value] directly to avoid `Object?` casts at call sites.
 @immutable
 class FormatAttribute {
-  const FormatAttribute({
-    required this.key,
-    required this.scope,
-    required this.value,
-    required this.valueType,
-  });
+  const FormatAttribute({required this.key, required this.scope, required this.value, required this.valueType});
 
   factory FormatAttribute.clone(FormatAttribute origin, Object? value) {
-    return FormatAttribute(
-      key: origin.key,
-      scope: origin.scope,
-      value: value,
-      valueType: origin.valueType,
-    );
+    return FormatAttribute(key: origin.key, scope: origin.scope, value: value, valueType: origin.valueType);
   }
 
   /// Unique key matching the Quill Delta JSON key.
@@ -104,24 +86,9 @@ class FormatAttribute {
   // ---------------------------------------------------------------------------
   // Inline formats — bool toggles (value is always true)
   // ---------------------------------------------------------------------------
-  static const FormatAttribute bold = FormatAttribute(
-    key: "bold",
-    scope: FormatScope.inline,
-    value: true,
-    valueType: FormatValueType.boolean,
-  );
-  static const FormatAttribute italic = FormatAttribute(
-    key: "italic",
-    scope: FormatScope.inline,
-    value: true,
-    valueType: FormatValueType.boolean,
-  );
-  static const FormatAttribute small = FormatAttribute(
-    key: "small",
-    scope: FormatScope.inline,
-    value: true,
-    valueType: FormatValueType.boolean,
-  );
+  static const FormatAttribute bold = FormatAttribute(key: "bold", scope: FormatScope.inline, value: true, valueType: FormatValueType.boolean);
+  static const FormatAttribute italic = FormatAttribute(key: "italic", scope: FormatScope.inline, value: true, valueType: FormatValueType.boolean);
+  static const FormatAttribute small = FormatAttribute(key: "small", scope: FormatScope.inline, value: true, valueType: FormatValueType.boolean);
   static const FormatAttribute underline = FormatAttribute(
     key: "underline",
     scope: FormatScope.inline,
@@ -134,12 +101,7 @@ class FormatAttribute {
     value: true,
     valueType: FormatValueType.boolean,
   );
-  static const FormatAttribute inlineCode = FormatAttribute(
-    key: "code",
-    scope: FormatScope.inline,
-    value: true,
-    valueType: FormatValueType.boolean,
-  );
+  static const FormatAttribute inlineCode = FormatAttribute(key: "code", scope: FormatScope.inline, value: true, valueType: FormatValueType.boolean);
   static const FormatAttribute placeholder = FormatAttribute(
     key: "placeholder",
     scope: FormatScope.inline,
@@ -150,24 +112,9 @@ class FormatAttribute {
   // ---------------------------------------------------------------------------
   // Inline formats — nullable string values
   // ---------------------------------------------------------------------------
-  static const FormatAttribute font = FormatAttribute(
-    key: "font",
-    scope: FormatScope.inline,
-    value: null,
-    valueType: FormatValueType.nullableString,
-  );
-  static const FormatAttribute size = FormatAttribute(
-    key: "size",
-    scope: FormatScope.inline,
-    value: null,
-    valueType: FormatValueType.nullableString,
-  );
-  static const FormatAttribute link = FormatAttribute(
-    key: "link",
-    scope: FormatScope.inline,
-    value: null,
-    valueType: FormatValueType.nullableString,
-  );
+  static const FormatAttribute font = FormatAttribute(key: "font", scope: FormatScope.inline, value: null, valueType: FormatValueType.nullableString);
+  static const FormatAttribute size = FormatAttribute(key: "size", scope: FormatScope.inline, value: null, valueType: FormatValueType.nullableString);
+  static const FormatAttribute link = FormatAttribute(key: "link", scope: FormatScope.inline, value: null, valueType: FormatValueType.nullableString);
   static const FormatAttribute color = FormatAttribute(
     key: "color",
     scope: FormatScope.inline,
@@ -228,12 +175,7 @@ class FormatAttribute {
     value: null,
     valueType: FormatValueType.nullableString,
   );
-  static const FormatAttribute list = FormatAttribute(
-    key: "list",
-    scope: FormatScope.block,
-    value: null,
-    valueType: FormatValueType.nullableString,
-  );
+  static const FormatAttribute list = FormatAttribute(key: "list", scope: FormatScope.block, value: null, valueType: FormatValueType.nullableString);
   static const FormatAttribute direction = FormatAttribute(
     key: "direction",
     scope: FormatScope.block,
@@ -288,52 +230,17 @@ class FormatAttribute {
     value: null,
     valueType: FormatValueType.nullableString,
   );
-  static const FormatAttribute token = FormatAttribute(
-    key: "token",
-    scope: FormatScope.metadata,
-    value: "",
-    valueType: FormatValueType.string,
-  );
+  static const FormatAttribute token = FormatAttribute(key: "token", scope: FormatScope.metadata, value: "", valueType: FormatValueType.string);
 
   // ---------------------------------------------------------------------------
   // Convenience constants — header levels
   // ---------------------------------------------------------------------------
-  static const FormatAttribute h1 = FormatAttribute(
-    key: "header",
-    scope: FormatScope.block,
-    value: 1,
-    valueType: FormatValueType.nullableInteger,
-  );
-  static const FormatAttribute h2 = FormatAttribute(
-    key: "header",
-    scope: FormatScope.block,
-    value: 2,
-    valueType: FormatValueType.nullableInteger,
-  );
-  static const FormatAttribute h3 = FormatAttribute(
-    key: "header",
-    scope: FormatScope.block,
-    value: 3,
-    valueType: FormatValueType.nullableInteger,
-  );
-  static const FormatAttribute h4 = FormatAttribute(
-    key: "header",
-    scope: FormatScope.block,
-    value: 4,
-    valueType: FormatValueType.nullableInteger,
-  );
-  static const FormatAttribute h5 = FormatAttribute(
-    key: "header",
-    scope: FormatScope.block,
-    value: 5,
-    valueType: FormatValueType.nullableInteger,
-  );
-  static const FormatAttribute h6 = FormatAttribute(
-    key: "header",
-    scope: FormatScope.block,
-    value: 6,
-    valueType: FormatValueType.nullableInteger,
-  );
+  static const FormatAttribute h1 = FormatAttribute(key: "header", scope: FormatScope.block, value: 1, valueType: FormatValueType.nullableInteger);
+  static const FormatAttribute h2 = FormatAttribute(key: "header", scope: FormatScope.block, value: 2, valueType: FormatValueType.nullableInteger);
+  static const FormatAttribute h3 = FormatAttribute(key: "header", scope: FormatScope.block, value: 3, valueType: FormatValueType.nullableInteger);
+  static const FormatAttribute h4 = FormatAttribute(key: "header", scope: FormatScope.block, value: 4, valueType: FormatValueType.nullableInteger);
+  static const FormatAttribute h5 = FormatAttribute(key: "header", scope: FormatScope.block, value: 5, valueType: FormatValueType.nullableInteger);
+  static const FormatAttribute h6 = FormatAttribute(key: "header", scope: FormatScope.block, value: 6, valueType: FormatValueType.nullableInteger);
 
   // ---------------------------------------------------------------------------
   // Convenience constants — alignment values
@@ -459,20 +366,13 @@ class FormatAttribute {
     if (level == 1) return FormatAttribute.indentL1;
     if (level == 2) return FormatAttribute.indentL2;
     if (level == 3) return FormatAttribute.indentL3;
-    return FormatAttribute(
-      key: "indent",
-      scope: FormatScope.block,
-      value: level,
-      valueType: FormatValueType.nullableInteger,
-    );
+    return FormatAttribute(key: "indent", scope: FormatScope.block, value: level, valueType: FormatValueType.nullableInteger);
   }
 
   // ---------------------------------------------------------------------------
   // Key sets
   // ---------------------------------------------------------------------------
-  static final Set<String> registeredAttributeKeys = Set.unmodifiable(
-    _registry.keys,
-  );
+  static final Set<String> registeredAttributeKeys = Set.unmodifiable(_registry.keys);
 
   static final Set<String> inlineKeys = Set.unmodifiable(<String>{
     FormatAttribute.bold.key,
@@ -546,10 +446,7 @@ class FormatAttribute {
     switch (valueType) {
       case FormatValueType.integer:
       case FormatValueType.nullableInteger:
-        return DataCaster.toInt(
-          value,
-          context: "FormatAttribute.intValue[$key]",
-        );
+        return DataCaster.toInt(value, context: "FormatAttribute.intValue[$key]");
       default:
         return null;
     }
@@ -561,10 +458,7 @@ class FormatAttribute {
     switch (valueType) {
       case FormatValueType.string:
       case FormatValueType.nullableString:
-        return DataCaster.toStr(
-          value,
-          context: "FormatAttribute.stringValue[$key]",
-        );
+        return DataCaster.toStr(value, context: "FormatAttribute.stringValue[$key]");
       default:
         return null;
     }
@@ -574,10 +468,7 @@ class FormatAttribute {
   /// Log un warning si la valeur est non-null mais pas un `bool`.
   bool? get boolValue {
     if (valueType == FormatValueType.boolean) {
-      return DataCaster.toBool(
-        value,
-        context: "FormatAttribute.boolValue[$key]",
-      );
+      return DataCaster.toBool(value, context: "FormatAttribute.boolValue[$key]");
     }
     return null;
   }
@@ -589,22 +480,14 @@ class FormatAttribute {
     switch (valueType) {
       case FormatValueType.number:
       case FormatValueType.nullableNumber:
-        return DataCaster.toDouble(
-          value,
-          context: "FormatAttribute.numberValue[$key]",
-        );
+        return DataCaster.toDouble(value, context: "FormatAttribute.numberValue[$key]");
       default:
         return null;
     }
   }
 
   /// Creates a copy of this attribute with [value] set to null (used to remove a format).
-  FormatAttribute cloneNull() => FormatAttribute(
-    key: key,
-    scope: scope,
-    value: null,
-    valueType: valueType,
-  );
+  FormatAttribute cloneNull() => FormatAttribute(key: key, scope: scope, value: null, valueType: valueType);
 
   /// Infers [FormatValueType] from a runtime value.
   /// Used by [Style.fromJson] for unknown keys that have no registry entry.
@@ -619,12 +502,7 @@ class FormatAttribute {
   static FormatAttribute? fromKeyValue(String key, Object? value) {
     final origin = _registry[key];
     if (origin == null) return null;
-    return FormatAttribute(
-      key: origin.key,
-      scope: origin.scope,
-      value: value,
-      valueType: origin.valueType,
-    );
+    return FormatAttribute(key: origin.key, scope: origin.scope, value: value, valueType: origin.valueType);
   }
 
   static int getRegistryOrder(FormatAttribute attribute) {

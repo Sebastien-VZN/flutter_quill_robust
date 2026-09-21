@@ -5,23 +5,13 @@ import 'package:flutter_quill/src/document/format_attribute.dart';
 
 enum BlockFormatStyle { todo, bullet, ordered, header }
 
-bool handleFormatBlockStyleBySpaceEvent({
-  required QuillController controller,
-  required String character,
-  required BlockFormatStyle formatStyle,
-}) {
+bool handleFormatBlockStyleBySpaceEvent({required QuillController controller, required String character, required BlockFormatStyle formatStyle}) {
   if (character.trim().isEmpty || character == '\n') {
-    quillDebugPrint(
-      'handleFormatBlockStyleBySpaceEvent — Expected non-empty, non-newline character. Got: $character',
-    );
+    quillDebugPrint('handleFormatBlockStyleBySpaceEvent — Expected non-empty, non-newline character. Got: $character');
     return false;
   }
   if (formatStyle == BlockFormatStyle.todo) {
-    _updateSelectionForKeyPhrase(
-      character,
-      FormatAttribute.unchecked,
-      controller,
-    );
+    _updateSelectionForKeyPhrase(character, FormatAttribute.unchecked, controller);
     return true;
   } else if (formatStyle == BlockFormatStyle.bullet) {
     _updateSelectionForKeyPhrase(character, FormatAttribute.ul, controller);
@@ -46,17 +36,8 @@ bool handleFormatBlockStyleBySpaceEvent({
   return false;
 }
 
-void _updateSelectionForKeyPhrase(
-  String phrase,
-  FormatAttribute attribute,
-  QuillController controller,
-) {
-  controller.replaceText(
-    controller.selection.baseOffset - phrase.length,
-    phrase.length,
-    '\n',
-    null,
-  );
+void _updateSelectionForKeyPhrase(String phrase, FormatAttribute attribute, QuillController controller) {
+  controller.replaceText(controller.selection.baseOffset - phrase.length, phrase.length, '\n', null);
   _moveCursor(-phrase.length, controller);
   controller
     ..formatSelection(attribute)
@@ -67,10 +48,7 @@ void _updateSelectionForKeyPhrase(
 void _moveCursor(int chars, QuillController controller) {
   final selection = controller.selection;
   controller.updateSelection(
-    controller.selection.copyWith(
-      baseOffset: selection.baseOffset + chars,
-      extentOffset: selection.baseOffset + chars,
-    ),
+    controller.selection.copyWith(baseOffset: selection.baseOffset + chars, extentOffset: selection.baseOffset + chars),
     ChangeSource.local,
   );
 }

@@ -49,9 +49,7 @@ class _QuillToolbarSelectHeaderStyleDropdownButtonState extends QuillToolbarSele
   }
 
   @override
-  void didUpdateWidget(
-    covariant QuillToolbarSelectHeaderStyleDropdownButton oldWidget,
-  ) {
+  void didUpdateWidget(covariant QuillToolbarSelectHeaderStyleDropdownButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller == widget.controller) {
       return;
@@ -96,13 +94,7 @@ class _QuillToolbarSelectHeaderStyleDropdownButtonState extends QuillToolbarSele
   }
 
   List<FormatAttribute> get headerAttributes {
-    return widget.options.attributes ??
-        [
-          FormatAttribute.h1,
-          FormatAttribute.h2,
-          FormatAttribute.h3,
-          FormatAttribute.header,
-        ];
+    return widget.options.attributes ?? [FormatAttribute.h1, FormatAttribute.h2, FormatAttribute.h3, FormatAttribute.header];
   }
 
   void _onPressed(FormatAttribute e) {
@@ -146,26 +138,14 @@ class _QuillToolbarSelectHeaderStyleDropdownButtonState extends QuillToolbarSele
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                _label(_selectedItem),
-                style: widget.options.textStyle ?? TextStyle(fontSize: iconSize / 1.15),
-              ),
+              Text(_label(_selectedItem), style: widget.options.textStyle ?? TextStyle(fontSize: iconSize / 1.15)),
               Icon(Icons.arrow_drop_down, size: iconSize * iconButtonFactor),
             ],
           );
           if (!isMaterial3) {
-            return RawMaterialButton(
-              onPressed: _onDropdownButtonPressed,
-              child: child,
-            );
+            return RawMaterialButton(onPressed: _onDropdownButtonPressed, child: child);
           }
-          return QuillToolbarIconButton(
-            onPressed: _onDropdownButtonPressed,
-            icon: child,
-            isSelected: false,
-            iconTheme: iconTheme,
-            tooltip: tooltip,
-          );
+          return QuillToolbarIconButton(onPressed: _onDropdownButtonPressed, icon: child, isSelected: false, iconTheme: iconTheme, tooltip: tooltip);
         },
       ),
     );

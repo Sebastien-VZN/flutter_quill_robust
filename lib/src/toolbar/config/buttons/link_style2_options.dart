@@ -3,11 +3,7 @@ import 'package:flutter_quill/src/toolbar/config/base_button_options.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
 
 class QuillToolbarLinkStyleButton2ExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarLinkStyleButton2ExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarLinkStyleButton2ExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 class QuillToolbarLinkStyleButton2Options

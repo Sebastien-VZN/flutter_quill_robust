@@ -11,9 +11,5 @@ abstract final class UtilityWidgets {
 
   /// Conditionally wraps the [child] with [wrapper] widget if [enabled]
   /// is true.
-  static Widget maybeWidget({
-    required WidgetWrapper wrapper,
-    required Widget child,
-    bool enabled = false,
-  }) => enabled ? wrapper(child) : child;
+  static Widget maybeWidget({required WidgetWrapper wrapper, required Widget child, bool enabled = false}) => enabled ? wrapper(child) : child;
 }

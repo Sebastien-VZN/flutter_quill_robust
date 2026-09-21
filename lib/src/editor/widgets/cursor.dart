@@ -96,17 +96,11 @@ class CursorStyle {
 /// This class is a [ChangeNotifier] and allows to listen for updates on the
 /// cursor [style].
 class CursorCont extends ChangeNotifier {
-  CursorCont({
-    required this.show,
-    required CursorStyle style,
-    required TickerProvider tickerProvider,
-  }) : _style = style,
-       blink = ValueNotifier(false),
-       color = ValueNotifier(style.color) {
-    _blinkOpacityController = AnimationController(
-      vsync: tickerProvider,
-      duration: _fadeDuration,
-    );
+  CursorCont({required this.show, required CursorStyle style, required TickerProvider tickerProvider})
+    : _style = style,
+      blink = ValueNotifier(false),
+      color = ValueNotifier(style.color) {
+    _blinkOpacityController = AnimationController(vsync: tickerProvider, duration: _fadeDuration);
     _blinkOpacityController.addListener(_onColorTick);
   }
 
@@ -181,10 +175,7 @@ class CursorCont extends ChangeNotifier {
       //
       // These values and curves have been obtained through eyeballing, so are
       // likely not exactly the same as the values for native iOS.
-      await _blinkOpacityController.animateTo(
-        targetOpacity,
-        curve: Curves.easeOut,
-      );
+      await _blinkOpacityController.animateTo(targetOpacity, curve: Curves.easeOut);
     } else {
       _blinkOpacityController.value = targetOpacity;
     }
@@ -239,13 +230,7 @@ class CursorCont extends ChangeNotifier {
 
 /// Paints the editing cursor.
 class CursorPainter {
-  CursorPainter({
-    required this.editable,
-    required this.style,
-    required this.prototype,
-    required this.color,
-    required this.devicePixelRatio,
-  });
+  CursorPainter({required this.editable, required this.style, required this.prototype, required this.color, required this.devicePixelRatio});
 
   final RenderContentProxyBox? editable;
   final CursorStyle style;
@@ -256,24 +241,13 @@ class CursorPainter {
   /// Paints cursor on [canvas] at specified [position].
   /// [offset] is global top left (x, y) of text line
   /// [position] is relative (x) in text line
-  void paint(
-    Canvas canvas,
-    Offset offset,
-    TextPosition position,
-    bool lineHasEmbed,
-  ) {
+  void paint(Canvas canvas, Offset offset, TextPosition position, bool lineHasEmbed) {
     // relative (x, y) to global offset
     var relativeCaretOffset = editable!.getOffsetForCaret(position, prototype);
     if (lineHasEmbed && relativeCaretOffset == Offset.zero) {
-      relativeCaretOffset = editable!.getOffsetForCaret(
-        TextPosition(offset: position.offset - 1, affinity: position.affinity),
-        prototype,
-      );
+      relativeCaretOffset = editable!.getOffsetForCaret(TextPosition(offset: position.offset - 1, affinity: position.affinity), prototype);
       // Hardcoded 6 as estimate of the width of a character
-      relativeCaretOffset = Offset(
-        relativeCaretOffset.dx + 6,
-        relativeCaretOffset.dy,
-      );
+      relativeCaretOffset = Offset(relativeCaretOffset.dx + 6, relativeCaretOffset.dy);
     }
 
     final caretOffset = relativeCaretOffset + offset;
@@ -295,22 +269,12 @@ class CursorPainter {
     if (caretHeight != null) {
       if (isAppleOSApp) {
         // Center the caret vertically along the text.
-        caretRect = Rect.fromLTWH(
-          caretRect.left,
-          caretRect.top + (caretHeight - caretRect.height) / 2,
-          caretRect.width,
-          caretRect.height,
-        );
+        caretRect = Rect.fromLTWH(caretRect.left, caretRect.top + (caretHeight - caretRect.height) / 2, caretRect.width, caretRect.height);
       } else {
         // Override the height to take the full height of the glyph at the
         // TextPosition when not on iOS. iOS has special handling that
         // creates a taller caret.
-        caretRect = Rect.fromLTWH(
-          caretRect.left,
-          caretRect.top - 2.0,
-          caretRect.width,
-          caretHeight,
-        );
+        caretRect = Rect.fromLTWH(caretRect.left, caretRect.top - 2.0, caretRect.width, caretHeight);
       }
     }
 

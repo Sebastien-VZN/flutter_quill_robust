@@ -27,9 +27,7 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
   TextEditingValue? get _lastKnownRemoteTextEditingValue => __lastKnownRemoteTextEditingValue;
 
   /// The range of text that is currently being composed.
-  final ValueNotifier<TextRange> composingRange = ValueNotifier<TextRange>(
-    TextRange.empty,
-  );
+  final ValueNotifier<TextRange> composingRange = ValueNotifier<TextRange>(TextRange.empty);
 
   /// Whether to create an input connection with the platform for text editing
   /// or not.
@@ -97,11 +95,7 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
 
       final last = _lastKnownRemoteTextEditingValue;
       if (last != null && last.selection.end > last.text.length) {
-        _lastKnownRemoteTextEditingValue = last.copyWith(
-          selection: last.selection.copyWith(
-            extentOffset: last.text.length,
-          ),
-        );
+        _lastKnownRemoteTextEditingValue = last.copyWith(selection: last.selection.copyWith(extentOffset: last.text.length));
       }
       final remote = _lastKnownRemoteTextEditingValue;
       if (remote != null) {
@@ -116,38 +110,26 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
     final composingRange = _lastKnownRemoteTextEditingValue?.composing ?? textEditingValue.composing;
     if (hasConnection) {
       if (!mounted) {
-        quillDebugPrint(
-          'RawEditorStateTextInputClientMixin — not mounted but has connection, skipping',
-        );
+        quillDebugPrint('RawEditorStateTextInputClientMixin — not mounted but has connection, skipping');
         return;
       }
       if (composingRange.isValid) {
         final offset = composingRange.start;
-        final composingRect = renderEditor.getLocalRectForCaret(
-          TextPosition(offset: offset),
-        );
+        final composingRect = renderEditor.getLocalRectForCaret(TextPosition(offset: offset));
         _textInputConnection!.setComposingRect(composingRect);
       }
-      SchedulerBinding.instance.addPostFrameCallback(
-        (_) => _updateComposingRectIfNeeded(),
-      );
+      SchedulerBinding.instance.addPostFrameCallback((_) => _updateComposingRectIfNeeded());
     }
   }
 
   void _updateCaretRectIfNeeded() {
     if (hasConnection) {
       if (!dirty && renderEditor.selection.isValid && renderEditor.selection.isCollapsed) {
-        final currentTextPosition = TextPosition(
-          offset: renderEditor.selection.baseOffset,
-        );
-        final caretRect = renderEditor.getLocalRectForCaret(
-          currentTextPosition,
-        );
+        final currentTextPosition = TextPosition(offset: renderEditor.selection.baseOffset);
+        final caretRect = renderEditor.getLocalRectForCaret(currentTextPosition);
         _textInputConnection!.setCaretRect(caretRect);
       }
-      SchedulerBinding.instance.addPostFrameCallback(
-        (_) => _updateCaretRectIfNeeded(),
-      );
+      SchedulerBinding.instance.addPostFrameCallback((_) => _updateCaretRectIfNeeded());
     }
   }
 
@@ -182,9 +164,7 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
     }
 
     final composingRange = last.composing;
-    final actualValue = value.copyWith(
-      composing: composingRange.end > value.text.length ? null : composingRange,
-    );
+    final actualValue = value.copyWith(composing: composingRange.end > value.text.length ? null : composingRange);
 
     if (actualValue == last) {
       return;
@@ -194,9 +174,7 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
       "[REMOTE-PUSH] setEditingState actualValue.text='${actualValue.text}' len=${actualValue.text.length} sel=${actualValue.selection}",
     );
     _lastKnownRemoteTextEditingValue = actualValue;
-    _textInputConnection!.setEditingState(
-      actualValue.copyWith(composing: TextRange.empty),
-    );
+    _textInputConnection!.setEditingState(actualValue.copyWith(composing: TextRange.empty));
   }
 
   // Start TextInputClient implementation
@@ -259,29 +237,17 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
         // such inserts through `replaceTextWithEmbeds` so the cached
         // `pasteStyleAndEmbed` / `pastePlainText` are reapplied, matching the
         // behavior of the toolbar/context-menu paste path.
-        final insertedHasEmbed = diff.inserted.codeUnits.contains(
-          Embed.kObjectReplacementInt,
-        );
+        final insertedHasEmbed = diff.inserted.codeUnits.contains(Embed.kObjectReplacementInt);
         if (insertedHasEmbed) {
           quillDebugPrint(
             "[IME-REPLACE-EMBED] replaceTextWithEmbeds(index=${diff.start}, len=${diff.deleted.length}, data='${diff.inserted}', sel=${value.selection})",
           );
-          widget.controller.replaceTextWithEmbeds(
-            diff.start,
-            diff.deleted.length,
-            diff.inserted,
-            value.selection,
-          );
+          widget.controller.replaceTextWithEmbeds(diff.start, diff.deleted.length, diff.inserted, value.selection);
         } else {
           quillDebugPrint(
             "[IME-REPLACE] replaceText(index=${diff.start}, len=${diff.deleted.length}, data='${diff.inserted}', sel=${value.selection})",
           );
-          widget.controller.replaceText(
-            diff.start,
-            diff.deleted.length,
-            diff.inserted,
-            value.selection,
-          );
+          widget.controller.replaceText(diff.start, diff.deleted.length, diff.inserted, value.selection);
         }
       }
     } finally {
@@ -333,68 +299,35 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
         // we cache the position.
         _pointOffsetOrigin = point.offset;
 
-        final currentTextPosition = TextPosition(
-          offset: renderEditor.selection.baseOffset,
-        );
-        _startCaretRect = renderEditor.getLocalRectForCaret(
-          currentTextPosition,
-        );
+        final currentTextPosition = TextPosition(offset: renderEditor.selection.baseOffset);
+        _startCaretRect = renderEditor.getLocalRectForCaret(currentTextPosition);
 
         _lastBoundedOffset = _startCaretRect!.center - _floatingCursorOffset(currentTextPosition);
         _lastTextPosition = currentTextPosition;
-        renderEditor.setFloatingCursor(
-          point.state,
-          _lastBoundedOffset!,
-          _lastTextPosition!,
-        );
+        renderEditor.setFloatingCursor(point.state, _lastBoundedOffset!, _lastTextPosition!);
       case FloatingCursorDragState.Update:
         if (_lastTextPosition == null) {
-          quillDebugPrint(
-            'RawEditorStateTextInputClientMixin — last text position not set, skipping update',
-          );
+          quillDebugPrint('RawEditorStateTextInputClientMixin — last text position not set, skipping update');
           return;
         }
         final floatingCursorOffset = _floatingCursorOffset(_lastTextPosition!);
         final centeredPoint = point.offset! - _pointOffsetOrigin!;
         final rawCursorOffset = _startCaretRect!.center + centeredPoint - floatingCursorOffset;
 
-        final preferredLineHeight = renderEditor.preferredLineHeight(
-          _lastTextPosition!,
-        );
-        _lastBoundedOffset = renderEditor.calculateBoundedFloatingCursorOffset(
-          rawCursorOffset,
-          preferredLineHeight,
-        );
-        _lastTextPosition = renderEditor.getPositionForOffset(
-          renderEditor.localToGlobal(
-            _lastBoundedOffset! + floatingCursorOffset,
-          ),
-        );
-        renderEditor.setFloatingCursor(
-          point.state,
-          _lastBoundedOffset!,
-          _lastTextPosition!,
-        );
-        final newSelection = TextSelection.collapsed(
-          offset: _lastTextPosition!.offset,
-          affinity: _lastTextPosition!.affinity,
-        );
+        final preferredLineHeight = renderEditor.preferredLineHeight(_lastTextPosition!);
+        _lastBoundedOffset = renderEditor.calculateBoundedFloatingCursorOffset(rawCursorOffset, preferredLineHeight);
+        _lastTextPosition = renderEditor.getPositionForOffset(renderEditor.localToGlobal(_lastBoundedOffset! + floatingCursorOffset));
+        renderEditor.setFloatingCursor(point.state, _lastBoundedOffset!, _lastTextPosition!);
+        final newSelection = TextSelection.collapsed(offset: _lastTextPosition!.offset, affinity: _lastTextPosition!.affinity);
         // Setting selection as floating cursor moves will have scroll view
         // bring background cursor into view
-        renderEditor.onSelectionChanged(
-          newSelection,
-          SelectionChangedCause.forcePress,
-        );
+        renderEditor.onSelectionChanged(newSelection, SelectionChangedCause.forcePress);
       case FloatingCursorDragState.End:
         // We skip animation if no update has happened.
         if (_lastTextPosition != null && _lastBoundedOffset != null) {
           floatingCursorResetController.value = 0.0;
 
-          floatingCursorResetController.animateTo(
-            1,
-            duration: _floatingCursorResetTime,
-            curve: Curves.decelerate,
-          );
+          floatingCursorResetController.animateTo(1, duration: _floatingCursorResetTime, curve: Curves.decelerate);
         }
     }
   }
@@ -408,34 +341,17 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
   void onFloatingCursorResetTick() {
     final finalPosition = renderEditor.getLocalRectForCaret(_lastTextPosition!).centerLeft - _floatingCursorOffset(_lastTextPosition!);
     if (floatingCursorResetController.isCompleted) {
-      renderEditor.setFloatingCursor(
-        FloatingCursorDragState.End,
-        finalPosition,
-        _lastTextPosition!,
-      );
+      renderEditor.setFloatingCursor(FloatingCursorDragState.End, finalPosition, _lastTextPosition!);
       _startCaretRect = null;
       _lastTextPosition = null;
       _pointOffsetOrigin = null;
       _lastBoundedOffset = null;
     } else {
       final lerpValue = floatingCursorResetController.value;
-      final lerpX = lerpDouble(
-        _lastBoundedOffset!.dx,
-        finalPosition.dx,
-        lerpValue,
-      )!;
-      final lerpY = lerpDouble(
-        _lastBoundedOffset!.dy,
-        finalPosition.dy,
-        lerpValue,
-      )!;
+      final lerpX = lerpDouble(_lastBoundedOffset!.dx, finalPosition.dx, lerpValue)!;
+      final lerpY = lerpDouble(_lastBoundedOffset!.dy, finalPosition.dy, lerpValue)!;
 
-      renderEditor.setFloatingCursor(
-        FloatingCursorDragState.Update,
-        Offset(lerpX, lerpY),
-        _lastTextPosition!,
-        resetLerpValue: lerpValue,
-      );
+      renderEditor.setFloatingCursor(FloatingCursorDragState.Update, Offset(lerpX, lerpY), _lastTextPosition!, resetLerpValue: lerpValue);
     }
   }
 
@@ -465,9 +381,7 @@ mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClie
       final size = renderEditor.size;
       final transform = renderEditor.getTransformTo(null);
       _textInputConnection?.setEditableSizeAndTransform(size, transform);
-      SchedulerBinding.instance.addPostFrameCallback(
-        (_) => _updateSizeAndTransform(),
-      );
+      SchedulerBinding.instance.addPostFrameCallback((_) => _updateSizeAndTransform());
     }
   }
 }

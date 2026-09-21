@@ -38,10 +38,7 @@ const kKeepAChangelogFormatLink = 'https://keepachangelog.com/en/1.1.0/';
 /// * The [_updateVersionLinks] doesn't handle comments (<!-- -->) correctly.
 ///
 /// For a visual example, see: https://www.diffchecker.com/eAIScyop/
-void updateChangelogVersion({
-  required String newVersion,
-  required String changelogFilePath,
-}) {
+void updateChangelogVersion({required String newVersion, required String changelogFilePath}) {
   if (newVersion.isEmpty) {
     debugPrint('The version is empty.');
     exit(1);
@@ -53,27 +50,17 @@ void updateChangelogVersion({
   }
   final changelogFile = File(changelogFilePath);
   if (!changelogFile.existsSync()) {
-    debugPrint(
-      'The CHANGELOG file does not exist: ${changelogFile.absolute.path}',
-    );
+    debugPrint('The CHANGELOG file does not exist: ${changelogFile.absolute.path}');
     exit(1);
   }
   _updateChangelogFile(changelogFile: changelogFile, newVersion: newVersion);
 }
 
-void _updateChangelogFile({
-  required File changelogFile,
-  required String newVersion,
-}) {
+void _updateChangelogFile({required File changelogFile, required String newVersion}) {
   final changelog = changelogFile.readAsStringSync();
 
-  final newVersionFormattedDate = DateFormat(
-    'yyyy-MM-dd',
-  ).format(DateTime.now());
-  final changelogWithUpdateLinks = _updateVersionLinks(
-    changeLog: changelog,
-    newVersion: newVersion,
-  );
+  final newVersionFormattedDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
+  final changelogWithUpdateLinks = _updateVersionLinks(changeLog: changelog, newVersion: newVersion);
   final changelogWithUnreleasedReplacedByNewVersion = _replaceUnreleasedWithNewVersion(
     changeLog: changelogWithUpdateLinks,
     newVersion: newVersion,
@@ -115,10 +102,7 @@ void _updateChangelogFile({
 /// it is only used to copy the `11.0.0-dev.5` and replace the versions.
 ///
 /// For a more visual example, see: https://www.diffchecker.com/e5gH1Ldx/
-String _updateVersionLinks({
-  required String changeLog,
-  required String newVersion,
-}) {
+String _updateVersionLinks({required String changeLog, required String newVersion}) {
   final lines = changeLog.split('\n').reversed.toList();
 
   // Index of the line containing the unreleased version reference in Markdown, e.g.
@@ -144,9 +128,7 @@ String _updateVersionLinks({
   final currentVersionRefLinkLineIndex = unreleasedRefLinkLineIndex - 1;
 
   final currentVersionRefLinkLine = lines[currentVersionRefLinkLineIndex];
-  final currentVersion = _getVersionFromVersionRefLinkLine(
-    currentVersionRefLinkLine,
-  );
+  final currentVersion = _getVersionFromVersionRefLinkLine(currentVersionRefLinkLine);
 
   final unreleasedRefLinkLine = lines[unreleasedRefLinkLineIndex];
 
@@ -159,18 +141,13 @@ String _updateVersionLinks({
       'Fix the CHANGELOG format. See also: $kKeepAChangelogFormatLink',
     );
   }
-  final updatedUnreleasedRefLinkLine = unreleasedRefLinkLine.replaceFirst(
-    currentVersion,
-    newVersion,
-  );
+  final updatedUnreleasedRefLinkLine = unreleasedRefLinkLine.replaceFirst(currentVersion, newVersion);
   lines[unreleasedRefLinkLineIndex] = updatedUnreleasedRefLinkLine;
 
   // Add a new version link ref
 
   final twoVersionAgoRefLinkLine = lines[currentVersionRefLinkLineIndex - 1];
-  final twoVersionAgo = _getVersionFromVersionRefLinkLine(
-    twoVersionAgoRefLinkLine,
-  );
+  final twoVersionAgo = _getVersionFromVersionRefLinkLine(twoVersionAgoRefLinkLine);
 
   final newVersionRefLinkLine = currentVersionRefLinkLine
       .replaceFirst('[$currentVersion]', '[$newVersion]')
@@ -197,10 +174,7 @@ String _updateVersionLinks({
 /// debugPrint(version);  // Output: '11.0.0-dev.5'
 /// ```
 String _getVersionFromVersionRefLinkLine(String versionRefLinkLine) {
-  final version = versionRefLinkLine.substring(
-    versionRefLinkLine.indexOf('[') + 1,
-    versionRefLinkLine.indexOf(']'),
-  );
+  final version = versionRefLinkLine.substring(versionRefLinkLine.indexOf('[') + 1, versionRefLinkLine.indexOf(']'));
   return version;
 }
 
@@ -212,11 +186,7 @@ String _getVersionFromVersionRefLinkLine(String versionRefLinkLine) {
 /// - ## [Unreleased]
 /// + ## [11.0.0] - 2023-09-29
 /// ```
-String _replaceUnreleasedWithNewVersion({
-  required String changeLog,
-  required String newVersion,
-  required String newVersionFormattedDate,
-}) {
+String _replaceUnreleasedWithNewVersion({required String changeLog, required String newVersion, required String newVersionFormattedDate}) {
   final lines = changeLog.split('\n');
 
   // Index of the line containing the unreleased version reference in Markdown, e.g.
@@ -224,9 +194,7 @@ String _replaceUnreleasedWithNewVersion({
   int? unreleasedVersionEntryIndex;
 
   for (final (index, line) in lines.indexed) {
-    if (line.toLowerCase().startsWith(
-      '## [$kUnreleasedVersionEntryName]'.toLowerCase(),
-    )) {
+    if (line.toLowerCase().startsWith('## [$kUnreleasedVersionEntryName]'.toLowerCase())) {
       unreleasedVersionEntryIndex = index;
       break;
     }
@@ -248,14 +216,8 @@ String _replaceUnreleasedWithNewVersion({
 }
 
 /// Adds an empty `Unreleased` entry at the start of the CHANGELOG, before the new version entry.
-String _addNewUnreleasedEntry({
-  required String changelog,
-  required String newVersion,
-  required String newVersionFormattedDate,
-}) {
-  final newVersionEntryIndex = changelog.indexOf(
-    '## [$newVersion] - $newVersionFormattedDate',
-  );
+String _addNewUnreleasedEntry({required String changelog, required String newVersion, required String newVersionFormattedDate}) {
+  final newVersionEntryIndex = changelog.indexOf('## [$newVersion] - $newVersionFormattedDate');
   if (newVersionEntryIndex == -1) {
     throw FormatException(
       'Could not find the new version entry in the CHANGELOG. Expected to find: ## [$newVersion] - $newVersionFormattedDate\n\n'
@@ -263,14 +225,9 @@ String _addNewUnreleasedEntry({
     );
   }
 
-  final changelogBeforeNewVersionEntry = changelog.substring(
-    0,
-    newVersionEntryIndex,
-  );
+  final changelogBeforeNewVersionEntry = changelog.substring(0, newVersionEntryIndex);
   const newUnreleasedEntry = '## [$kUnreleasedVersionEntryName]\n\n';
-  final changelogFromVersionEntryOnward = changelog.substring(
-    newVersionEntryIndex,
-  );
+  final changelogFromVersionEntryOnward = changelog.substring(newVersionEntryIndex);
 
   return '$changelogBeforeNewVersionEntry$newUnreleasedEntry$changelogFromVersionEntryOnward';
 }

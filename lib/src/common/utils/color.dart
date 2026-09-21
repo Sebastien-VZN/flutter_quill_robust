@@ -2,11 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:flutter_quill/src/editor/widgets/default_styles.dart';
 
-Color stringToColor({
-  String? value,
-  Color? originalColor,
-  DefaultStyles? defaultStyles,
-}) {
+Color stringToColor({String? value, Color? originalColor, DefaultStyles? defaultStyles}) {
   final palette = defaultStyles?.palette;
   if (value == null) return Colors.black;
   var colored = value;
@@ -124,12 +120,7 @@ Color stringToColor({
     colored = colored.substring(5); // trim left 'rgba('
     colored = colored.substring(0, colored.length - 1); // trim right ')'
     final arr = colored.split(',').map((e) => e.trim()).toList();
-    return Color.fromRGBO(
-      int.parse(arr[0]),
-      int.parse(arr[1]),
-      int.parse(arr[2]),
-      double.parse(arr[3]),
-    );
+    return Color.fromRGBO(int.parse(arr[0]), int.parse(arr[1]), int.parse(arr[2]), double.parse(arr[3]));
   }
 
   // take care of "color": "inherit"

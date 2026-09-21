@@ -16,10 +16,7 @@ class BaselineProxy extends SingleChildRenderObjectWidget {
   }
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant RenderBaselineProxy renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, covariant RenderBaselineProxy renderObject) {
     renderObject
       ..textStyle(textStyle!)
       ..padding(padding!);
@@ -84,16 +81,12 @@ class RenderEmbedProxy extends RenderProxyBox implements RenderContentProxyBox {
   @override
   List<TextBox> getBoxesForSelection(TextSelection selection) {
     if (!selection.isCollapsed) {
-      return <TextBox>[
-        TextBox.fromLTRBD(0, 0, size.width, size.height, TextDirection.ltr),
-      ];
+      return <TextBox>[TextBox.fromLTRBD(0, 0, size.width, size.height, TextDirection.ltr)];
     }
 
     final left = selection.extentOffset == 0 ? 0.0 : size.width;
     final right = selection.extentOffset == 0 ? 0.0 : size.width;
-    return <TextBox>[
-      TextBox.fromLTRBD(left, 0, right, size.height, TextDirection.ltr),
-    ];
+    return <TextBox>[TextBox.fromLTRBD(left, 0, right, size.height, TextDirection.ltr)];
   }
 
   @override
@@ -102,9 +95,7 @@ class RenderEmbedProxy extends RenderProxyBox implements RenderContentProxyBox {
   @override
   Offset getOffsetForCaret(TextPosition position, Rect caretPrototype) {
     if (position.offset != 1 && position.offset != 0 && position.offset != -1) {
-      quillDebugPrint(
-        'ProxyRenderEditor.getOffsetForCaret — unexpected offset=${position.offset}, expected 1, 0 or -1',
-      );
+      quillDebugPrint('ProxyRenderEditor.getOffsetForCaret — unexpected offset=${position.offset}, expected 1, 0 or -1');
     }
     return position.offset <= 0 ? Offset.zero : Offset(size.width - caretPrototype.width, 0);
   }
@@ -145,24 +136,11 @@ class RichTextProxy extends SingleChildRenderObjectWidget {
 
   @override
   RenderParagraphProxy createRenderObject(BuildContext context) {
-    return RenderParagraphProxy(
-      null,
-      textStyle,
-      textAlign,
-      textDirection,
-      textScaler,
-      strutStyle,
-      locale,
-      textWidthBasis,
-      textHeightBehavior,
-    );
+    return RenderParagraphProxy(null, textStyle, textAlign, textDirection, textScaler, strutStyle, locale, textWidthBasis, textHeightBehavior);
   }
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant RenderParagraphProxy renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, covariant RenderParagraphProxy renderObject) {
     renderObject
       ..textStyle(textStyle)
       ..textAlign(textAlign)
@@ -287,10 +265,7 @@ class RenderParagraphProxy extends RenderProxyBox implements RenderContentProxyB
   @override
   void performLayout() {
     super.performLayout();
-    _prototypePainter.layout(
-      minWidth: constraints.minWidth,
-      maxWidth: constraints.maxWidth,
-    );
+    _prototypePainter.layout(minWidth: constraints.minWidth, maxWidth: constraints.maxWidth);
   }
 
   @override

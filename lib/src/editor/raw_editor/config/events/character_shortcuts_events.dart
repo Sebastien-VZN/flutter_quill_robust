@@ -7,15 +7,9 @@ typedef CharacterShortcutEventHandler = bool Function(QuillController controller
 /// Defines the implementation of shortcut event based on character.
 @immutable
 class CharacterShortcutEvent {
-  CharacterShortcutEvent({
-    required this.key,
-    required this.character,
-    required this.handler,
-  }) {
+  CharacterShortcutEvent({required this.key, required this.character, required this.handler}) {
     if (character.length != 1 || character == '\n') {
-      quillDebugPrint(
-        'CharacterShortcutEvent — character cannot be major than one char, and it must not be a new line',
-      );
+      quillDebugPrint('CharacterShortcutEvent — character cannot be major than one char, and it must not be a new line');
     }
   }
 
@@ -27,16 +21,8 @@ class CharacterShortcutEvent {
     return handler(controller);
   }
 
-  CharacterShortcutEvent copyWith({
-    String? key,
-    String? character,
-    CharacterShortcutEventHandler? handler,
-  }) {
-    return CharacterShortcutEvent(
-      key: key ?? this.key,
-      character: character ?? this.character,
-      handler: handler ?? this.handler,
-    );
+  CharacterShortcutEvent copyWith({String? key, String? character, CharacterShortcutEventHandler? handler}) {
+    return CharacterShortcutEvent(key: key ?? this.key, character: character ?? this.character, handler: handler ?? this.handler);
   }
 
   @override

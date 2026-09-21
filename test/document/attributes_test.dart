@@ -6,10 +6,7 @@ void main() {
   /// Collections of FormatAttribute keys are used to allow quick iteration by type of scope.
   group('collections of keys', () {
     test('unmodifiable inlineKeys', () {
-      expect(
-        () => FormatAttribute.inlineKeys.add('value'),
-        throwsA(const TypeMatcher<UnsupportedError>()),
-      );
+      expect(() => FormatAttribute.inlineKeys.add('value'), throwsA(const TypeMatcher<UnsupportedError>()));
     });
 
     /// All registered attributes should be listed in collections of keys.
@@ -30,16 +27,10 @@ void main() {
     /// verify collections contain the correct FormatScope.
     test('collections of scope', () {
       for (final key in FormatAttribute.inlineKeys) {
-        expect(
-          FormatAttribute.fromKeyValue(key, null)!.scope,
-          FormatScope.inline,
-        );
+        expect(FormatAttribute.fromKeyValue(key, null)!.scope, FormatScope.inline);
       }
       for (final key in FormatAttribute.blockKeys) {
-        expect(
-          FormatAttribute.fromKeyValue(key, null)!.scope,
-          FormatScope.block,
-        );
+        expect(FormatAttribute.fromKeyValue(key, null)!.scope, FormatScope.block);
       }
     });
   });

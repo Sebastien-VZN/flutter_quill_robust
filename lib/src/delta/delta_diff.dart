@@ -10,11 +10,7 @@ import 'package:flutter_quill/src/document/nodes/node.dart';
 // Diff between two texts - old text and new text
 @immutable
 class Diff {
-  const Diff({
-    required this.start,
-    required this.deleted,
-    required this.inserted,
-  });
+  const Diff({required this.start, required this.deleted, required this.inserted});
 
   // Start index in old text at which changes begin.
   final int start;

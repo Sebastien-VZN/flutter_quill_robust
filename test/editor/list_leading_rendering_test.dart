@@ -21,23 +21,13 @@ import '../common/utils/quill_test_app.dart';
 void main() {
   QuillController buildController(Delta delta, {TextSelection? selection}) {
     final controller = QuillController.basic()
-      ..compose(
-        delta: delta,
-        textSelection: selection ?? const TextSelection.collapsed(offset: 0),
-        source: ChangeSource.local,
-      );
+      ..compose(delta: delta, textSelection: selection ?? const TextSelection.collapsed(offset: 0), source: ChangeSource.local);
     return controller;
   }
 
   Future<void> pumpEditor(WidgetTester tester, QuillController controller) async {
     await tester.pumpWidget(
-      QuillTestApp.withScaffold(
-        QuillEditor.basic(
-          controller: controller,
-          focusNode: FocusNode(),
-          scrollController: ScrollController(),
-        ),
-      ),
+      QuillTestApp.withScaffold(QuillEditor.basic(controller: controller, focusNode: FocusNode(), scrollController: ScrollController())),
     );
     await tester.pump();
   }
@@ -51,11 +41,7 @@ void main() {
       );
       await pumpEditor(tester, controller);
 
-      expect(
-        find.byType(QuillBulletPoint),
-        findsOneWidget,
-        reason: 'bullet point leading must be rendered even without explicit size',
-      );
+      expect(find.byType(QuillBulletPoint), findsOneWidget, reason: 'bullet point leading must be rendered even without explicit size');
     });
 
     testWidgets('ordered list shows number point leading', (tester) async {
@@ -68,11 +54,7 @@ void main() {
       );
       await pumpEditor(tester, controller);
 
-      expect(
-        find.byType(QuillNumberPoint),
-        findsNWidgets(2),
-        reason: 'number point leading must be rendered for each ordered item',
-      );
+      expect(find.byType(QuillNumberPoint), findsNWidgets(2), reason: 'number point leading must be rendered for each ordered item');
     });
 
     testWidgets('checkbox list shows checkbox leading', (tester) async {
@@ -83,11 +65,7 @@ void main() {
       );
       await pumpEditor(tester, controller);
 
-      expect(
-        find.byType(QuillCheckboxPoint),
-        findsOneWidget,
-        reason: 'checkbox leading must be rendered for checkbox list',
-      );
+      expect(find.byType(QuillCheckboxPoint), findsOneWidget, reason: 'checkbox leading must be rendered for checkbox list');
     });
   });
 

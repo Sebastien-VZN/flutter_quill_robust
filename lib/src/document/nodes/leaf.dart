@@ -74,9 +74,7 @@ abstract base class Leaf extends Node {
     quillDebugPrint("[LEAF-INSERT-IN] index=$index length=$length data=$data");
     if (index < 0 || index > length) {
       quillDebugPrint("[LEAF-INSERT-GUARD] BLOQUÉ — index=$index hors [0,$length]");
-      quillDebugPrint(
-        'Leaf.insert — invalid index=$index (length=$length), aborting',
-      );
+      quillDebugPrint('Leaf.insert — invalid index=$index (length=$length), aborting');
       return;
     }
     final node = Leaf(data);
@@ -179,9 +177,7 @@ abstract base class Leaf extends Node {
   /// node's style.
   Leaf? splitAt(int index) {
     if (index < 0 || index > length) {
-      quillDebugPrint(
-        'Leaf.splitAt — invalid index=$index (length=$length), returning null',
-      );
+      quillDebugPrint('Leaf.splitAt — invalid index=$index (length=$length), returning null');
       return null;
     }
     if (index == 0) {
@@ -192,9 +188,7 @@ abstract base class Leaf extends Node {
     }
 
     if (this is! QuillText) {
-      quillDebugPrint(
-        'Leaf.splitAt — cannot split non-text leaf (type=$runtimeType), returning null',
-      );
+      quillDebugPrint('Leaf.splitAt — cannot split non-text leaf (type=$runtimeType), returning null');
       return null;
     }
     final text = _value as String;
@@ -211,9 +205,7 @@ abstract base class Leaf extends Node {
   /// method may return `null`.
   Leaf? cutAt(int index) {
     if (index < 0 || index > length) {
-      quillDebugPrint(
-        'Leaf.cutAt — invalid index=$index (length=$length), returning null',
-      );
+      quillDebugPrint('Leaf.cutAt — invalid index=$index (length=$length), returning null');
       return null;
     }
     final cut = splitAt(index);
@@ -238,9 +230,7 @@ abstract base class Leaf extends Node {
   /// if provided [index] is `0`.
   Leaf _isolate(int index, int length) {
     if (index < 0 || index >= this.length || index + length > this.length) {
-      quillDebugPrint(
-        'Leaf._isolate — invalid index=$index, length=$length (this.length=${this.length}), returning this as fallback',
-      );
+      quillDebugPrint('Leaf._isolate — invalid index=$index, length=$length (this.length=${this.length}), returning this as fallback');
       return this;
     }
     final target = splitAt(index)!..splitAt(length);
@@ -278,10 +268,7 @@ base class QuillText extends Leaf {
   String get value => _value as String;
 
   @override
-  String toPlainText([
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  ]) => value;
+  String toPlainText([Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder]) => value;
 }
 
 /// An embed node inside of a line in a Quill document.
@@ -316,10 +303,7 @@ base class Embed extends Leaf {
   // Embed nodes are represented as unicode object replacement character in
   // plain text.
   @override
-  String toPlainText([
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  ]) {
+  String toPlainText([Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder]) {
     final builders = embedBuilders;
 
     if (builders != null) {

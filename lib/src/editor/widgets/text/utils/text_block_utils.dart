@@ -8,38 +8,15 @@ import 'package:flutter_quill/src/document/nodes/node.dart';
 import 'package:flutter_quill/src/editor/widgets/default_styles.dart';
 
 typedef LeadingBlockIndentWidth =
-    HorizontalSpacing Function(
-      Block block,
-      BuildContext context,
-      int count,
-      LeadingBlockNumberPointWidth numberPointWidthDelegate,
-    );
+    HorizontalSpacing Function(Block block, BuildContext context, int count, LeadingBlockNumberPointWidth numberPointWidthDelegate);
 
 typedef LeadingBlockNumberPointWidth = double Function(double fontSize, int count);
 
 typedef TextSpanBuilder =
-    InlineSpan Function(
-      BuildContext context,
-      Node node,
-      int nodeOffset,
-      String text,
-      TextStyle? style,
-      GestureRecognizer? recognizer,
-    );
+    InlineSpan Function(BuildContext context, Node node, int nodeOffset, String text, TextStyle? style, GestureRecognizer? recognizer);
 
-TextSpan defaultSpanBuilder(
-  BuildContext context,
-  Node node,
-  int textOffset,
-  String text,
-  TextStyle? style,
-  GestureRecognizer? recognizer,
-) => TextSpan(
-  text: text,
-  style: style,
-  recognizer: recognizer,
-  mouseCursor: (recognizer != null) ? SystemMouseCursors.click : null,
-);
+TextSpan defaultSpanBuilder(BuildContext context, Node node, int textOffset, String text, TextStyle? style, GestureRecognizer? recognizer) =>
+    TextSpan(text: text, style: style, recognizer: recognizer, mouseCursor: (recognizer != null) ? SystemMouseCursors.click : null);
 
 abstract final class TextBlockUtils {
   /// Get the horizontalSpacing using the default

@@ -2,11 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_quill/src/toolbar/config/base_button_options.dart';
 
 class QuillToolbarIndentButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarIndentButtonExtraOptions({
-    required super.controller,
-    required super.context,
-    required super.onPressed,
-  });
+  const QuillToolbarIndentButtonExtraOptions({required super.controller, required super.context, required super.onPressed});
 }
 
 @immutable

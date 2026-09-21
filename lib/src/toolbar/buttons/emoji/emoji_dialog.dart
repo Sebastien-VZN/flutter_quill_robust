@@ -9,10 +9,7 @@ import 'package:flutter/material.dart';
 /// null so the picker adapts to the parent [SizedBox] provided by the
 /// [MenuAnchor].
 class QuillToolbarEmojiDialog extends StatelessWidget {
-  const QuillToolbarEmojiDialog({
-    required this.onEmojiSelected,
-    super.key,
-  });
+  const QuillToolbarEmojiDialog({required this.onEmojiSelected, super.key});
 
   final void Function(Category? category, Emoji emoji) onEmojiSelected;
 
@@ -50,14 +47,8 @@ class QuillToolbarEmojiDialog extends StatelessWidget {
           buttonColor: surface,
           showBackspaceButton: false,
         ),
-        skinToneConfig: SkinToneConfig(
-          indicatorColor: primary,
-          dialogBackgroundColor: surface,
-        ),
-        searchViewConfig: SearchViewConfig(
-          backgroundColor: surface,
-          buttonIconColor: primary,
-        ),
+        skinToneConfig: SkinToneConfig(indicatorColor: primary, dialogBackgroundColor: surface),
+        searchViewConfig: SearchViewConfig(backgroundColor: surface, buttonIconColor: primary),
       ),
     );
   }

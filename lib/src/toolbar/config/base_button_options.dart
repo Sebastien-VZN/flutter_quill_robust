@@ -13,11 +13,7 @@ class QuillToolbarBaseButtonExtraOptionsIsToggled {
 
 @immutable
 class QuillToolbarBaseButtonExtraOptions {
-  const QuillToolbarBaseButtonExtraOptions({
-    required this.controller,
-    required this.context,
-    required this.onPressed,
-  });
+  const QuillToolbarBaseButtonExtraOptions({required this.controller, required this.context, required this.onPressed});
 
   final QuillController controller;
 
@@ -49,9 +45,7 @@ class QuillToolbarBaseButtonOptions<T, I> {
   /// different specific option types. The returned instance keeps only the
   /// common fields ([iconData], [tooltip], [iconSize], [iconButtonFactor],
   /// [afterButtonPressed], [iconTheme], [childBuilder]).
-  factory QuillToolbarBaseButtonOptions.fromBase(
-    QuillToolbarBaseButtonOptions<dynamic, dynamic>? baseOptions,
-  ) => QuillToolbarBaseButtonOptions<T, I>(
+  factory QuillToolbarBaseButtonOptions.fromBase(QuillToolbarBaseButtonOptions<dynamic, dynamic>? baseOptions) => QuillToolbarBaseButtonOptions<T, I>(
     iconData: baseOptions?.iconData,
     iconSize: baseOptions?.iconSize,
     iconButtonFactor: baseOptions?.iconButtonFactor,

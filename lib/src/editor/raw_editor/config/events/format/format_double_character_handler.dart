@@ -18,9 +18,7 @@ bool handleFormatByWrappingWithDoubleCharacter({
   required DoubleCharacterFormatStyle formatStyle,
 }) {
   if (character.length != 1) {
-    quillDebugPrint(
-      'handleFormatByWrappingWithDoubleCharacter — Expected 1 char, got ${character.length}',
-    );
+    quillDebugPrint('handleFormatByWrappingWithDoubleCharacter — Expected 1 char, got ${character.length}');
     return false;
   }
   final selection = controller.selection;
@@ -96,11 +94,7 @@ bool handleFormatByWrappingWithDoubleCharacter({
     ..delete(1); // delete last char
 
   controller
-    ..compose(
-      delta: deletionDelta,
-      textSelection: selection,
-      source: ChangeSource.local,
-    )
+    ..compose(delta: deletionDelta, textSelection: selection, source: ChangeSource.local)
     ..moveCursorToPosition(selection.end - 3);
   return true;
 }

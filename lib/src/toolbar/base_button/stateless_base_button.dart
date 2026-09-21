@@ -10,21 +10,14 @@ import 'package:meta/meta.dart';
 /// The [I] is extra options for the button, usually for it's state
 @internal
 abstract class QuillToolbarBaseButtonStateless<T, I> extends StatelessWidget {
-  const QuillToolbarBaseButtonStateless({
-    required this.controller,
-    super.key,
-    this.options,
-    this.baseOptions,
-  });
+  const QuillToolbarBaseButtonStateless({required this.controller, super.key, this.options, this.baseOptions});
 
   final QuillToolbarBaseButtonOptions<T, I>? options;
 
   final QuillToolbarBaseButtonOptions<T, I>? baseOptions;
 
-  QuillToolbarButtonOptionsResolver<T, I> get _optionsResolver => QuillToolbarButtonOptionsResolver<T, I>(
-    baseOptions: baseOptions,
-    specificOptions: options,
-  );
+  QuillToolbarButtonOptionsResolver<T, I> get _optionsResolver =>
+      QuillToolbarButtonOptionsResolver<T, I>(baseOptions: baseOptions, specificOptions: options);
 
   final QuillController controller;
 

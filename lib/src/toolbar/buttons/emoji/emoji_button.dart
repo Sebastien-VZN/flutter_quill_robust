@@ -16,12 +16,7 @@ import 'package:flutter_quill/src/toolbar/theme/quill_icon_theme.dart';
 /// (see [QuillSimpleToolbar] gating with `isDesktop`); mobile users get
 /// emojis from the native keyboard. This button is desktop-only.
 class QuillToolbarEmojiButton extends QuillToolbarBaseButtonStateless<QuillToolbarEmojiButtonOptions, QuillToolbarEmojiButtonExtraOptions> {
-  const QuillToolbarEmojiButton({
-    required super.controller,
-    super.key,
-    this._options,
-    super.baseOptions,
-  });
+  const QuillToolbarEmojiButton({required super.controller, super.key, this._options, super.baseOptions});
 
   final QuillToolbarEmojiButtonOptions? _options;
 
@@ -112,10 +107,7 @@ class _EmojiButtonBodyState extends State<_EmojiButtonBody> {
     final newOffset = offset + text.length;
     controller
       ..replaceText(offset, 0, text, TextSelection.collapsed(offset: newOffset))
-      ..updateSelection(
-        TextSelection.collapsed(offset: newOffset),
-        ChangeSource.local,
-      );
+      ..updateSelection(TextSelection.collapsed(offset: newOffset), ChangeSource.local);
   }
 
   @override

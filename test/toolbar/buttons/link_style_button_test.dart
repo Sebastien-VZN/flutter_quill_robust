@@ -31,16 +31,10 @@ void main() {
 
       expect(find.byType(LinkDialog), findsOne);
 
-      await tester.enterText(
-        find.widgetWithText(TextFormField, loc.text),
-        'Example',
-      );
+      await tester.enterText(find.widgetWithText(TextFormField, loc.text), 'Example');
 
       final link = '${linkPrefix}example';
-      await tester.enterText(
-        find.widgetWithText(TextFormField, loc.link),
-        link,
-      );
+      await tester.enterText(find.widgetWithText(TextFormField, loc.link), link);
 
       await tester.pumpAndSettle();
 
@@ -75,10 +69,7 @@ void main() {
 
     expect(find.byType(LinkDialog), findsOne);
 
-    await tester.enterText(
-      find.widgetWithText(TextFormField, loc.text),
-      'Example',
-    );
+    await tester.enterText(find.widgetWithText(TextFormField, loc.text), 'Example');
 
     const link = 'example invalid link';
     await tester.enterText(find.widgetWithText(TextFormField, loc.link), link);

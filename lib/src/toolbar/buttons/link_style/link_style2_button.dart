@@ -37,14 +37,10 @@ class QuillToolbarLinkStyleButton2 extends QuillToolbarLinkStyleBaseButton2 {
     // production. Les options sont déjà construites et finales, on loggue
     // simplement les violations d'invariants.
     if (options.addLinkLabel != null && options.addLinkLabel!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarLinkStyleButton2 — addLinkLabel is empty, ignoring',
-      );
+      quillDebugPrint('QuillToolbarLinkStyleButton2 — addLinkLabel is empty, ignoring');
     }
     if (options.editLinkLabel != null && options.editLinkLabel!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarLinkStyleButton2 — editLinkLabel is empty, ignoring',
-      );
+      quillDebugPrint('QuillToolbarLinkStyleButton2 — editLinkLabel is empty, ignoring');
     }
     if (options.childrenSpacing <= 0) {
       quillDebugPrint(
@@ -53,9 +49,7 @@ class QuillToolbarLinkStyleButton2 extends QuillToolbarLinkStyleBaseButton2 {
       );
     }
     if (options.validationMessage != null && options.validationMessage!.isEmpty) {
-      quillDebugPrint(
-        'QuillToolbarLinkStyleButton2 — validationMessage is empty, ignoring',
-      );
+      quillDebugPrint('QuillToolbarLinkStyleButton2 — validationMessage is empty, ignoring');
     }
   }
 
@@ -112,10 +106,7 @@ class _QuillToolbarLinkStyleButton2State extends State<QuillToolbarLinkStyleButt
     final isToggled = QuillTextLink.isSelected(widget.controller);
     return QuillToolbarIconButton(
       tooltip: options.tooltip ?? context.loc.insertURL,
-      icon: Icon(
-        options.iconData ?? Icons.link,
-        size: (options.iconSize ?? kDefaultIconSize) * iconButtonFactor,
-      ),
+      icon: Icon(options.iconData ?? Icons.link, size: (options.iconSize ?? kDefaultIconSize) * iconButtonFactor),
       isSelected: isToggled,
       onPressed: _openLinkDialog,
       iconTheme: options.iconTheme,
@@ -160,10 +151,7 @@ class LinkStyleDialog extends StatefulWidget {
     this.link,
     this.dialogTheme,
     this.constraints,
-    this.contentPadding = const EdgeInsets.symmetric(
-      vertical: 16,
-      horizontal: 16,
-    ),
+    this.contentPadding = const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
     this.addLinkLabel,
     this.editLinkLabel,
     this.linkColor,
@@ -264,9 +252,7 @@ class _LinkStyleDialogState extends State<LinkStyleDialog> {
         }();
 
     final buttonStyle = widget.buttonSize != null
-        ? Theme.of(context).elevatedButtonTheme.style?.copyWith(
-            fixedSize: WidgetStatePropertyAll(widget.buttonSize),
-          )
+        ? Theme.of(context).elevatedButtonTheme.style?.copyWith(fixedSize: WidgetStatePropertyAll(widget.buttonSize))
         : widget.dialogTheme?.buttonStyle;
 
     final isWrappable = widget.dialogTheme?.isWrappable ?? false;
@@ -280,17 +266,13 @@ class _LinkStyleDialogState extends State<LinkStyleDialog> {
                 child: Align(alignment: Alignment.centerLeft, child: child),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: widget.childrenSpacing,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: widget.childrenSpacing),
                 child: Link(
                   uri: Uri.parse(_linkController.text),
                   builder: (context, followLink) {
                     return TextButton(
                       onPressed: followLink,
-                      style: TextButton.styleFrom(
-                        backgroundColor: Colors.transparent,
-                      ),
+                      style: TextButton.styleFrom(backgroundColor: Colors.transparent),
                       child: Text(
                         widget.link!,
                         textAlign: TextAlign.left,
@@ -316,11 +298,7 @@ class _LinkStyleDialogState extends State<LinkStyleDialog> {
             ),
             Padding(
               padding: EdgeInsets.only(left: widget.childrenSpacing),
-              child: ElevatedButton(
-                onPressed: _removeLink,
-                style: buttonStyle,
-                child: Text(context.loc.remove),
-              ),
+              child: ElevatedButton(onPressed: _removeLink, style: buttonStyle, child: Text(context.loc.remove)),
             ),
           ]
         : [
@@ -329,17 +307,13 @@ class _LinkStyleDialogState extends State<LinkStyleDialog> {
               enabled: !isWrappable,
               wrapper: (child) => Expanded(child: child),
               child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: widget.childrenSpacing,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: widget.childrenSpacing),
                 child: TextFormField(
                   controller: _linkController,
                   style: widget.dialogTheme?.inputTextStyle,
                   keyboardType: TextInputType.url,
                   textInputAction: TextInputAction.done,
-                  decoration: InputDecoration(
-                    labelStyle: widget.dialogTheme?.labelTextStyle,
-                  ),
+                  decoration: InputDecoration(labelStyle: widget.dialogTheme?.labelTextStyle),
                   autofocus: true,
                   autovalidateMode: widget.autovalidateMode,
                   validator: _validateLink,
@@ -347,11 +321,7 @@ class _LinkStyleDialogState extends State<LinkStyleDialog> {
                 ),
               ),
             ),
-            ElevatedButton(
-              onPressed: _canPress() ? _applyLink : null,
-              style: buttonStyle,
-              child: Text(context.loc.apply),
-            ),
+            ElevatedButton(onPressed: _canPress() ? _applyLink : null, style: buttonStyle, child: Text(context.loc.apply)),
           ];
 
     return Dialog(

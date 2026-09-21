@@ -23,37 +23,9 @@ import 'package:flutter_quill/src/editor/widgets/text/text_selection.dart';
 import 'package:flutter_quill/src/editor/widgets/text/utils/text_block_utils.dart';
 import 'package:flutter_quill/src/editor_toolbar_shared/color.dart';
 
-const List<int> arabianRomanNumbers = [
-  1000,
-  900,
-  500,
-  400,
-  100,
-  90,
-  50,
-  40,
-  10,
-  9,
-  5,
-  4,
-  1,
-];
+const List<int> arabianRomanNumbers = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
 
-const List<String> romanNumbers = [
-  'M',
-  'CM',
-  'D',
-  'CD',
-  'C',
-  'XC',
-  'L',
-  'XL',
-  'X',
-  'IX',
-  'V',
-  'IV',
-  'I',
-];
+const List<String> romanNumbers = ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I'];
 
 class EditableTextBlock extends StatelessWidget {
   const EditableTextBlock({
@@ -116,9 +88,7 @@ class EditableTextBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!debugCheckHasMediaQuery(context)) {
-      quillDebugPrint(
-        'EditableBlock.build — MediaQuery not found, returning SizedBox.shrink',
-      );
+      quillDebugPrint('EditableBlock.build — MediaQuery not found, returning SizedBox.shrink');
       return const SizedBox.shrink();
     }
 
@@ -135,19 +105,14 @@ class EditableTextBlock extends StatelessWidget {
     );
   }
 
-  BoxDecoration? _getDecorationForBlock(
-    Block node,
-    DefaultStyles? defaultStyles,
-  ) {
+  BoxDecoration? _getDecorationForBlock(Block node, DefaultStyles? defaultStyles) {
     final attrs = block.style.attributes;
     if (attrs.containsKey(FormatAttribute.blockQuote.key)) {
       // Verify if the direction is RTL and avoid passing the decoration
       // to the left when need to be on right side
       if (textDirection == TextDirection.rtl) {
         return defaultStyles!.quote!.decoration?.copyWith(
-          border: Border(
-            right: BorderSide(width: 4, color: Colors.grey.shade300),
-          ),
+          border: Border(right: BorderSide(width: 4, color: Colors.grey.shade300)),
         );
       }
       return defaultStyles!.quote!.decoration;
@@ -158,11 +123,7 @@ class EditableTextBlock extends StatelessWidget {
     return null;
   }
 
-  List<Widget> _buildChildren(
-    BuildContext context,
-    Map<int, int> indentLevelCounts,
-    bool clearIndents,
-  ) {
+  List<Widget> _buildChildren(BuildContext context, Map<int, int> indentLevelCounts, bool clearIndents) {
     final defaultStyles = QuillStyles.getStyles(context, false);
     final numberPointWidthBuilder = defaultStyles?.lists?.numberPointWidthBuilder ?? TextBlockUtils.defaultNumberPointWidthBuilder;
     final indentWidthBuilder = defaultStyles?.lists?.indentWidthBuilder ?? TextBlockUtils.defaultIndentWidthBuilder;
@@ -175,13 +136,7 @@ class EditableTextBlock extends StatelessWidget {
     var index = 0;
     for (final line in Iterable.castFrom<dynamic, Line>(block.children)) {
       index++;
-      final leading = _buildLeading(
-        context: context,
-        line: line,
-        index: index,
-        indentLevelCounts: indentLevelCounts,
-        count: count,
-      );
+      final leading = _buildLeading(context: context, line: line, index: index, indentLevelCounts: indentLevelCounts, count: count);
       final editableTextLine = EditableTextLine(
         line: line,
         leading: leading != null ? Directionality(textDirection: textDirection, child: leading) : null,
@@ -199,12 +154,7 @@ class EditableTextBlock extends StatelessWidget {
           customRecognizerBuilder: customRecognizerBuilder,
           composingRange: composingRange,
         ),
-        horizontalSpacing: indentWidthBuilder(
-          block,
-          context,
-          count,
-          numberPointWidthBuilder,
-        ),
+        horizontalSpacing: indentWidthBuilder(block, context, count, numberPointWidthBuilder),
         verticalSpacing: _getSpacingForLine(line, index, count, defaultStyles),
         textDirection: textDirection,
         textSelection: textSelection,
@@ -216,12 +166,7 @@ class EditableTextBlock extends StatelessWidget {
         inlineCodeStyle: styles!.inlineCode!,
       );
       final nodeTextDirection = getDirectionOfNode(line, textDirection);
-      children.add(
-        Directionality(
-          textDirection: nodeTextDirection,
-          child: editableTextLine,
-        ),
-      );
+      children.add(Directionality(textDirection: nodeTextDirection, child: editableTextLine));
     }
     return children.toList(growable: false);
   }
@@ -291,24 +236,15 @@ class EditableTextBlock extends StatelessWidget {
       enabled: !isCheck ? null : !(checkBoxReadOnly ?? readOnly),
       style: () {
         if (isOrdered) {
-          return defaultStyles.leading!.style.copyWith(
-            fontSize: sizeStyle,
-            color: fontColor,
-          );
+          return defaultStyles.leading!.style.copyWith(fontSize: sizeStyle, color: fontColor);
         }
         if (isUnordered) {
-          return defaultStyles.leading!.style.copyWith(
-            fontWeight: FontWeight.bold,
-            fontSize: sizeStyle,
-            color: fontColor,
-          );
+          return defaultStyles.leading!.style.copyWith(fontWeight: FontWeight.bold, fontSize: sizeStyle, color: fontColor);
         }
         if (isCheck) {
           return null;
         }
-        return defaultStyles.code!.style.copyWith(
-          color: defaultStyles.code!.style.color!.withValues(alpha: 0.4),
-        );
+        return defaultStyles.code!.style.copyWith(color: defaultStyles.code!.style.color!.withValues(alpha: 0.4));
       }(),
       width: () {
         if (isOrdered || isCodeBlock) {
@@ -333,10 +269,7 @@ class EditableTextBlock extends StatelessWidget {
       onCheckboxTap: !isCheck ? (value) {} : (value) => onCheckboxTap(line.documentOffset, value),
     );
     if (customLeadingBlockBuilder != null) {
-      final leadingBlockNodeBuilder = customLeadingBlockBuilder?.call(
-        line,
-        leadingConfig,
-      );
+      final leadingBlockNodeBuilder = customLeadingBlockBuilder?.call(line, leadingConfig);
       if (leadingBlockNodeBuilder != null) {
         return leadingBlockNodeBuilder;
       }
@@ -359,12 +292,7 @@ class EditableTextBlock extends StatelessWidget {
     return null;
   }
 
-  VerticalSpacing _getSpacingForLine(
-    Line node,
-    int index,
-    int count,
-    DefaultStyles? defaultStyles,
-  ) {
+  VerticalSpacing _getSpacingForLine(Line node, int index, int count, DefaultStyles? defaultStyles) {
     var top = 0.0;
     var bottom = 0.0;
 
@@ -480,16 +408,8 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
   TextRange getLineBoundary(TextPosition position) {
     final child = childAtPosition(position);
     if (child == null) return const TextRange(end: 0, start: 0);
-    final rangeInChild = child.getLineBoundary(
-      TextPosition(
-        offset: position.offset - child.container.offset,
-        affinity: position.affinity,
-      ),
-    );
-    return TextRange(
-      start: rangeInChild.start + child.container.offset,
-      end: rangeInChild.end + child.container.offset,
-    );
+    final rangeInChild = child.getLineBoundary(TextPosition(offset: position.offset - child.container.offset, affinity: position.affinity));
+    return TextRange(start: rangeInChild.start + child.container.offset, end: rangeInChild.end + child.container.offset);
   }
 
   @override
@@ -497,12 +417,7 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
     final child = childAtPosition(position);
     if (child == null) return Offset.zero;
 
-    final offsetCaret = child.getOffsetForCaret(
-      TextPosition(
-        offset: position.offset - child.container.offset,
-        affinity: position.affinity,
-      ),
-    );
+    final offsetCaret = child.getOffsetForCaret(TextPosition(offset: position.offset - child.container.offset, affinity: position.affinity));
 
     final offsetParent = (child.parentData! as BoxParentData).offset;
     return offsetCaret + offsetParent;
@@ -512,13 +427,8 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
   TextPosition getPositionForOffset(Offset offset) {
     final child = childAtOffset(offset);
     final parentData = child.parentData! as BoxParentData;
-    final localPosition = child.getPositionForOffset(
-      offset - parentData.offset,
-    );
-    return TextPosition(
-      offset: localPosition.offset + child.container.offset,
-      affinity: localPosition.affinity,
-    );
+    final localPosition = child.getPositionForOffset(offset - parentData.offset);
+    return TextPosition(offset: localPosition.offset + child.container.offset, affinity: localPosition.affinity);
   }
 
   @override
@@ -526,29 +436,20 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
     final child = childAtPosition(position);
     if (child == null) return const TextRange(start: 0, end: 0);
     final nodeOffset = child.container.offset;
-    final childWord = child.getWordBoundary(
-      TextPosition(offset: position.offset - nodeOffset),
-    );
-    return TextRange(
-      start: childWord.start + nodeOffset,
-      end: childWord.end + nodeOffset,
-    );
+    final childWord = child.getWordBoundary(TextPosition(offset: position.offset - nodeOffset));
+    return TextRange(start: childWord.start + nodeOffset, end: childWord.end + nodeOffset);
   }
 
   @override
   TextPosition? getPositionAbove(TextPosition position) {
     if (position.offset >= container.length) {
-      quillDebugPrint(
-        'getPositionAbove — offset=${position.offset} >= container.length=${container.length}, returning null',
-      );
+      quillDebugPrint('getPositionAbove — offset=${position.offset} >= container.length=${container.length}, returning null');
       return null;
     }
 
     final child = childAtPosition(position);
     if (child == null) return const TextPosition(offset: 0);
-    final childLocalPosition = TextPosition(
-      offset: position.offset - child.container.offset,
-    );
+    final childLocalPosition = TextPosition(offset: position.offset - child.container.offset);
     final result = child.getPositionAbove(childLocalPosition);
     if (result != null) {
       return TextPosition(offset: result.offset + child.container.offset);
@@ -563,25 +464,19 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
     final testPosition = TextPosition(offset: sibling.container.length - 1);
     final testOffset = sibling.getOffsetForCaret(testPosition);
     final finalOffset = Offset(caretOffset.dx, testOffset.dy);
-    return TextPosition(
-      offset: sibling.container.offset + sibling.getPositionForOffset(finalOffset).offset,
-    );
+    return TextPosition(offset: sibling.container.offset + sibling.getPositionForOffset(finalOffset).offset);
   }
 
   @override
   TextPosition? getPositionBelow(TextPosition position) {
     if (position.offset >= container.length) {
-      quillDebugPrint(
-        'getPositionBelow — offset=${position.offset} >= container.length=${container.length}, returning null',
-      );
+      quillDebugPrint('getPositionBelow — offset=${position.offset} >= container.length=${container.length}, returning null');
       return null;
     }
 
     final child = childAtPosition(position);
     if (child == null) return const TextPosition(offset: 0);
-    final childLocalPosition = TextPosition(
-      offset: position.offset - child.container.offset,
-    );
+    final childLocalPosition = TextPosition(offset: position.offset - child.container.offset);
     final result = child.getPositionBelow(childLocalPosition);
     if (result != null) {
       return TextPosition(offset: result.offset + child.container.offset);
@@ -595,27 +490,20 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
     final caretOffset = child.getOffsetForCaret(childLocalPosition);
     final testOffset = sibling.getOffsetForCaret(const TextPosition(offset: 0));
     final finalOffset = Offset(caretOffset.dx, testOffset.dy);
-    return TextPosition(
-      offset: sibling.container.offset + sibling.getPositionForOffset(finalOffset).offset,
-    );
+    return TextPosition(offset: sibling.container.offset + sibling.getPositionForOffset(finalOffset).offset);
   }
 
   @override
   double preferredLineHeight(TextPosition position) {
     final child = childAtPosition(position);
     if (child == null) return 0;
-    return child.preferredLineHeight(
-      TextPosition(offset: position.offset - child.container.offset),
-    );
+    return child.preferredLineHeight(TextPosition(offset: position.offset - child.container.offset));
   }
 
   @override
   TextSelectionPoint getBaseEndpointForSelection(TextSelection selection) {
     if (selection.isCollapsed) {
-      return TextSelectionPoint(
-        Offset(0, preferredLineHeight(selection.extent)) + getOffsetForCaret(selection.extent),
-        null,
-      );
+      return TextSelectionPoint(Offset(0, preferredLineHeight(selection.extent)) + getOffsetForCaret(selection.extent), null);
     }
 
     final baseNode = container.queryChild(selection.start, false).node;
@@ -627,28 +515,18 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
       baseChild = childAfter(baseChild);
     }
     if (baseChild == null) {
-      quillDebugPrint(
-        'getBaseEndpointForSelection — baseChild is null, returning TextSelectionPoint.zero',
-      );
+      quillDebugPrint('getBaseEndpointForSelection — baseChild is null, returning TextSelectionPoint.zero');
       return const TextSelectionPoint(Offset.zero, TextDirection.ltr);
     }
 
-    final basePoint = baseChild.getBaseEndpointForSelection(
-      localSelection(baseChild.container, selection, true),
-    );
-    return TextSelectionPoint(
-      basePoint.point + (baseChild.parentData! as BoxParentData).offset,
-      basePoint.direction,
-    );
+    final basePoint = baseChild.getBaseEndpointForSelection(localSelection(baseChild.container, selection, true));
+    return TextSelectionPoint(basePoint.point + (baseChild.parentData! as BoxParentData).offset, basePoint.direction);
   }
 
   @override
   TextSelectionPoint getExtentEndpointForSelection(TextSelection selection) {
     if (selection.isCollapsed) {
-      return TextSelectionPoint(
-        Offset(0, preferredLineHeight(selection.extent)) + getOffsetForCaret(selection.extent),
-        null,
-      );
+      return TextSelectionPoint(Offset(0, preferredLineHeight(selection.extent)) + getOffsetForCaret(selection.extent), null);
     }
 
     final extentNode = container.queryChild(selection.end, false).node;
@@ -661,19 +539,12 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
       extentChild = childAfter(extentChild);
     }
     if (extentChild == null) {
-      quillDebugPrint(
-        'getExtentEndpointForSelection — extentChild is null, returning TextSelectionPoint.zero',
-      );
+      quillDebugPrint('getExtentEndpointForSelection — extentChild is null, returning TextSelectionPoint.zero');
       return const TextSelectionPoint(Offset.zero, TextDirection.ltr);
     }
 
-    final extentPoint = extentChild.getExtentEndpointForSelection(
-      localSelection(extentChild.container, selection, true),
-    );
-    return TextSelectionPoint(
-      extentPoint.point + (extentChild.parentData! as BoxParentData).offset,
-      extentPoint.direction,
-    );
+    final extentPoint = extentChild.getExtentEndpointForSelection(localSelection(extentChild.container, selection, true));
+    return TextSelectionPoint(extentPoint.point + (extentChild.parentData! as BoxParentData).offset, extentPoint.direction);
   }
 
   @override
@@ -695,15 +566,10 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
 
     final decorationPadding = resolvedPadding! - _contentPadding;
 
-    final filledConfiguration = configuration.copyWith(
-      size: decorationPadding.deflateSize(size),
-    );
+    final filledConfiguration = configuration.copyWith(size: decorationPadding.deflateSize(size));
     final debugSaveCount = context.canvas.getSaveCount();
 
-    final decorationOffset = offset.translate(
-      decorationPadding.left,
-      decorationPadding.top,
-    );
+    final decorationOffset = offset.translate(decorationPadding.left, decorationPadding.top);
     _painter!.paint(context.canvas, decorationOffset, filledConfiguration);
     if (debugSaveCount != context.canvas.getSaveCount()) {
       throw StateError(
@@ -726,10 +592,7 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
     const rect = Rect.zero;
     final child = childAtPosition(position);
     if (child == null) return rect;
-    final localPosition = TextPosition(
-      offset: position.offset - child.container.offset,
-      affinity: position.affinity,
-    );
+    final localPosition = TextPosition(offset: position.offset - child.container.offset, affinity: position.affinity);
     final parentData = child.parentData! as BoxParentData;
     return child.getLocalRectForCaret(localPosition).shift(parentData.offset);
   }
@@ -737,14 +600,9 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
   @override
   TextPosition globalToLocalPosition(TextPosition position) {
     if (!container.containsOffset(position.offset) && container.length != 0) {
-      quillDebugPrint(
-        'TextBlock.globalToLocalPosition — The provided text position is not in the current node',
-      );
+      quillDebugPrint('TextBlock.globalToLocalPosition — The provided text position is not in the current node');
     }
-    return TextPosition(
-      offset: position.offset - container.documentOffset,
-      affinity: position.affinity,
-    );
+    return TextPosition(offset: position.offset - container.documentOffset, affinity: position.affinity);
   }
 
   @override
@@ -752,10 +610,7 @@ class RenderEditableTextBlock extends RenderEditableContainerBox implements Rend
     const rect = Rect.zero;
     final child = childAtPosition(position);
     if (child == null) return rect;
-    final localPosition = TextPosition(
-      offset: position.offset - child.container.offset,
-      affinity: position.affinity,
-    );
+    final localPosition = TextPosition(offset: position.offset - child.container.offset, affinity: position.affinity);
     return child.getCaretPrototype(localPosition);
   }
 }
@@ -780,12 +635,8 @@ class _EditableBlock extends MultiChildRenderObjectWidget {
   final Decoration decoration;
   final EdgeInsets? contentPadding;
 
-  EdgeInsets get _padding => EdgeInsets.only(
-    left: horizontalSpacing.left,
-    right: horizontalSpacing.right,
-    top: verticalSpacing.top,
-    bottom: verticalSpacing.bottom,
-  );
+  EdgeInsets get _padding =>
+      EdgeInsets.only(left: horizontalSpacing.left, right: horizontalSpacing.right, top: verticalSpacing.top, bottom: verticalSpacing.bottom);
 
   EdgeInsets get _contentPadding => contentPadding ?? EdgeInsets.zero;
 
@@ -802,10 +653,7 @@ class _EditableBlock extends MultiChildRenderObjectWidget {
   }
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    covariant RenderEditableTextBlock renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, covariant RenderEditableTextBlock renderObject) {
     renderObject
       ..setContainer(block)
       ..textDirection = textDirection

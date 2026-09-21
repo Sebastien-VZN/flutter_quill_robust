@@ -208,15 +208,9 @@ class QuillRawEditorConfig {
   /// If not provided, no context menu will be shown.
   final QuillEditorContextMenuBuilder? contextMenuBuilder;
 
-  static Widget defaultContextMenuBuilder(
-    BuildContext context,
-    QuillRawEditorState state,
-  ) {
+  static Widget defaultContextMenuBuilder(BuildContext context, QuillRawEditorState state) {
     return TextFieldTapRegion(
-      child: AdaptiveTextSelectionToolbar.buttonItems(
-        buttonItems: state.contextMenuButtonItems,
-        anchors: state.contextMenuAnchors,
-      ),
+      child: AdaptiveTextSelectionToolbar.buttonItems(buttonItems: state.contextMenuButtonItems, anchors: state.contextMenuAnchors),
     );
   }
 

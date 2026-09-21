@@ -3,10 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:yaml_edit/yaml_edit.dart';
 
 /// Update the version in `pubspec.yaml` of a package.
-Future<void> updatePubspecVersion({
-  required String newVersion,
-  required String pubspecFilePath,
-}) async {
+Future<void> updatePubspecVersion({required String newVersion, required String pubspecFilePath}) async {
   if (newVersion.isEmpty) {
     debugPrint('The version is empty.');
     exit(1);
@@ -25,10 +22,7 @@ Future<void> updatePubspecVersion({
 }
 
 /// Update the `pubspec.yaml` package version to [newVersion]
-void _updatePubspecYamlFile({
-  required File pubspecFile,
-  required String newVersion,
-}) {
+void _updatePubspecYamlFile({required File pubspecFile, required String newVersion}) {
   final yaml = pubspecFile.readAsStringSync();
   final yamlEditor = YamlEditor(yaml)..update(['version'], newVersion);
   pubspecFile.writeAsStringSync(yamlEditor.toString());

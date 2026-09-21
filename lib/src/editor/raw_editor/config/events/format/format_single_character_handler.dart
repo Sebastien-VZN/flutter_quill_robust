@@ -13,9 +13,7 @@ bool handleFormatByWrappingWithSingleCharacter({
   required SingleCharacterFormatStyle formatStyle,
 }) {
   if (character.length != 1) {
-    quillDebugPrint(
-      'handleFormatByWrappingWithSingleCharacter — Expected 1 char, got ${character.length}.',
-    );
+    quillDebugPrint('handleFormatByWrappingWithSingleCharacter — Expected 1 char, got ${character.length}.');
     return false;
   }
   final selection = controller.selection;
@@ -60,10 +58,7 @@ bool handleFormatByWrappingWithSingleCharacter({
     return false;
   }
 
-  final textAfterLastChar = plainText.substring(
-    lastCharIndex + 1,
-    selection.end,
-  );
+  final textAfterLastChar = plainText.substring(lastCharIndex + 1, selection.end);
   final textAfterLastCharIsEmpty = textAfterLastChar.trim().isEmpty;
 
   // The following conditions won't trigger the single character formatting:
@@ -99,11 +94,7 @@ bool handleFormatByWrappingWithSingleCharacter({
     ); // retain the text before that the new char that we type on keyboard
 
   controller
-    ..compose(
-      delta: deletionDelta,
-      textSelection: selection,
-      source: ChangeSource.local,
-    )
+    ..compose(delta: deletionDelta, textSelection: selection, source: ChangeSource.local)
     ..moveCursorToPosition(selection.end - 1);
   return true;
 }

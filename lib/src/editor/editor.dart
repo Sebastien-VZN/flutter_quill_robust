@@ -53,20 +53,13 @@ abstract class RenderAbstractEditor implements TextLayoutMetrics {
   /// and the returned list is of length two. In this case, however, the two
   /// points might actually be co-located (e.g., because of a bidirectional
   /// selection that contains some text but whose ends meet in the middle).
-  List<TextSelectionPoint> getEndpointsForSelection(
-    TextSelection textSelection,
-  );
+  List<TextSelectionPoint> getEndpointsForSelection(TextSelection textSelection);
 
   /// Sets the screen position of the floating cursor and the text position
   /// closest to the cursor.
   /// `resetLerpValue` drives the size of the floating cursor.
   /// See [EditorState.floatingCursorResetController].
-  void setFloatingCursor(
-    FloatingCursorDragState dragState,
-    Offset lastBoundedOffset,
-    TextPosition lastTextPosition, {
-    double? resetLerpValue,
-  });
+  void setFloatingCursor(FloatingCursorDragState dragState, Offset lastBoundedOffset, TextPosition lastTextPosition, {double? resetLerpValue});
 
   /// If [ignorePointer] is false (the default) then this method is called by
   /// the internal gesture recognizer's [TapGestureRecognizer.onTapDown]
@@ -94,11 +87,7 @@ abstract class RenderAbstractEditor implements TextLayoutMetrics {
   /// yet reflected in the latest widget state.
   ///
   /// Returns null if no change occurred.
-  TextSelection? selectPositionAt({
-    required Offset from,
-    required SelectionChangedCause cause,
-    Offset? to,
-  });
+  TextSelection? selectPositionAt({required Offset from, required SelectionChangedCause cause, Offset? to});
 
   /// Select a word around the location of the last tap down.
   ///
@@ -203,10 +192,7 @@ class QuillEditorState extends State<QuillEditor> implements EditorTextSelection
     super.initState();
     QuillDebugLogs.enabled = widget.config.enableDebugLogs;
     _editorKey = config.editorKey ?? GlobalKey<EditorState>();
-    _selectionGestureDetectorBuilder = _QuillEditorSelectionGestureDetectorBuilder(
-      this,
-      config.detectWordBoundary,
-    );
+    _selectionGestureDetectorBuilder = _QuillEditorSelectionGestureDetectorBuilder(this, config.detectWordBoundary);
 
     final focusNode = widget.focusNode;
 
@@ -243,10 +229,7 @@ class QuillEditorState extends State<QuillEditor> implements EditorTextSelection
       cursorColor ??= selectionTheme.cursorColor ?? cupertinoTheme.primaryColor;
       selectionColor = selectionTheme.selectionColor ?? cupertinoTheme.primaryColor.withValues(alpha: 0.40);
       cursorRadius ??= const Radius.circular(2);
-      cursorOffset = Offset(
-        iOSHorizontalOffset / MediaQuery.devicePixelRatioOf(context),
-        0,
-      );
+      cursorOffset = Offset(iOSHorizontalOffset / MediaQuery.devicePixelRatioOf(context), 0);
     } else {
       textSelectionControls = materialTextSelectionControls;
       paintCursorAboveText = false;
@@ -340,9 +323,7 @@ class QuillEditorState extends State<QuillEditor> implements EditorTextSelection
       // See issue https://github.com/singerdmx/flutter-quill/issues/304
       return KeyboardListener(
         onKeyEvent: (_) {},
-        focusNode: FocusNode(
-          onKeyEvent: (node, event) => KeyEventResult.skipRemainingHandlers,
-        ),
+        focusNode: FocusNode(onKeyEvent: (node, event) => KeyEventResult.skipRemainingHandlers),
         child: editor,
       );
     }
@@ -365,9 +346,7 @@ class QuillEditorState extends State<QuillEditor> implements EditorTextSelection
   EditorState get _requireEditorCurrentState {
     final currentState = _editorKey.currentState;
     if (currentState == null) {
-      throw StateError(
-        'The $EditorState is null, ensure the $_editorKey is associated correctly with $QuillRawEditor.',
-      );
+      throw StateError('The $EditorState is null, ensure the $_editorKey is associated correctly with $QuillRawEditor.');
     }
     return currentState;
   }
@@ -378,10 +357,8 @@ class QuillEditorState extends State<QuillEditor> implements EditorTextSelection
 }
 
 class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGestureDetectorBuilder {
-  _QuillEditorSelectionGestureDetectorBuilder(
-    this._state,
-    this._detectWordBoundary,
-  ) : super(delegate: _state, detectWordBoundary: _detectWordBoundary);
+  _QuillEditorSelectionGestureDetectorBuilder(this._state, this._detectWordBoundary)
+    : super(delegate: _state, detectWordBoundary: _detectWordBoundary);
 
   final QuillEditorState _state;
   final bool _detectWordBoundary;
@@ -400,11 +377,7 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
   @override
   void onSingleLongTapMoveUpdate(LongPressMoveUpdateDetails details) {
     if (_state.config.onSingleLongTapMoveUpdate != null) {
-      if (renderEditor != null &&
-          _state.config.onSingleLongTapMoveUpdate!(
-            details,
-            renderEditor!.getPositionForOffset,
-          )) {
+      if (renderEditor != null && _state.config.onSingleLongTapMoveUpdate!(details, renderEditor!.getPositionForOffset)) {
         return;
       }
     }
@@ -413,16 +386,9 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
     }
 
     if (Theme.of(_state.context).isCupertino) {
-      renderEditor!.selectPositionAt(
-        from: details.globalPosition,
-        cause: SelectionChangedCause.longPress,
-      );
+      renderEditor!.selectPositionAt(from: details.globalPosition, cause: SelectionChangedCause.longPress);
     } else {
-      renderEditor!.selectWordsInRange(
-        details.globalPosition - details.offsetFromOrigin,
-        details.globalPosition,
-        SelectionChangedCause.longPress,
-      );
+      renderEditor!.selectWordsInRange(details.globalPosition - details.offsetFromOrigin, details.globalPosition, SelectionChangedCause.longPress);
     }
   }
 
@@ -431,19 +397,14 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
       return false;
     }
     final pos = renderEditor!.getPositionForOffset(details.globalPosition);
-    final result = editor!.widget.controller.document.querySegmentLeafNode(
-      pos.offset,
-    );
+    final result = editor!.widget.controller.document.querySegmentLeafNode(pos.offset);
     final line = result.line;
     if (line == null) {
       return false;
     }
     final segmentLeaf = result.leaf;
     if (segmentLeaf == null && line.length == 1) {
-      editor!.widget.controller.updateSelection(
-        TextSelection.collapsed(offset: pos.offset),
-        ChangeSource.local,
-      );
+      editor!.widget.controller.updateSelection(TextSelection.collapsed(offset: pos.offset), ChangeSource.local);
       return true;
     }
     return false;
@@ -452,11 +413,7 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
   @override
   void onTapDown(TapDownDetails details) {
     if (_state.config.onTapDown != null) {
-      if (renderEditor != null &&
-          _state.config.onTapDown!(
-            details,
-            renderEditor!.getPositionForOffset,
-          )) {
+      if (renderEditor != null && _state.config.onTapDown!(details, renderEditor!.getPositionForOffset)) {
         return;
       }
     }
@@ -490,10 +447,7 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
               // extend current selection instead.
               if (isShiftClick(details.kind)) {
                 renderEditor!
-                  ..extendSelection(
-                    details.globalPosition,
-                    cause: SelectionChangedCause.tap,
-                  )
+                  ..extendSelection(details.globalPosition, cause: SelectionChangedCause.tap)
                   ..onSelectionCompleted();
               } else {
                 renderEditor!
@@ -533,10 +487,7 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
   @override
   void onSecondarySingleTapUp(TapUpDetails details) {
     if (delegate.selectionEnabled && renderEditor != null && renderEditor!.selection.isCollapsed) {
-      renderEditor!.selectPositionAt(
-        from: details.globalPosition,
-        cause: SelectionChangedCause.longPress,
-      );
+      renderEditor!.selectPositionAt(from: details.globalPosition, cause: SelectionChangedCause.longPress);
     }
 
     if (renderEditor?._hasFocus == false) {
@@ -553,21 +504,14 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
   @override
   Future<void> onSingleLongTapStart(LongPressStartDetails details) async {
     if (_state.config.onSingleLongTapStart != null) {
-      if (renderEditor != null &&
-          _state.config.onSingleLongTapStart!(
-            details,
-            renderEditor!.getPositionForOffset,
-          )) {
+      if (renderEditor != null && _state.config.onSingleLongTapStart!(details, renderEditor!.getPositionForOffset)) {
         return;
       }
     }
 
     if (delegate.selectionEnabled) {
       if (Theme.of(_state.context).isCupertino) {
-        renderEditor!.selectPositionAt(
-          from: details.globalPosition,
-          cause: SelectionChangedCause.longPress,
-        );
+        renderEditor!.selectPositionAt(from: details.globalPosition, cause: SelectionChangedCause.longPress);
       } else {
         renderEditor!.selectWord(SelectionChangedCause.longPress);
         unawaited(Feedback.forLongPress(_state.context));
@@ -579,10 +523,7 @@ class _QuillEditorSelectionGestureDetectorBuilder extends EditorTextSelectionGes
   void onSingleLongTapEnd(LongPressEndDetails details) {
     if (_state.config.onSingleLongTapEnd != null) {
       if (renderEditor != null) {
-        if (_state.config.onSingleLongTapEnd!(
-          details,
-          renderEditor!.getPositionForOffset,
-        )) {
+        if (_state.config.onSingleLongTapEnd!(details, renderEditor!.getPositionForOffset)) {
           return;
         }
 
@@ -618,10 +559,7 @@ const EdgeInsets _kFloatingCursorAddedMargin = EdgeInsets.fromLTRB(4, 4, 4, 5);
 
 // The additional size on the x and y axis with which to expand the prototype
 // cursor to render the floating cursor in pixels.
-const EdgeInsets _kFloatingCaretSizeIncrease = EdgeInsets.symmetric(
-  horizontal: 0.5,
-  vertical: 1,
-);
+const EdgeInsets _kFloatingCaretSizeIncrease = EdgeInsets.symmetric(horizontal: 0.5, vertical: 1);
 
 /// Displays a document as a vertical list of document segments (lines
 /// and blocks).
@@ -662,9 +600,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   /// Called when the selection changes.
   TextSelectionChangedHandler onSelectionChanged;
   TextSelectionCompletedHandler onSelectionCompleted;
-  final ValueNotifier<bool> _selectionStartInViewport = ValueNotifier<bool>(
-    true,
-  );
+  final ValueNotifier<bool> _selectionStartInViewport = ValueNotifier<bool>(true);
 
   ValueListenable<bool> get selectionStartInViewport => _selectionStartInViewport;
 
@@ -673,10 +609,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
 
   void _updateSelectionExtentsVisibility(Offset effectiveOffset) {
     final visibleRegion = Offset.zero & size;
-    final startPosition = TextPosition(
-      offset: selection.start,
-      affinity: selection.affinity,
-    );
+    final startPosition = TextPosition(offset: selection.start, affinity: selection.affinity);
     final startOffset = _getOffsetForCaret(startPosition);
     // https://github.com/flutter/flutter/issues/31495
     // Check if the selection is visible with an approximation because a
@@ -688,10 +621,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     const visibleRegionSlop = 0.5;
     _selectionStartInViewport.value = visibleRegion.inflate(visibleRegionSlop).contains(startOffset + effectiveOffset);
 
-    final endPosition = TextPosition(
-      offset: selection.end,
-      affinity: selection.affinity,
-    );
+    final endPosition = TextPosition(offset: selection.end, affinity: selection.affinity);
     final endOffset = _getOffsetForCaret(endPosition);
     _selectionEndInViewport.value = visibleRegion.inflate(visibleRegionSlop).contains(endOffset + effectiveOffset);
   }
@@ -752,12 +682,8 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   }
 
   bool get _shiftPressed =>
-      HardwareKeyboard.instance.logicalKeysPressed.contains(
-        LogicalKeyboardKey.shiftLeft,
-      ) ||
-      HardwareKeyboard.instance.logicalKeysPressed.contains(
-        LogicalKeyboardKey.shiftRight,
-      );
+      HardwareKeyboard.instance.logicalKeysPressed.contains(LogicalKeyboardKey.shiftLeft) ||
+      HardwareKeyboard.instance.logicalKeysPressed.contains(LogicalKeyboardKey.shiftRight);
 
   void setStartHandleLayerLink(LayerLink value) {
     if (_startHandleLayerLink == value) {
@@ -792,28 +718,18 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   }
 
   @override
-  List<TextSelectionPoint> getEndpointsForSelection(
-    TextSelection textSelection,
-  ) {
+  List<TextSelectionPoint> getEndpointsForSelection(TextSelection textSelection) {
     if (textSelection.isCollapsed) {
       final child = childAtPosition(textSelection.extent);
       if (child == null) {
         quillDebugPrint("getEndpointsForSelection (child == null)");
         return [];
       }
-      final localPosition = TextPosition(
-        offset: textSelection.extentOffset - child.container.offset,
-        affinity: textSelection.affinity,
-      );
+      final localPosition = TextPosition(offset: textSelection.extentOffset - child.container.offset, affinity: textSelection.affinity);
 
       final localOffset = child.getOffsetForCaret(localPosition);
       final parentData = child.parentData! as BoxParentData;
-      return <TextSelectionPoint>[
-        TextSelectionPoint(
-          Offset(0, child.preferredLineHeight(localPosition)) + localOffset + parentData.offset,
-          null,
-        ),
-      ];
+      return <TextSelectionPoint>[TextSelectionPoint(Offset(0, child.preferredLineHeight(localPosition)) + localOffset + parentData.offset, null)];
     }
 
     final baseNode = _container.queryChild(textSelection.start, false).node;
@@ -826,23 +742,14 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
       baseChild = childAfter(baseChild);
     }
     if (baseChild == null) {
-      quillDebugPrint(
-        'RenderEditor.getBaseEndpointForSelection — baseChild is null, returning empty list',
-      );
+      quillDebugPrint('RenderEditor.getBaseEndpointForSelection — baseChild is null, returning empty list');
       return <TextSelectionPoint>[];
     }
 
     final baseParentData = baseChild.parentData! as BoxParentData;
-    final baseSelection = localSelection(
-      baseChild.container,
-      textSelection,
-      true,
-    );
+    final baseSelection = localSelection(baseChild.container, textSelection, true);
     var basePoint = baseChild.getBaseEndpointForSelection(baseSelection);
-    basePoint = TextSelectionPoint(
-      basePoint.point + baseParentData.offset,
-      basePoint.direction,
-    );
+    basePoint = TextSelectionPoint(basePoint.point + baseParentData.offset, basePoint.direction);
 
     final extentNode = _container.queryChild(textSelection.end, false).node;
     RenderEditableBox? extentChild = baseChild;
@@ -864,25 +771,14 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
       }
     }
     if (extentChild == null) {
-      quillDebugPrint(
-        'RenderEditor.getExtentEndpointForSelection — extentChild is null, returning empty list',
-      );
+      quillDebugPrint('RenderEditor.getExtentEndpointForSelection — extentChild is null, returning empty list');
       return <TextSelectionPoint>[];
     }
 
     final extentParentData = extentChild.parentData! as BoxParentData;
-    final extentSelection = localSelection(
-      extentChild.container,
-      textSelection,
-      true,
-    );
-    var extentPoint = extentChild.getExtentEndpointForSelection(
-      extentSelection,
-    );
-    extentPoint = TextSelectionPoint(
-      extentPoint.point + extentParentData.offset,
-      extentPoint.direction,
-    );
+    final extentSelection = localSelection(extentChild.container, textSelection, true);
+    var extentPoint = extentChild.getExtentEndpointForSelection(extentSelection);
+    extentPoint = TextSelectionPoint(extentPoint.point + extentParentData.offset, extentPoint.direction);
 
     return <TextSelectionPoint>[basePoint, extentPoint];
   }
@@ -904,10 +800,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   void handleDragStart(DragStartDetails details) {
     _isDragging = true;
 
-    final newSelection = selectPositionAt(
-      from: details.globalPosition,
-      cause: SelectionChangedCause.drag,
-    );
+    final newSelection = selectPositionAt(from: details.globalPosition, cause: SelectionChangedCause.drag);
 
     if (newSelection == null) return;
     // Make sure to remember the origin for extend selection.
@@ -920,29 +813,18 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   }
 
   @override
-  void selectWordsInRange(
-    Offset from,
-    Offset? to,
-    SelectionChangedCause cause,
-  ) {
+  void selectWordsInRange(Offset from, Offset? to, SelectionChangedCause cause) {
     final firstPosition = getPositionForOffset(from);
     final firstWord = selectWordAtPosition(firstPosition);
     final lastWord = to == null ? firstWord : selectWordAtPosition(getPositionForOffset(to));
 
     _handleSelectionChange(
-      TextSelection(
-        baseOffset: firstWord.base.offset,
-        extentOffset: lastWord.extent.offset,
-        affinity: firstWord.affinity,
-      ),
+      TextSelection(baseOffset: firstWord.base.offset, extentOffset: lastWord.extent.offset, affinity: firstWord.affinity),
       cause,
     );
   }
 
-  void _handleSelectionChange(
-    TextSelection nextSelection,
-    SelectionChangedCause cause,
-  ) {
+  void _handleSelectionChange(TextSelection nextSelection, SelectionChangedCause cause) {
     final focusingEmpty = nextSelection.baseOffset == 0 && nextSelection.extentOffset == 0 && !_hasFocus;
     if (nextSelection == selection && cause != SelectionChangedCause.keyboard && !focusingEmpty) {
       return;
@@ -962,20 +844,12 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
 
     if (position.offset < _extendSelectionOrigin!.baseOffset) {
       _handleSelectionChange(
-        TextSelection(
-          baseOffset: position.offset,
-          extentOffset: _extendSelectionOrigin!.extentOffset,
-          affinity: selection.affinity,
-        ),
+        TextSelection(baseOffset: position.offset, extentOffset: _extendSelectionOrigin!.extentOffset, affinity: selection.affinity),
         cause,
       );
     } else if (position.offset > _extendSelectionOrigin!.extentOffset) {
       _handleSelectionChange(
-        TextSelection(
-          baseOffset: _extendSelectionOrigin!.baseOffset,
-          extentOffset: position.offset,
-          affinity: selection.affinity,
-        ),
+        TextSelection(baseOffset: _extendSelectionOrigin!.baseOffset, extentOffset: position.offset, affinity: selection.affinity),
         cause,
       );
     }
@@ -984,54 +858,31 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   @override
   void selectWordEdge(SelectionChangedCause cause) {
     if (_lastTapDownPosition == null) {
-      quillDebugPrint(
-        'RenderEditor.selectWordEdge — last tap down position is null, skipping',
-      );
+      quillDebugPrint('RenderEditor.selectWordEdge — last tap down position is null, skipping');
       return;
     }
     final position = getPositionForOffset(_lastTapDownPosition!);
     final child = childAtPosition(position);
     if (child == null) return;
     final nodeOffset = child.container.offset;
-    final localPosition = TextPosition(
-      offset: position.offset - nodeOffset,
-      affinity: position.affinity,
-    );
+    final localPosition = TextPosition(offset: position.offset - nodeOffset, affinity: position.affinity);
     final localWord = child.getWordBoundary(localPosition);
-    final word = TextRange(
-      start: localWord.start + nodeOffset,
-      end: localWord.end + nodeOffset,
-    );
+    final word = TextRange(start: localWord.start + nodeOffset, end: localWord.end + nodeOffset);
 
     // Don't change selection if the selected word is a placeholder.
-    if (child.container.style.attributes.containsKey(
-      FormatAttribute.placeholder.key,
-    )) {
+    if (child.container.style.attributes.containsKey(FormatAttribute.placeholder.key)) {
       return;
     }
 
     if (position.offset - word.start <= 1 && word.end != position.offset) {
-      _handleSelectionChange(
-        TextSelection.collapsed(offset: word.start),
-        cause,
-      );
+      _handleSelectionChange(TextSelection.collapsed(offset: word.start), cause);
     } else {
-      _handleSelectionChange(
-        TextSelection.collapsed(
-          offset: word.end,
-          affinity: TextAffinity.upstream,
-        ),
-        cause,
-      );
+      _handleSelectionChange(TextSelection.collapsed(offset: word.end, affinity: TextAffinity.upstream), cause);
     }
   }
 
   @override
-  TextSelection? selectPositionAt({
-    required Offset from,
-    required SelectionChangedCause cause,
-    Offset? to,
-  }) {
+  TextSelection? selectPositionAt({required Offset from, required SelectionChangedCause cause, Offset? to}) {
     final fromPosition = getPositionForOffset(from);
     final toPosition = to == null ? null : getPositionForOffset(to);
 
@@ -1042,11 +893,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
       extentOffset = math.max(fromPosition.offset, toPosition.offset);
     }
 
-    final newSelection = TextSelection(
-      baseOffset: baseOffset,
-      extentOffset: extentOffset,
-      affinity: fromPosition.affinity,
-    );
+    final newSelection = TextSelection(baseOffset: baseOffset, extentOffset: extentOffset, affinity: fromPosition.affinity);
 
     // Call [onSelectionChanged] only when the selection actually changed.
     _handleSelectionChange(newSelection, cause);
@@ -1095,18 +942,14 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
       return;
     }
     if (!constraints.hasBoundedWidth) {
-      quillDebugPrint(
-        'RenderEditor.performLayout — constraints have no bounded width, skipping layout',
-      );
+      quillDebugPrint('RenderEditor.performLayout — constraints have no bounded width, skipping layout');
       size = constraints.smallest;
       return;
     }
 
     resolvePadding();
     if (resolvedPadding == null) {
-      quillDebugPrint(
-        'RenderEditor.performLayout — resolvedPadding is null after resolve, skipping',
-      );
+      quillDebugPrint('RenderEditor.performLayout — resolvedPadding is null after resolve, skipping');
       size = constraints.smallest;
       return;
     }
@@ -1114,10 +957,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     var mainAxisExtent = resolvedPadding!.top;
     var child = firstChild;
     final innerConstraints = BoxConstraints.tightFor(
-      width: math.min(
-        _maxContentWidth ?? double.infinity,
-        constraints.maxWidth,
-      ),
+      width: math.min(_maxContentWidth ?? double.infinity, constraints.maxWidth),
     ).deflate(resolvedPadding!);
     final leftOffset = _maxContentWidth == null ? 0.0 : math.max((constraints.maxWidth - _maxContentWidth!) / 2, 0);
     while (child != null) {
@@ -1125,9 +965,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
       final childParentData = child.parentData! as EditableContainerParentData..offset = Offset(resolvedPadding!.left + leftOffset, mainAxisExtent);
       mainAxisExtent += child.size.height;
       if (child.parentData != childParentData) {
-        quillDebugPrint(
-          'RenderEditor.performLayout — child.parentData does not match childParentData',
-        );
+        quillDebugPrint('RenderEditor.performLayout — child.parentData does not match childParentData');
       }
       child = childParentData.nextSibling;
     }
@@ -1135,9 +973,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     size = constraints.constrain(Size(constraints.maxWidth, mainAxisExtent));
 
     if (!size.isFinite) {
-      quillDebugPrint(
-        'RenderEditor.performLayout — size is not finite after layout',
-      );
+      quillDebugPrint('RenderEditor.performLayout — size is not finite after layout');
     }
   }
 
@@ -1160,31 +996,14 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     return defaultHitTestChildren(result, position: position);
   }
 
-  void _paintHandleLayers(
-    PaintingContext context,
-    List<TextSelectionPoint> endpoints,
-  ) {
+  void _paintHandleLayers(PaintingContext context, List<TextSelectionPoint> endpoints) {
     var startPoint = endpoints[0].point;
-    startPoint = Offset(
-      startPoint.dx.clamp(0.0, size.width),
-      startPoint.dy.clamp(0.0, size.height),
-    );
-    context.pushLayer(
-      LeaderLayer(link: _startHandleLayerLink, offset: startPoint),
-      super.paint,
-      Offset.zero,
-    );
+    startPoint = Offset(startPoint.dx.clamp(0.0, size.width), startPoint.dy.clamp(0.0, size.height));
+    context.pushLayer(LeaderLayer(link: _startHandleLayerLink, offset: startPoint), super.paint, Offset.zero);
     if (endpoints.length == 2) {
       var endPoint = endpoints[1].point;
-      endPoint = Offset(
-        endPoint.dx.clamp(0.0, size.width),
-        endPoint.dy.clamp(0.0, size.height),
-      );
-      context.pushLayer(
-        LeaderLayer(link: _endHandleLayerLink, offset: endPoint),
-        super.paint,
-        Offset.zero,
-      );
+      endPoint = Offset(endPoint.dx.clamp(0.0, size.width), endPoint.dy.clamp(0.0, size.height));
+      context.pushLayer(LeaderLayer(link: _endHandleLayerLink, offset: endPoint), super.paint, Offset.zero);
     }
   }
 
@@ -1192,9 +1011,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   double preferredLineHeight(TextPosition position) {
     final child = childAtPosition(position);
     if (child == null) return 0;
-    return child.preferredLineHeight(
-      TextPosition(offset: position.offset - child.container.offset),
-    );
+    return child.preferredLineHeight(TextPosition(offset: position.offset - child.container.offset));
   }
 
   @override
@@ -1205,10 +1022,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     final parentData = child.parentData! as BoxParentData;
     final localOffset = local - parentData.offset;
     final localPosition = child.getPositionForOffset(localOffset);
-    return TextPosition(
-      offset: localPosition.offset + child.container.offset,
-      affinity: localPosition.affinity,
-    );
+    return TextPosition(offset: localPosition.offset + child.container.offset, affinity: localPosition.affinity);
   }
 
   /// Returns the y-offset of the editor at which [selection] is visible.
@@ -1229,11 +1043,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   /// this editor from above it.
   ///
   /// Returns `null` if the cursor is currently visible.
-  double? getOffsetToRevealCursor(
-    double viewportHeight,
-    double scrollOffset,
-    double offsetInViewport,
-  ) {
+  double? getOffsetToRevealCursor(double viewportHeight, double scrollOffset, double offsetInViewport) {
     // Endpoints coordinates represents lower left or lower right corner of
     // the selection. If we want to scroll up to reveal the caret we need to
     // adjust the dy value by the height of the line. We also add a small margin
@@ -1259,11 +1069,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
 
     final caretTop =
         endpoint.point.dy -
-        child.preferredLineHeight(
-          TextPosition(
-            offset: selection.extentOffset - child.container.documentOffset,
-          ),
-        ) -
+        child.preferredLineHeight(TextPosition(offset: selection.extentOffset - child.container.documentOffset)) -
         kMargin +
         offsetInViewport +
         scrollBottomInset;
@@ -1294,10 +1100,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
 
   // Start floating cursor
 
-  FloatingCursorPainter get _floatingCursorPainter => FloatingCursorPainter(
-    floatingCursorRect: _floatingCursorRect,
-    style: _cursorController.style,
-  );
+  FloatingCursorPainter get _floatingCursorPainter => FloatingCursorPainter(floatingCursorRect: _floatingCursorRect, style: _cursorController.style);
 
   bool _floatingCursorOn = false;
   Rect? _floatingCursorRect;
@@ -1317,10 +1120,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   bool _resetOriginOnBottom = false;
 
   /// Returns the position within the editor closest to the raw cursor offset.
-  Offset calculateBoundedFloatingCursorOffset(
-    Offset rawCursorOffset,
-    double preferredLineHeight,
-  ) {
+  Offset calculateBoundedFloatingCursorOffset(Offset rawCursorOffset, double preferredLineHeight) {
     var deltaPosition = Offset.zero;
     const topBound = 4.0; // _kFloatingCursorAddedMargin.top is 4.0
     final bottomBound = size.height - preferredLineHeight + _kFloatingCursorAddedMargin.bottom;
@@ -1335,42 +1135,24 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     // we want to reset the relative origin of
     // the dragging when the user drags back into the field.
     if (_resetOriginOnLeft && deltaPosition.dx > 0) {
-      _relativeOrigin = Offset(
-        rawCursorOffset.dx - leftBound,
-        _relativeOrigin.dy,
-      );
+      _relativeOrigin = Offset(rawCursorOffset.dx - leftBound, _relativeOrigin.dy);
       _resetOriginOnLeft = false;
     } else if (_resetOriginOnRight && deltaPosition.dx < 0) {
-      _relativeOrigin = Offset(
-        rawCursorOffset.dx - rightBound,
-        _relativeOrigin.dy,
-      );
+      _relativeOrigin = Offset(rawCursorOffset.dx - rightBound, _relativeOrigin.dy);
       _resetOriginOnRight = false;
     }
     if (_resetOriginOnTop && deltaPosition.dy > 0) {
-      _relativeOrigin = Offset(
-        _relativeOrigin.dx,
-        rawCursorOffset.dy - topBound,
-      );
+      _relativeOrigin = Offset(_relativeOrigin.dx, rawCursorOffset.dy - topBound);
       _resetOriginOnTop = false;
     } else if (_resetOriginOnBottom && deltaPosition.dy < 0) {
-      _relativeOrigin = Offset(
-        _relativeOrigin.dx,
-        rawCursorOffset.dy - bottomBound,
-      );
+      _relativeOrigin = Offset(_relativeOrigin.dx, rawCursorOffset.dy - bottomBound);
       _resetOriginOnBottom = false;
     }
 
     final currentX = rawCursorOffset.dx - _relativeOrigin.dx;
     final currentY = rawCursorOffset.dy - _relativeOrigin.dy;
-    final double adjustedX = math.min(
-      math.max(currentX, leftBound),
-      rightBound,
-    );
-    final double adjustedY = math.min(
-      math.max(currentY, topBound),
-      bottomBound,
-    );
+    final double adjustedX = math.min(math.max(currentX, leftBound), rightBound);
+    final double adjustedY = math.min(math.max(currentY, topBound), bottomBound);
     final adjustedOffset = Offset(adjustedX, adjustedY);
 
     if (currentX < leftBound && deltaPosition.dx < 0) {
@@ -1390,12 +1172,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   }
 
   @override
-  void setFloatingCursor(
-    FloatingCursorDragState dragState,
-    Offset boundedOffset,
-    TextPosition textPosition, {
-    double? resetLerpValue,
-  }) {
+  void setFloatingCursor(FloatingCursorDragState dragState, Offset boundedOffset, TextPosition textPosition, {double? resetLerpValue}) {
     if (floatingCursorDisabled) return;
 
     if (dragState == FloatingCursorDragState.Start) {
@@ -1410,17 +1187,11 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     if (_floatingCursorOn) {
       _floatingCursorTextPosition = textPosition;
       final sizeAdjustment = resetLerpValue != null
-          ? EdgeInsets.lerp(
-              _kFloatingCaretSizeIncrease,
-              EdgeInsets.zero,
-              resetLerpValue,
-            )!
+          ? EdgeInsets.lerp(_kFloatingCaretSizeIncrease, EdgeInsets.zero, resetLerpValue)!
           : _kFloatingCaretSizeIncrease;
       final child = childAtPosition(textPosition);
       if (child == null) return;
-      final caretPrototype = child.getCaretPrototype(
-        child.globalToLocalPosition(textPosition),
-      );
+      final caretPrototype = child.getCaretPrototype(child.globalToLocalPosition(textPosition));
       _floatingCursorRect = sizeAdjustment.inflateRect(caretPrototype).shift(boundedOffset);
       _cursorController.floatingCursorTextPosition;
     } else {
@@ -1447,15 +1218,9 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     }
     final nodeOffset = child.container.offset;
 
-    final localPosition = TextPosition(
-      offset: position.offset - nodeOffset,
-      affinity: position.affinity,
-    );
+    final localPosition = TextPosition(offset: position.offset - nodeOffset, affinity: position.affinity);
     final localLineRange = child.getLineBoundary(localPosition);
-    final line = TextRange(
-      start: localLineRange.start + nodeOffset,
-      end: localLineRange.end + nodeOffset,
-    );
+    final line = TextRange(start: localLineRange.start + nodeOffset, end: localLineRange.end + nodeOffset);
     return TextSelection(baseOffset: line.start, extentOffset: line.end);
   }
 
@@ -1464,22 +1229,13 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
     final child = childAtPosition(position);
     if (child == null) return const TextRange(end: 0, start: 0);
     final nodeOffset = child.container.offset;
-    final localPosition = TextPosition(
-      offset: position.offset - nodeOffset,
-      affinity: position.affinity,
-    );
+    final localPosition = TextPosition(offset: position.offset - nodeOffset, affinity: position.affinity);
     final localWord = child.getWordBoundary(localPosition);
-    return TextRange(
-      start: localWord.start + nodeOffset,
-      end: localWord.end + nodeOffset,
-    );
+    return TextRange(start: localWord.start + nodeOffset, end: localWord.end + nodeOffset);
   }
 
   /// Returns the TextPosition after moving by the vertical offset.
-  TextPosition getTextPositionMoveVertical(
-    TextPosition position,
-    double verticalOffset,
-  ) {
+  TextPosition getTextPositionMoveVertical(TextPosition position, double verticalOffset) {
     final caretOfs = localToGlobal(_getOffsetForCaret(position));
     return getPositionForOffset(caretOfs.translate(0, verticalOffset));
   }
@@ -1492,9 +1248,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   TextPosition getTextPositionAbove(TextPosition position) {
     final child = childAtPosition(position);
     if (child == null) return const TextPosition(offset: 0);
-    final localPosition = TextPosition(
-      offset: position.offset - child.container.documentOffset,
-    );
+    final localPosition = TextPosition(offset: position.offset - child.container.documentOffset);
 
     var newPosition = child.getPositionAbove(localPosition);
 
@@ -1512,14 +1266,10 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
         final testOffset = sibling.getOffsetForCaret(testPosition);
         final finalOffset = Offset(caretOffset.dx, testOffset.dy);
         final siblingPosition = sibling.getPositionForOffset(finalOffset);
-        newPosition = TextPosition(
-          offset: sibling.container.documentOffset + siblingPosition.offset,
-        );
+        newPosition = TextPosition(offset: sibling.container.documentOffset + siblingPosition.offset);
       }
     } else {
-      newPosition = TextPosition(
-        offset: child.container.documentOffset + newPosition.offset,
-      );
+      newPosition = TextPosition(offset: child.container.documentOffset + newPosition.offset);
     }
     return newPosition;
   }
@@ -1532,9 +1282,7 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
   TextPosition getTextPositionBelow(TextPosition position) {
     final child = childAtPosition(position);
     if (child == null) return const TextPosition(offset: 0);
-    final localPosition = TextPosition(
-      offset: position.offset - child.container.documentOffset,
-    );
+    final localPosition = TextPosition(offset: position.offset - child.container.documentOffset);
 
     var newPosition = child.getPositionBelow(localPosition);
 
@@ -1551,23 +1299,17 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
         final testOffset = sibling.getOffsetForCaret(testPosition);
         final finalOffset = Offset(caretOffset.dx, testOffset.dy);
         final siblingPosition = sibling.getPositionForOffset(finalOffset);
-        newPosition = TextPosition(
-          offset: sibling.container.documentOffset + siblingPosition.offset,
-        );
+        newPosition = TextPosition(offset: sibling.container.documentOffset + siblingPosition.offset);
       }
     } else {
-      newPosition = TextPosition(
-        offset: child.container.documentOffset + newPosition.offset,
-      );
+      newPosition = TextPosition(offset: child.container.documentOffset + newPosition.offset);
     }
     return newPosition;
   }
 
   // End TextLayoutMetrics implementation
 
-  QuillVerticalCaretMovementRun startVerticalCaretMovement(
-    TextPosition startPosition,
-  ) {
+  QuillVerticalCaretMovementRun startVerticalCaretMovement(TextPosition startPosition) {
     return QuillVerticalCaretMovementRun._(this, startPosition);
   }
 
@@ -1602,10 +1344,7 @@ class QuillVerticalCaretMovementRun implements Iterator<TextPosition> {
   }
 
   void moveVertical(double verticalOffset) {
-    _currentTextPosition = _editor.getTextPositionMoveVertical(
-      _currentTextPosition,
-      verticalOffset,
-    );
+    _currentTextPosition = _editor.getTextPositionMoveVertical(_currentTextPosition, verticalOffset);
   }
 }
 
@@ -1651,9 +1390,7 @@ class RenderEditableContainerBox extends RenderBox
 
   void setPadding(EdgeInsetsGeometry value) {
     if (!value.isNonNegative) {
-      quillDebugPrint(
-        'RenderEditableContainerBox.setPadding — value is negative, ignoring',
-      );
+      quillDebugPrint('RenderEditableContainerBox.setPadding — value is negative, ignoring');
       return;
     }
     if (_padding == value) {
@@ -1673,17 +1410,13 @@ class RenderEditableContainerBox extends RenderBox
     _resolvedPadding = _resolvedPadding!.copyWith(left: _resolvedPadding!.left);
 
     if (_resolvedPadding != null && !_resolvedPadding!.isNonNegative) {
-      quillDebugPrint(
-        'RenderEditableContainerBox.resolvePadding — resolved padding is negative',
-      );
+      quillDebugPrint('RenderEditableContainerBox.resolvePadding — resolved padding is negative');
     }
   }
 
   RenderEditableBox? childAtPosition(TextPosition position) {
     if (firstChild == null) {
-      quillDebugPrint(
-        'RenderEditableContainerBox.childAtPosition — firstChild is null',
-      );
+      quillDebugPrint('RenderEditableContainerBox.childAtPosition — firstChild is null');
     }
     final targetNode = container.queryChild(position.offset, false).node;
 
@@ -1719,9 +1452,7 @@ class RenderEditableContainerBox extends RenderBox
   /// returns the last child.
   RenderEditableBox childAtOffset(Offset offset) {
     if (firstChild == null) {
-      quillDebugPrint(
-        'RenderEditableContainerBox.childAtOffset — firstChild is null',
-      );
+      quillDebugPrint('RenderEditableContainerBox.childAtOffset — firstChild is null');
     }
     resolvePadding();
 
@@ -1760,34 +1491,26 @@ class RenderEditableContainerBox extends RenderBox
   @override
   void performLayout() {
     if (!constraints.hasBoundedWidth) {
-      quillDebugPrint(
-        'RenderEditableContainerBox.performLayout — constraints have no bounded width, skipping',
-      );
+      quillDebugPrint('RenderEditableContainerBox.performLayout — constraints have no bounded width, skipping');
       size = constraints.smallest;
       return;
     }
     resolvePadding();
     if (_resolvedPadding == null) {
-      quillDebugPrint(
-        'RenderEditableContainerBox.performLayout — resolvedPadding is null, skipping',
-      );
+      quillDebugPrint('RenderEditableContainerBox.performLayout — resolvedPadding is null, skipping');
       size = constraints.smallest;
       return;
     }
 
     var mainAxisExtent = _resolvedPadding!.top;
     var child = firstChild;
-    final innerConstraints = BoxConstraints.tightFor(
-      width: constraints.maxWidth,
-    ).deflate(_resolvedPadding!);
+    final innerConstraints = BoxConstraints.tightFor(width: constraints.maxWidth).deflate(_resolvedPadding!);
     while (child != null) {
       child.layout(innerConstraints, parentUsesSize: true);
       final childParentData = (child.parentData! as EditableContainerParentData)..offset = Offset(_resolvedPadding!.left, mainAxisExtent);
       mainAxisExtent += child.size.height;
       if (child.parentData != childParentData) {
-        quillDebugPrint(
-          'RenderEditor.performLayout — child.parentData does not match childParentData',
-        );
+        quillDebugPrint('RenderEditor.performLayout — child.parentData does not match childParentData');
       }
       child = childParentData.nextSibling;
     }
@@ -1795,9 +1518,7 @@ class RenderEditableContainerBox extends RenderBox
     size = constraints.constrain(Size(constraints.maxWidth, mainAxisExtent));
 
     if (!size.isFinite) {
-      quillDebugPrint(
-        'RenderEditor.performLayout — size is not finite after layout',
-      );
+      quillDebugPrint('RenderEditor.performLayout — size is not finite after layout');
     }
   }
 
@@ -1827,10 +1548,7 @@ class RenderEditableContainerBox extends RenderBox
   double computeMinIntrinsicWidth(double height) {
     resolvePadding();
     return _getIntrinsicCrossAxis((child) {
-      final childHeight = math.max<double>(
-        0,
-        height - _resolvedPadding!.top + _resolvedPadding!.bottom,
-      );
+      final childHeight = math.max<double>(0, height - _resolvedPadding!.top + _resolvedPadding!.bottom);
       return child.getMinIntrinsicWidth(childHeight) + _resolvedPadding!.left + _resolvedPadding!.right;
     });
   }
@@ -1839,10 +1557,7 @@ class RenderEditableContainerBox extends RenderBox
   double computeMaxIntrinsicWidth(double height) {
     resolvePadding();
     return _getIntrinsicCrossAxis((child) {
-      final childHeight = math.max<double>(
-        0,
-        height - _resolvedPadding!.top + _resolvedPadding!.bottom,
-      );
+      final childHeight = math.max<double>(0, height - _resolvedPadding!.top + _resolvedPadding!.bottom);
       return child.getMaxIntrinsicWidth(childHeight) + _resolvedPadding!.left + _resolvedPadding!.right;
     });
   }
@@ -1851,10 +1566,7 @@ class RenderEditableContainerBox extends RenderBox
   double computeMinIntrinsicHeight(double width) {
     resolvePadding();
     return _getIntrinsicMainAxis((child) {
-      final childWidth = math.max<double>(
-        0,
-        width - _resolvedPadding!.left + _resolvedPadding!.right,
-      );
+      final childWidth = math.max<double>(0, width - _resolvedPadding!.left + _resolvedPadding!.right);
       return child.getMinIntrinsicHeight(childWidth) + _resolvedPadding!.top + _resolvedPadding!.bottom;
     });
   }
@@ -1863,10 +1575,7 @@ class RenderEditableContainerBox extends RenderBox
   double computeMaxIntrinsicHeight(double width) {
     resolvePadding();
     return _getIntrinsicMainAxis((child) {
-      final childWidth = math.max<double>(
-        0,
-        width - _resolvedPadding!.left + _resolvedPadding!.right,
-      );
+      final childWidth = math.max<double>(0, width - _resolvedPadding!.left + _resolvedPadding!.right);
       return child.getMaxIntrinsicHeight(childWidth) + _resolvedPadding!.top + _resolvedPadding!.bottom;
     });
   }

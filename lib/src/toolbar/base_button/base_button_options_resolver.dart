@@ -5,10 +5,7 @@ import 'package:meta/meta.dart';
 
 @internal
 class QuillToolbarButtonOptionsResolver<T, I> {
-  const QuillToolbarButtonOptionsResolver({
-    required this.baseOptions,
-    required this.specificOptions,
-  });
+  const QuillToolbarButtonOptionsResolver({required this.baseOptions, required this.specificOptions});
 
   /// The default options for all buttons.
   final QuillToolbarBaseButtonOptions<T, I>? baseOptions;

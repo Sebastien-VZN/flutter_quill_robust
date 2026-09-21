@@ -52,10 +52,7 @@ base class Line extends QuillContainer<Leaf?> {
 
   @override
   Delta toDelta() {
-    final delta = children.fold<Delta>(
-      Delta(),
-      (accumulated, child) => accumulated.concat(child.toDelta()),
-    );
+    final delta = children.fold<Delta>(Delta(), (accumulated, child) => accumulated.concat(child.toDelta()));
     var attributes = style;
     if (parent is Block) {
       final block = parent! as Block;
@@ -67,10 +64,8 @@ base class Line extends QuillContainer<Leaf?> {
   }
 
   @override
-  String toPlainText([
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  ]) => '${super.toPlainText(embedBuilders, unknownEmbedBuilder)}\n';
+  String toPlainText([Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder]) =>
+      '${super.toPlainText(embedBuilders, unknownEmbedBuilder)}\n';
 
   @override
   String toString() {
@@ -137,27 +132,16 @@ base class Line extends QuillContainer<Leaf?> {
     final isLineFormat = (index + local == length) && local == 1;
 
     if (isLineFormat) {
-      final inlineAttrs = style.values.where(
-        (attr) => attr.scope != FormatScope.block && attr.scope != FormatScope.metadata,
-      );
+      final inlineAttrs = style.values.where((attr) => attr.scope != FormatScope.block && attr.scope != FormatScope.metadata);
       if (inlineAttrs.isNotEmpty) {
-        quillDebugPrint(
-          'Line.retain — inline attributes applied to line itself, filtering them out: $inlineAttrs',
-        );
+        quillDebugPrint('Line.retain — inline attributes applied to line itself, filtering them out: $inlineAttrs');
       }
       _format(style);
     } else {
       // Otherwise forward to children as it's an inline format update.
-      final attr = <String, FormatAttribute>{}
-        ..addEntries(
-          style.attributes.entries.where(
-            (a) => a.value.scope != FormatScope.block,
-          ),
-        );
+      final attr = <String, FormatAttribute>{}..addEntries(style.attributes.entries.where((a) => a.value.scope != FormatScope.block));
       if (index + local == length) {
-        quillDebugPrint(
-          'Line.retain — unexpectedly at line end (index=$index, local=$local, length=$length), skipping inline retain',
-        );
+        quillDebugPrint('Line.retain — unexpectedly at line end (index=$index, local=$local, length=$length), skipping inline retain');
         return;
       }
       super.retain(index, local, Style.attr(attr));
@@ -166,9 +150,7 @@ base class Line extends QuillContainer<Leaf?> {
     final remain = len - local;
     if (remain > 0) {
       if (nextLine == null) {
-        quillDebugPrint(
-          'Line.retain — nextLine is null but remain=$remain > 0, skipping propagation',
-        );
+        quillDebugPrint('Line.retain — nextLine is null but remain=$remain > 0, skipping propagation');
         return;
       }
       nextLine!.retain(0, remain, style);
@@ -233,10 +215,7 @@ base class Line extends QuillContainer<Leaf?> {
     if (parent is Block) {
       final parentStyle = (parent! as Block).style.getBlocksExceptHeader();
       const map = MapEquality<String, FormatAttribute>();
-      final equalStyle = map.equals(
-        newStyle.getBlocksExceptHeader(),
-        parentStyle,
-      );
+      final equalStyle = map.equals(newStyle.getBlocksExceptHeader(), parentStyle);
       // Ensure that we're only unwrapping the block only if we unset a single
       // block format in the `parentStyle` and there are no more block formats
       // left to unset.
@@ -245,16 +224,10 @@ base class Line extends QuillContainer<Leaf?> {
       } else if (!equalStyle) {
         _unwrap();
         // Block style now can contain multiple attributes
-        if (newStyle.attributes.keys.any(
-          FormatAttribute.exclusiveBlockKeys.contains,
-        )) {
-          parentStyle.removeWhere(
-            (key, attr) => FormatAttribute.exclusiveBlockKeys.contains(key),
-          );
+        if (newStyle.attributes.keys.any(FormatAttribute.exclusiveBlockKeys.contains)) {
+          parentStyle.removeWhere((key, attr) => FormatAttribute.exclusiveBlockKeys.contains(key));
         }
-        parentStyle.removeWhere(
-          (key, attr) => newStyle.attributes.keys.contains(key),
-        );
+        parentStyle.removeWhere((key, attr) => newStyle.attributes.keys.contains(key));
         final parentStyleToMerge = Style.attr(parentStyle);
         final result = newStyle.mergeAll(parentStyleToMerge);
         _applyBlockStyles(result);
@@ -279,9 +252,7 @@ base class Line extends QuillContainer<Leaf?> {
   /// This line can not be in a [Block] when this method is called.
   void _wrap(Block block) {
     if (parent == null || parent is Block) {
-      quillDebugPrint(
-        'Line._wrap — invalid parent state (parent=${parent.runtimeType}), aborting wrap',
-      );
+      quillDebugPrint('Line._wrap — invalid parent state (parent=${parent.runtimeType}), aborting wrap');
       return;
     }
     insertAfter(block);
@@ -299,9 +270,7 @@ base class Line extends QuillContainer<Leaf?> {
     final block = parent! as Block;
 
     if (!block.children.contains(this)) {
-      quillDebugPrint(
-        'Line._unwrap — this line is not in block.children, aborting unwrap',
-      );
+      quillDebugPrint('Line._unwrap — this line is not in block.children, aborting unwrap');
       return;
     }
 
@@ -331,9 +300,7 @@ base class Line extends QuillContainer<Leaf?> {
   Line _getNextLine(int index) {
     var safeIndex = index;
     if (safeIndex != 0 && !(safeIndex > 0 && safeIndex < length)) {
-      quillDebugPrint(
-        'Line._getNextLine — invalid index=$index (length=$length), using 0 as fallback',
-      );
+      quillDebugPrint('Line._getNextLine — invalid index=$index (length=$length), using 0 as fallback');
       safeIndex = 0;
     }
 
@@ -359,9 +326,7 @@ base class Line extends QuillContainer<Leaf?> {
     quillDebugPrint("[LINE-INSAFE-IN] index=$index length=$length data=$data");
     if (index < 0 || index > length) {
       quillDebugPrint("[LINE-INSAFE-GUARD] BLOQUÉ — index=$index hors [0,$length]");
-      quillDebugPrint(
-        'Line._insertSafe — invalid index=$index (length=$length), aborting insert',
-      );
+      quillDebugPrint('Line._insertSafe — invalid index=$index (length=$length), aborting insert');
       return;
     }
 
@@ -377,9 +342,7 @@ base class Line extends QuillContainer<Leaf?> {
     if (safeData is String) {
       if (safeData.contains('\n')) {
         quillDebugPrint("[LINE-INSAFE-NEWLINE] data contient newline, strip");
-        quillDebugPrint(
-          'Line._insertSafe — data contains newline, stripping it: $safeData',
-        );
+        quillDebugPrint('Line._insertSafe — data contains newline, stripping it: $safeData');
         safeData = safeData.replaceAll('\n', '');
         if (safeData.isEmpty) {
           quillDebugPrint("[LINE-INSAFE-EMPTY] data vide après strip newline, return");
@@ -477,11 +440,7 @@ base class Line extends QuillContainer<Leaf?> {
 
   /// Returns each node segment's offset in selection
   /// with its corresponding style or embed as a list of [StyledNodeEntry].
-  List<StyledNodeEntry> collectAllIndividualStylesAndEmbed(
-    int offset,
-    int len, {
-    int beg = 0,
-  }) {
+  List<StyledNodeEntry> collectAllIndividualStylesAndEmbed(int offset, int len, {int beg = 0}) {
     final local = math.min(length - offset, len);
     final result = <StyledNodeEntry>[];
 
@@ -513,11 +472,7 @@ base class Line extends QuillContainer<Leaf?> {
 
     final remaining = len - local;
     if (remaining > 0 && nextLine != null) {
-      final rest = nextLine!.collectAllIndividualStylesAndEmbed(
-        0,
-        remaining,
-        beg: local + beg,
-      );
+      final rest = nextLine!.collectAllIndividualStylesAndEmbed(0, remaining, beg: local + beg);
       result.addAll(rest);
     }
 
@@ -558,11 +513,7 @@ base class Line extends QuillContainer<Leaf?> {
   }
 
   /// Returns all styles for any character within the specified text range.
-  List<OffsetStyleValue<Style>> collectAllStylesWithOffsets(
-    int offset,
-    int len, {
-    int beg = 0,
-  }) {
+  List<OffsetStyleValue<Style>> collectAllStylesWithOffsets(int offset, int len, {int beg = 0}) {
     final local = math.min(length - offset, len);
     final result = <OffsetStyleValue<Style>>[];
 
@@ -571,14 +522,10 @@ base class Line extends QuillContainer<Leaf?> {
     if (node != null) {
       var pos = 0;
       pos = node.length - data.offset;
-      result.add(
-        OffsetStyleValue(node.documentOffset, node.style, node.length),
-      );
+      result.add(OffsetStyleValue(node.documentOffset, node.style, node.length));
       while (!node!.isLast && pos < local) {
         node = node.next! as Leaf;
-        result.add(
-          OffsetStyleValue(node.documentOffset, node.style, node.length),
-        );
+        result.add(OffsetStyleValue(node.documentOffset, node.style, node.length));
         pos += node.length;
       }
     }
@@ -586,18 +533,12 @@ base class Line extends QuillContainer<Leaf?> {
     result.add(OffsetStyleValue(documentOffset, style, length));
     if (parent is Block) {
       final block = parent! as Block;
-      result.add(
-        OffsetStyleValue(block.documentOffset, block.style, block.length),
-      );
+      result.add(OffsetStyleValue(block.documentOffset, block.style, block.length));
     }
 
     final remaining = len - local;
     if (remaining > 0 && nextLine != null) {
-      final rest = nextLine!.collectAllStylesWithOffsets(
-        0,
-        remaining,
-        beg: local,
-      );
+      final rest = nextLine!.collectAllStylesWithOffsets(0, remaining, beg: local);
       result.addAll(rest);
     }
 
@@ -605,20 +546,9 @@ base class Line extends QuillContainer<Leaf?> {
   }
 
   /// Returns plain text within the specified text range.
-  String getPlainText(
-    int offset,
-    int len, {
-    @internal Iterable<EmbedBuilder>? embedBuilders,
-    @internal EmbedBuilder? unknownEmbedBuilder,
-  }) {
+  String getPlainText(int offset, int len, {@internal Iterable<EmbedBuilder>? embedBuilders, @internal EmbedBuilder? unknownEmbedBuilder}) {
     final plainText = StringBuffer();
-    _getPlainText(
-      offset,
-      len,
-      plainText,
-      embedBuilders: embedBuilders,
-      unknownEmbedBuilder: unknownEmbedBuilder,
-    );
+    _getPlainText(offset, len, plainText, embedBuilders: embedBuilders, unknownEmbedBuilder: unknownEmbedBuilder);
     return plainText.toString();
   }
 
@@ -663,13 +593,7 @@ base class Line extends QuillContainer<Leaf?> {
     return remaining - (end - offset);
   }
 
-  int _getPlainText(
-    int offset,
-    int len,
-    StringBuffer plainText, {
-    Iterable<EmbedBuilder>? embedBuilders,
-    EmbedBuilder? unknownEmbedBuilder,
-  }) {
+  int _getPlainText(int offset, int len, StringBuffer plainText, {Iterable<EmbedBuilder>? embedBuilders, EmbedBuilder? unknownEmbedBuilder}) {
     var len0 = len;
     final data = queryChild(offset, false);
     var node = data.node as Leaf?;
@@ -680,25 +604,11 @@ base class Line extends QuillContainer<Leaf?> {
         plainText.write('\n');
         len0 -= 1;
       } else {
-        len0 = _getNodeText(
-          node,
-          plainText,
-          offset - node.offset,
-          len0,
-          embedBuilders: embedBuilders,
-          unknownEmbedBuilder: unknownEmbedBuilder,
-        );
+        len0 = _getNodeText(node, plainText, offset - node.offset, len0, embedBuilders: embedBuilders, unknownEmbedBuilder: unknownEmbedBuilder);
 
         while (!node!.isLast && len0 > 0) {
           node = node.next! as Leaf;
-          len0 = _getNodeText(
-            node,
-            plainText,
-            0,
-            len0,
-            embedBuilders: embedBuilders,
-            unknownEmbedBuilder: unknownEmbedBuilder,
-          );
+          len0 = _getNodeText(node, plainText, 0, len0, embedBuilders: embedBuilders, unknownEmbedBuilder: unknownEmbedBuilder);
         }
 
         if (len0 > 0) {
@@ -709,13 +619,7 @@ base class Line extends QuillContainer<Leaf?> {
       }
 
       if (len0 > 0 && nextLine != null) {
-        len0 = nextLine!._getPlainText(
-          0,
-          len0,
-          plainText,
-          embedBuilders: embedBuilders,
-          unknownEmbedBuilder: unknownEmbedBuilder,
-        );
+        len0 = nextLine!._getPlainText(0, len0, plainText, embedBuilders: embedBuilders, unknownEmbedBuilder: unknownEmbedBuilder);
       }
     }
 
