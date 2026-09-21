@@ -107,20 +107,15 @@ import 'quill_localizations_zh.dart';
 /// be consistent with the languages listed in the FlutterQuillLocalizations.supportedLocales
 /// property.
 abstract class FlutterQuillLocalizations {
-  FlutterQuillLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  FlutterQuillLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static FlutterQuillLocalizations? of(BuildContext context) {
-    return Localizations.of<FlutterQuillLocalizations>(
-      context,
-      FlutterQuillLocalizations,
-    );
+    return Localizations.of<FlutterQuillLocalizations>(context, FlutterQuillLocalizations);
   }
 
-  static const LocalizationsDelegate<FlutterQuillLocalizations> delegate =
-      _FlutterQuillLocalizationsDelegate();
+  static const LocalizationsDelegate<FlutterQuillLocalizations> delegate = _FlutterQuillLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -132,13 +127,12 @@ abstract class FlutterQuillLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -841,15 +835,12 @@ abstract class FlutterQuillLocalizations {
   String get saveImagePermissionDenied;
 }
 
-class _FlutterQuillLocalizationsDelegate
-    extends LocalizationsDelegate<FlutterQuillLocalizations> {
+class _FlutterQuillLocalizationsDelegate extends LocalizationsDelegate<FlutterQuillLocalizations> {
   const _FlutterQuillLocalizationsDelegate();
 
   @override
   Future<FlutterQuillLocalizations> load(Locale locale) {
-    return SynchronousFuture<FlutterQuillLocalizations>(
-      lookupFlutterQuillLocalizations(locale),
-    );
+    return SynchronousFuture<FlutterQuillLocalizations>(lookupFlutterQuillLocalizations(locale));
   }
 
   @override
