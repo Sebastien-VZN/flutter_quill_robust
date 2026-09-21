@@ -1088,7 +1088,7 @@ class QuillRawEditorState extends EditorState
     if (attr == null || attr.stringValue == null) {
       return LinkMenuAction.none;
     }
-    return widget.config.linkActionPickerDelegate(context, attr.stringValue!, linkNode);
+    return await widget.config.linkActionPickerDelegate(context, attr.stringValue!, linkNode);
   }
 
   bool _showCaretOnScreenScheduled = false;

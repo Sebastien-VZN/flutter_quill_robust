@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/common/utils/quill_native_provider.dart';
+
 // Android
 
 @pragma('vm:platform-const-if', !kDebugMode)
@@ -25,7 +26,7 @@ Future<bool> isIOSSimulator() async {
     return false;
   }
 
-  return QuillNativeProvider.instance.isIOSSimulator();
+  return await QuillNativeProvider.instance.isIOSSimulator();
 }
 
 // Mobile
@@ -75,9 +76,7 @@ extension PlatformThemeCheckExtension on ThemeData {
 /// this is a test.
 bool get isFlutterTest {
   if (kIsWeb) {
-    quillDebugPrint(
-      'isFlutterTest — should not be called on web platforms, returning false',
-    );
+    quillDebugPrint('isFlutterTest — should not be called on web platforms, returning false');
     return false;
   }
   return Platform.environment.containsKey('FLUTTER_TEST');

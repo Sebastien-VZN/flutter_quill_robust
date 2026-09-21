@@ -27,23 +27,14 @@ enum LinkMenuAction {
 /// Used internally by widget layer.
 typedef LinkActionPicker = Future<LinkMenuAction> Function(Node linkNode);
 
-typedef LinkActionPickerDelegate =
-    Future<LinkMenuAction> Function(
-      BuildContext context,
-      String link,
-      Node node,
-    );
+typedef LinkActionPickerDelegate = Future<LinkMenuAction> Function(BuildContext context, String link, Node node);
 
-Future<LinkMenuAction> defaultLinkActionPickerDelegate(
-  BuildContext context,
-  String link,
-  Node node,
-) async {
+Future<LinkMenuAction> defaultLinkActionPickerDelegate(BuildContext context, String link, Node node) async {
   switch (defaultTargetPlatform) {
     case TargetPlatform.iOS:
-      return _showCupertinoLinkMenu(context, link);
+      return await _showCupertinoLinkMenu(context, link);
     case TargetPlatform.android:
-      return _showMaterialMenu(context, link);
+      return await _showMaterialMenu(context, link);
     default:
       quillDebugPrint(
         'defaultShowLinkActionsMenu not supposed to '
@@ -122,31 +113,18 @@ class QuillTextLink {
       }
     }
     controller
-      ..replaceText(
-        index,
-        length,
-        text,
-        TextSelection.collapsed(offset: index + text.length),
-      )
+      ..replaceText(index, length, text, TextSelection.collapsed(offset: index + text.length))
       ..formatText(
         index,
         text.length,
-        FormatAttribute(
-          key: "link",
-          scope: FormatScope.inline,
-          value: link,
-          valueType: FormatValueType.nullableString,
-        ),
+        FormatAttribute(key: "link", scope: FormatScope.inline, value: link, valueType: FormatValueType.nullableString),
       );
 
     // repaceText may shift the caret via getPositionDelta when replacing a
     // non-empty range. Pin the caret once, after the whole operation, so the
     // next keystroke always appends right after the link label.
     if (controller.selection.extentOffset != index + text.length) {
-      controller.updateSelection(
-        TextSelection.collapsed(offset: index + text.length),
-        ChangeSource.local,
-      );
+      controller.updateSelection(TextSelection.collapsed(offset: index + text.length), ChangeSource.local);
     }
   }
 
@@ -159,10 +137,7 @@ class QuillTextLink {
   }
 }
 
-Future<LinkMenuAction> _showCupertinoLinkMenu(
-  BuildContext context,
-  String link,
-) async {
+Future<LinkMenuAction> _showCupertinoLinkMenu(BuildContext context, String link) async {
   final result = await showCupertinoModalPopup<LinkMenuAction>(
     // Set useRootNavigator to false to fix https://github.com/singerdmx/flutter-quill/issues/1170
     useRootNavigator: false,
@@ -171,21 +146,9 @@ Future<LinkMenuAction> _showCupertinoLinkMenu(
       return CupertinoActionSheet(
         title: Text(link),
         actions: [
-          _CupertinoAction(
-            title: context.loc.open,
-            icon: Icons.language_sharp,
-            onPressed: () => Navigator.of(context).pop(LinkMenuAction.launch),
-          ),
-          _CupertinoAction(
-            title: context.loc.copy,
-            icon: Icons.copy_sharp,
-            onPressed: () => Navigator.of(context).pop(LinkMenuAction.copy),
-          ),
-          _CupertinoAction(
-            title: context.loc.remove,
-            icon: Icons.link_off_sharp,
-            onPressed: () => Navigator.of(context).pop(LinkMenuAction.remove),
-          ),
+          _CupertinoAction(title: context.loc.open, icon: Icons.language_sharp, onPressed: () => Navigator.of(context).pop(LinkMenuAction.launch)),
+          _CupertinoAction(title: context.loc.copy, icon: Icons.copy_sharp, onPressed: () => Navigator.of(context).pop(LinkMenuAction.copy)),
+          _CupertinoAction(title: context.loc.remove, icon: Icons.link_off_sharp, onPressed: () => Navigator.of(context).pop(LinkMenuAction.remove)),
         ],
       );
     },
@@ -194,11 +157,7 @@ Future<LinkMenuAction> _showCupertinoLinkMenu(
 }
 
 class _CupertinoAction extends StatelessWidget {
-  const _CupertinoAction({
-    required this.title,
-    required this.icon,
-    required this.onPressed,
-  });
+  const _CupertinoAction({required this.title, required this.icon, required this.onPressed});
 
   final String title;
   final IconData icon;
@@ -220,11 +179,7 @@ class _CupertinoAction extends StatelessWidget {
                 style: TextStyle(color: theme.colorScheme.onSurface),
               ),
             ),
-            Icon(
-              icon,
-              size: theme.iconTheme.size,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
-            ),
+            Icon(icon, size: theme.iconTheme.size, color: theme.colorScheme.onSurface.withValues(alpha: 0.75)),
           ],
         ),
       ),
@@ -232,31 +187,16 @@ class _CupertinoAction extends StatelessWidget {
   }
 }
 
-Future<LinkMenuAction> _showMaterialMenu(
-  BuildContext context,
-  String link,
-) async {
+Future<LinkMenuAction> _showMaterialMenu(BuildContext context, String link) async {
   final result = await showModalBottomSheet<LinkMenuAction>(
     context: context,
     builder: (ctx) {
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _MaterialAction(
-            title: context.loc.open,
-            icon: Icons.language_sharp,
-            onPressed: () => Navigator.of(context).pop(LinkMenuAction.launch),
-          ),
-          _MaterialAction(
-            title: context.loc.copy,
-            icon: Icons.copy_sharp,
-            onPressed: () => Navigator.of(context).pop(LinkMenuAction.copy),
-          ),
-          _MaterialAction(
-            title: context.loc.remove,
-            icon: Icons.link_off_sharp,
-            onPressed: () => Navigator.of(context).pop(LinkMenuAction.remove),
-          ),
+          _MaterialAction(title: context.loc.open, icon: Icons.language_sharp, onPressed: () => Navigator.of(context).pop(LinkMenuAction.launch)),
+          _MaterialAction(title: context.loc.copy, icon: Icons.copy_sharp, onPressed: () => Navigator.of(context).pop(LinkMenuAction.copy)),
+          _MaterialAction(title: context.loc.remove, icon: Icons.link_off_sharp, onPressed: () => Navigator.of(context).pop(LinkMenuAction.remove)),
         ],
       );
     },
@@ -266,11 +206,7 @@ Future<LinkMenuAction> _showMaterialMenu(
 }
 
 class _MaterialAction extends StatelessWidget {
-  const _MaterialAction({
-    required this.title,
-    required this.icon,
-    required this.onPressed,
-  });
+  const _MaterialAction({required this.title, required this.icon, required this.onPressed});
 
   final String title;
   final IconData icon;
@@ -280,11 +216,7 @@ class _MaterialAction extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return ListTile(
-      leading: Icon(
-        icon,
-        size: theme.iconTheme.size,
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
-      ),
+      leading: Icon(icon, size: theme.iconTheme.size, color: theme.colorScheme.onSurface.withValues(alpha: 0.75)),
       title: Text(title),
       onTap: onPressed,
     );

@@ -9,19 +9,15 @@ import "package:flutter_quill/src/editor_toolbar_controller_shared/clipboard/cli
 class DefaultClipboardService extends ClipboardService {
   @override
   Future<String?> getHtmlText() async {
-    if (!(await QuillNativeProvider.instance.isSupported(
-      QuillNativeBridgeFeature.getClipboardHtml,
-    ))) {
+    if (!(await QuillNativeProvider.instance.isSupported(QuillNativeBridgeFeature.getClipboardHtml))) {
       return null;
     }
-    return QuillNativeProvider.instance.getClipboardHtml();
+    return await QuillNativeProvider.instance.getClipboardHtml();
   }
 
   @override
   Future<void> copyHtmlToClipboard(String html) async {
-    if (!(await QuillNativeProvider.instance.isSupported(
-      QuillNativeBridgeFeature.copyHtmlToClipboard,
-    ))) {
+    if (!(await QuillNativeProvider.instance.isSupported(QuillNativeBridgeFeature.copyHtmlToClipboard))) {
       return;
     }
     await QuillNativeProvider.instance.copyHtmlToClipboard(html);
@@ -29,19 +25,15 @@ class DefaultClipboardService extends ClipboardService {
 
   @override
   Future<String?> getClipboardText() async {
-    if (!(await QuillNativeProvider.instance.isSupported(
-      QuillNativeBridgeFeature.getClipboardText,
-    ))) {
+    if (!(await QuillNativeProvider.instance.isSupported(QuillNativeBridgeFeature.getClipboardText))) {
       return null;
     }
-    return QuillNativeProvider.instance.getClipboardText();
+    return await QuillNativeProvider.instance.getClipboardText();
   }
 
   @override
   Future<void> copyTextToClipboard(String text) async {
-    if (!(await QuillNativeProvider.instance.isSupported(
-      QuillNativeBridgeFeature.copyTextToClipboard,
-    ))) {
+    if (!(await QuillNativeProvider.instance.isSupported(QuillNativeBridgeFeature.copyTextToClipboard))) {
       return;
     }
     await QuillNativeProvider.instance.copyTextToClipboard(text);
@@ -49,19 +41,15 @@ class DefaultClipboardService extends ClipboardService {
 
   @override
   Future<String?> getMarkdownText() async {
-    if (!(await QuillNativeProvider.instance.isSupported(
-      QuillNativeBridgeFeature.getClipboardMarkdown,
-    ))) {
+    if (!(await QuillNativeProvider.instance.isSupported(QuillNativeBridgeFeature.getClipboardMarkdown))) {
       return null;
     }
-    return QuillNativeProvider.instance.getClipboardMarkdown();
+    return await QuillNativeProvider.instance.getClipboardMarkdown();
   }
 
   @override
   Future<void> copyMarkdownToClipboard(String markdown) async {
-    if (!(await QuillNativeProvider.instance.isSupported(
-      QuillNativeBridgeFeature.copyMarkdownToClipboard,
-    ))) {
+    if (!(await QuillNativeProvider.instance.isSupported(QuillNativeBridgeFeature.copyMarkdownToClipboard))) {
       return;
     }
     await QuillNativeProvider.instance.copyMarkdownToClipboard(markdown);
