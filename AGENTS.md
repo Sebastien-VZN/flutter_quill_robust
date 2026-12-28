@@ -91,7 +91,7 @@ Both packages use `publish_to: none` and are not published to pub.dev. Releases 
 - Workflow: `.github/workflows/build_check.yml`.
 - CI pins Flutter **3.50.4** stable.
 - Quality gate (format + analyze + tests) must pass before platform builds run.
-- Platform builds happen on `ubuntu-latest`, `macos-latest`, and `windows-latest`, all with `--dart-define=CI=true`.
+- Platform builds happen on `ubuntu-latest` and `windows-latest` (no iOS/macOS build), all with `--dart-define=CI=true`.
 - Pushing to `master` auto-creates a GitHub release if the `pubspec.yaml` version has not been tagged yet.
 - Do **not** bump `pubspec.yaml` versions yourself; maintainers/CI handle it. Add changelog entries under `## [Unreleased]` in `CHANGELOG.md`.
 

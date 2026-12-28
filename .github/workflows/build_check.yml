@@ -116,53 +116,6 @@ jobs:
           path: example/build/app/outputs/bundle/release/app-release.aab
           retention-days: 1
 
-  macos:
-    name: "iOS & macOS"
-    needs: validate
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          flutter-version: '3.50.4'
-
-      - name: "Install dependencies"
-        run: |
-          flutter pub get
-          flutter pub get -C flutter_quill_extensions
-          flutter pub get -C example
-
-      - name: "Build iOS"
-        working-directory: ./example
-        run: flutter build ios --no-codesign --release --dart-define=CI=true
-
-      - name: "Build macOS"
-        working-directory: ./example
-        run: flutter build macos --release --dart-define=CI=true
-
-      - name: "Archive iOS Build"
-        working-directory: ./example/build/ios/iphoneos
-        run: zip -r $GITHUB_WORKSPACE/flutter-quill-ios.zip Runner.app
-
-      - name: "Archive macOS Build"
-        working-directory: ./example/build/macos/Build/Products/Release
-        run: zip -r $GITHUB_WORKSPACE/flutter-quill-macos.zip *.app
-
-      - name: "Upload iOS"
-        uses: actions/upload-artifact@v7
-        with:
-          name: ios-build
-          path: flutter-quill-ios.zip
-          retention-days: 1
-
-      - name: "Upload macOS"
-        uses: actions/upload-artifact@v7
-        with:
-          name: macos-build
-          path: flutter-quill-macos.zip
-          retention-days: 1
-
   windows:
     name: "Windows"
     needs: validate
@@ -206,7 +159,7 @@ jobs:
   # └─────────────────────────────────────────────────────────┘
   release:
     name: "Create GitHub Release"
-    needs: [linux-web-android, macos, windows]
+    needs: [linux-web-android, windows]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
@@ -239,8 +192,6 @@ jobs:
           cp release-artifacts/web-build/flutter-quill-web.zip deploy/
           cp release-artifacts/linux-build/flutter-quill-linux.tar.gz deploy/
           cp release-artifacts/android-build/app-release.aab deploy/flutter-quill-android.aab
-          cp release-artifacts/ios-build/flutter-quill-ios.zip deploy/
-          cp release-artifacts/macos-build/flutter-quill-macos.zip deploy/
           cp release-artifacts/windows-build/flutter-quill-windows.zip deploy/
 
       - name: "Create GitHub Release"

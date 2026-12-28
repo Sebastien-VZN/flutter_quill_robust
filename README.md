@@ -2,6 +2,9 @@
 
 A production-hardened fork of [flutter_quill](https://pub.dev/packages/flutter_quill) focused on **text-only rich editing**, **strict typing**, and **zero analyzer errors**.
 
+> [!NOTE]
+> macOS and iOS are no longer built or tested in CI. Their code is still included, without any guarantee.
+
 ## What changed from upstream
 
 - **No media embeds** — image, video, gif, and camera blocks have been removed. The editor supports only `formula` and `custom` embeds.
