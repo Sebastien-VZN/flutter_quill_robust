@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/document/style.dart';
@@ -9,6 +9,7 @@ import 'package:flutter_quill/src/editor/raw_editor/raw_editor_text_boundaries.d
 import 'package:flutter_quill/src/editor/widgets/link.dart';
 import 'package:flutter_quill/src/toolbar/buttons/link_style/link_style2_button.dart';
 import 'package:flutter_quill/src/toolbar/buttons/search/search_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 
 // -------------------------------  Text Actions -------------------------------
 class QuillEditorDeleteTextAction<T extends DirectionalTextEditingIntent> extends ContextAction<T> {

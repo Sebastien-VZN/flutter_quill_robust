@@ -2,8 +2,8 @@
 library;
 
 import 'dart:ui' as ui;
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/document/nodes/node.dart';
 import 'package:flutter_quill/src/editor/config/search_config.dart';
@@ -18,6 +18,7 @@ import 'package:flutter_quill/src/editor/widgets/link.dart';
 import 'package:flutter_quill/src/editor/widgets/text/magnifier.dart';
 import 'package:flutter_quill/src/editor/widgets/text/utils/text_block_utils.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 // IMPORTANT For project authors: The QuillEditorConfig.copyWith()
 // should be manually updated each time we add or remove a property

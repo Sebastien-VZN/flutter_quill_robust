@@ -1,6 +1,6 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart' show QuillToolbarLinkStyleButton;
 import 'package:flutter_quill/src/common/utils/link_validator.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
@@ -13,6 +13,7 @@ import 'package:flutter_quill/src/toolbar/buttons/quill_icon_button.dart';
 import 'package:flutter_quill/src/toolbar/config/simple_toolbar_config.dart';
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart' show QuillToolbarLinkStyleButton;
 import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/link.dart';
 
 typedef QuillToolbarLinkStyleBaseButton2 = QuillToolbarBaseButton<QuillToolbarLinkStyleButton2Options, QuillToolbarLinkStyleButton2ExtraOptions>;

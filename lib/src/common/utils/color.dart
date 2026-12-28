@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/editor/widgets/default_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
 Color stringToColor({String? value, Color? originalColor, DefaultStyles? defaultStyles}) {
   final palette = defaultStyles?.palette;

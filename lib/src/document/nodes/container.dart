@@ -1,5 +1,6 @@
 import "dart:collection" show LinkedList;
 import "dart:developer" as developer;
+
 import "package:flutter/foundation.dart";
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import "package:flutter_quill/src/document/nodes/leaf.dart";

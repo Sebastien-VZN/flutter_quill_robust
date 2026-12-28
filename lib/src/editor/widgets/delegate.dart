@@ -1,6 +1,5 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderEditable;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_quill/src/common/utils/platform.dart';
@@ -11,6 +10,7 @@ import 'package:flutter_quill/src/editor/editor.dart';
 import 'package:flutter_quill/src/editor/raw_editor/raw_editor.dart';
 import 'package:flutter_quill/src/editor/widgets/text/magnifier.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_selection.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef CustomStyleBuilder = TextStyle Function(FormatAttribute attribute);
 

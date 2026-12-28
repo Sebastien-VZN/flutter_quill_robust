@@ -1,9 +1,10 @@
 import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/common/utils/quill_native_provider.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Android
 

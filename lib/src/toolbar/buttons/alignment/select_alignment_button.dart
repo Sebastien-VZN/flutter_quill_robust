@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/controller/quill_controller.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum _AlignmentOptions {
   left(attribute: FormatAttribute.leftAlignment),

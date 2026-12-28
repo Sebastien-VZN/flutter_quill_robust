@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/controller/quill_controller.dart';
 import 'package:flutter_quill/src/toolbar/base_button/base_button_options_resolver.dart';
 import 'package:flutter_quill/src/toolbar/buttons/quill_icon_button.dart';
 import 'package:flutter_quill/src/toolbar/config/base_button_options.dart';
 import 'package:flutter_quill/src/toolbar/config/buttons/custom_button_options.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillToolbarCustomButton extends StatelessWidget {
   const QuillToolbarCustomButton({

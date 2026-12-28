@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart' show DividerThemeData, Theme, ThemeData;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_quill/src/toolbar/buttons/hearder_style/select_header_style_buttons.dart';
 import 'package:flutter_quill/src/toolbar/buttons/hearder_style/select_header_style_dropdown_button.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_quill/src/toolbar/embed/embed_button_builder.dart';
 import 'package:flutter_quill/src/toolbar/structs/link_dialog_action.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_icon_theme.dart';
+import 'package:material_ui/material_ui.dart' show DividerThemeData, Theme, ThemeData;
 
 export '../buttons/search/search_dialog.dart';
 export 'base_button_options.dart';

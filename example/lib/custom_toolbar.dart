@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomToolbar extends StatelessWidget {
   const CustomToolbar({required this.controller, super.key});
@@ -14,18 +14,9 @@ class CustomToolbar extends StatelessWidget {
         children: [
           QuillToolbarHistoryButton(isUndo: true, controller: controller),
           QuillToolbarHistoryButton(isUndo: false, controller: controller),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.bold,
-          ),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.italic,
-          ),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.underline,
-          ),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.bold),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.italic),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.underline),
           QuillToolbarClearFormatButton(controller: controller),
           const VerticalDivider(),
           QuillToolbarColorButton(controller: controller, isBackground: false),
@@ -33,27 +24,13 @@ class CustomToolbar extends StatelessWidget {
           const VerticalDivider(),
           QuillToolbarSelectHeaderStyleDropdownButton(controller: controller),
           const VerticalDivider(),
-          QuillToolbarSelectLineHeightStyleDropdownButton(
-            controller: controller,
-          ),
+          QuillToolbarSelectLineHeightStyleDropdownButton(controller: controller),
           const VerticalDivider(),
           QuillToolbarToggleCheckListButton(controller: controller),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.ol,
-          ),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.ul,
-          ),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.inlineCode,
-          ),
-          QuillToolbarToggleStyleButton(
-            controller: controller,
-            attribute: FormatAttribute.blockQuote,
-          ),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.ol),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.ul),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.inlineCode),
+          QuillToolbarToggleStyleButton(controller: controller, attribute: FormatAttribute.blockQuote),
           QuillToolbarIndentButton(controller: controller, isIncrease: true),
           QuillToolbarIndentButton(controller: controller, isIncrease: false),
           const VerticalDivider(),

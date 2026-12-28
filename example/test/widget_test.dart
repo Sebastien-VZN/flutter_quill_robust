@@ -1,7 +1,7 @@
-import "package:flutter/material.dart";
 import "package:flutter_quill/flutter_quill.dart";
 import "package:flutter_quill_example/main.dart";
 import "package:flutter_test/flutter_test.dart";
+import "package:material_ui/material_ui.dart";
 
 void main() {
   testWidgets("Example app mounts with toolbar and editor", (tester) async {

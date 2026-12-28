@@ -1,13 +1,13 @@
 @internal
 library;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/common/utils/link_validator.dart';
 import 'package:flutter_quill/src/editor/widgets/link.dart';
 import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
 import 'package:flutter_quill/src/rules/insert.dart';
 import 'package:flutter_quill/src/toolbar/structs/link_dialog_action.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta/meta.dart';
 
 class LinkDialog extends StatefulWidget {

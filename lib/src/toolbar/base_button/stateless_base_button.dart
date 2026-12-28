@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/controller/quill_controller.dart';
 import 'package:flutter_quill/src/toolbar/base_button/base_button_options_resolver.dart';
 import 'package:flutter_quill/src/toolbar/config/simple_toolbar_config.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_icon_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta/meta.dart';
 
 /// The [T] is the options for the button, usually should refresnce itself

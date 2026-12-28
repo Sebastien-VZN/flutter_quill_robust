@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
 import 'package:flutter_quill/src/toolbar/base_button/base_value_button.dart';
 import 'package:flutter_quill/src/toolbar/buttons/quill_icon_button.dart';
 import 'package:flutter_quill/src/toolbar/config/buttons/history_options.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef QuillToolbarHistoryBaseButton = QuillToolbarBaseButton<QuillToolbarHistoryButtonOptions, QuillToolbarHistoryButtonExtraOptions>;
 

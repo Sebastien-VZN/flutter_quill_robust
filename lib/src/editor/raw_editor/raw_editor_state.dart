@@ -2,9 +2,9 @@ import 'dart:async' show StreamSubscription, unawaited;
 import 'dart:convert' show jsonDecode, jsonEncode;
 import 'dart:math' as math;
 import 'dart:ui' as ui hide TextStyle;
+
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart';
@@ -36,6 +36,7 @@ import 'package:flutter_quill/src/editor/widgets/proxy.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_block.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_line.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_selection.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillRawEditorState extends EditorState
     with

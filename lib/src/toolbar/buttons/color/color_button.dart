@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/common/utils/color.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/document/style.dart';
@@ -8,6 +7,7 @@ import 'package:flutter_quill/src/toolbar/base_button/base_value_button.dart';
 import 'package:flutter_quill/src/toolbar/buttons/color/color_dialog.dart';
 import 'package:flutter_quill/src/toolbar/buttons/quill_icon_button.dart';
 import 'package:flutter_quill/src/toolbar/config/buttons/color_options.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef QuillToolbarColorBaseButton = QuillToolbarBaseButton<QuillToolbarColorButtonOptions, QuillToolbarColorButtonExtraOptions>;
 

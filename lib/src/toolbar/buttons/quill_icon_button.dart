@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/toolbar/theme/quill_icon_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillToolbarIconButton extends StatelessWidget {
   const QuillToolbarIconButton({

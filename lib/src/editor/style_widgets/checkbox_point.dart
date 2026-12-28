@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillCheckboxPoint extends StatefulWidget {
   const QuillCheckboxPoint({required this.size, required this.value, required this.enabled, required this.onChanged, super.key});

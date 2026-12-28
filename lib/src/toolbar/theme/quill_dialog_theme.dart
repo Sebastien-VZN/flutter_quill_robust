@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart' show Diagnosticable, immutable;
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart' show LinkStyleDialog;
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/toolbar/buttons/link_style/link_style2_button.dart' show LinkStyleDialog;
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart' show LinkStyleDialog;
+import 'package:material_ui/material_ui.dart';
 
 /// Used to configure the dialog's look and feel.
 

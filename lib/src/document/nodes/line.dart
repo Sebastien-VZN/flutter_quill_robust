@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:collection/collection.dart';
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:flutter_quill/src/common/structs/offset_value.dart';

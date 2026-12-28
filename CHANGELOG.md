@@ -10,6 +10,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [11.7.0] - 2026-12-28
+
+### Changed
+
+- **BREAKING: migration to `material_ui` / `cupertino_ui`** — the editor, toolbar and dialogs no longer use the Material and Cupertino libraries deprecated in Flutter 3.47. The app must use `material_ui` as well, otherwise the editor does not find its theme.
+- **Localizations** — regenerated with Flutter 3.50.4, `FlutterQuillLocalizations.localizationsDelegates` now provides the `material_ui` delegates.
+- **Color picker** — `flutter_colorpicker` is still built on the SDK Material library, so its pickers are wrapped in the official `MaterialUiCompatibilityBridge`.
+- **Dependencies** — `emoji_picker_flutter` 5.0.1. Requires Flutter `>=3.47.0` and Dart `^3.13.0`.
+- **CI and example** — Flutter `3.50.4`, AGP `9.3.1`, Kotlin Gradle Plugin `2.4.20`, Gradle wrapper `9.5.0`.
+
+### Added
+
+- Widget test covering both color pickers under a `material_ui` app.
+
 ## [11.6.2] - 2026-08-20
 
 ### Added

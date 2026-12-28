@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/toolbar/buttons/font_family_button.dart';
 import 'package:flutter_quill/src/toolbar/config/base_button_options.dart';
+import 'package:material_ui/material_ui.dart';
 
 @immutable
 class QuillToolbarFontFamilyButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {

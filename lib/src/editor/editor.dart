@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'package:flutter/cupertino.dart' show CupertinoTheme, cupertinoTextSelectionControls;
+
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoTheme, cupertinoTextSelectionControls;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -22,6 +22,7 @@ import 'package:flutter_quill/src/editor/widgets/delegate.dart';
 import 'package:flutter_quill/src/editor/widgets/float_cursor.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_block.dart' show RenderEditableTextBlock;
 import 'package:flutter_quill/src/editor/widgets/text/text_selection.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Base interface for editable render objects.
 abstract class RenderAbstractEditor implements TextLayoutMetrics {
@@ -956,9 +957,8 @@ class RenderEditor extends RenderEditableContainerBox with RelayoutWhenSystemFon
 
     var mainAxisExtent = resolvedPadding!.top;
     var child = firstChild;
-    final innerConstraints = BoxConstraints.tightFor(
-      width: math.min(_maxContentWidth ?? double.infinity, constraints.maxWidth),
-    ).deflate(resolvedPadding!);
+    final innerConstraints = BoxConstraints.tightFor(width: math.min(_maxContentWidth ?? double.infinity, constraints.maxWidth))
+        .deflate(resolvedPadding!);
     final leftOffset = _maxContentWidth == null ? 0.0 : math.max((constraints.maxWidth - _maxContentWidth!) / 2, 0);
     while (child != null) {
       child.layout(innerConstraints, parentUsesSize: true);

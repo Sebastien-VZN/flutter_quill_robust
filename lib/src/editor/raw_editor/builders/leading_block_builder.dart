@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/document/nodes/node.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef LeadingBlockNodeBuilder = Widget? Function(Node, LeadingConfig);
 

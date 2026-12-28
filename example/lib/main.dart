@@ -2,10 +2,9 @@ import 'dart:convert';
 import 'dart:io' as io show Directory, File;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill_example/quill_delta_sample.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 
 void main() => runApp(const MainApp());
@@ -20,12 +19,7 @@ class MainApp extends StatelessWidget {
       theme: ThemeData.light(useMaterial3: true),
       darkTheme: ThemeData.dark(useMaterial3: true),
       home: const HomePage(),
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        FlutterQuillLocalizations.delegate,
-      ],
+      localizationsDelegates: const [...GlobalMaterialLocalizations.delegates, FlutterQuillLocalizations.delegate],
     );
   }
 }
@@ -51,13 +45,8 @@ class _HomePageState extends State<HomePage> {
             // Save the image somewhere and return the image URL that will be
             // stored in the Quill Delta JSON (the document).
             final newFileName = 'image-file-${DateTime.now().toIso8601String()}.png';
-            final newPath = path.join(
-              io.Directory.systemTemp.path,
-              newFileName,
-            );
-            final file = await io.File(
-              newPath,
-            ).writeAsBytes(imageBytes, flush: true);
+            final newPath = path.join(io.Directory.systemTemp.path, newFileName);
+            final file = await io.File(newPath).writeAsBytes(imageBytes, flush: true);
             return file.path;
           },
         ),
@@ -84,13 +73,7 @@ class _HomePageState extends State<HomePage> {
             icon: const Icon(Icons.output),
             tooltip: 'Print Delta JSON to log',
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'The JSON Delta has been printed to the console.',
-                  ),
-                ),
-              );
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('The JSON Delta has been printed to the console.')));
               debugPrint(jsonEncode(_controller.document.toDelta().toJson()));
             },
           ),
@@ -109,28 +92,16 @@ class _HomePageState extends State<HomePage> {
                   QuillToolbarCustomButtonOptions(
                     icon: const Icon(Icons.add_alarm_rounded),
                     onPressed: () {
-                      _controller.document.insert(
-                        _controller.selection.extentOffset,
-                        TimeStampEmbed(DateTime.now().toString()),
-                      );
+                      _controller.document.insert(_controller.selection.extentOffset, TimeStampEmbed(DateTime.now().toString()));
 
-                      _controller.updateSelection(
-                        TextSelection.collapsed(
-                          offset: _controller.selection.extentOffset + 1,
-                        ),
-                        ChangeSource.local,
-                      );
+                      _controller.updateSelection(TextSelection.collapsed(offset: _controller.selection.extentOffset + 1), ChangeSource.local);
                     },
                   ),
                 ],
                 buttonOptions: QuillSimpleToolbarButtonOptions(
                   base: QuillToolbarBaseButtonOptions(
                     afterButtonPressed: () {
-                      final isDesktop = {
-                        TargetPlatform.linux,
-                        TargetPlatform.windows,
-                        TargetPlatform.macOS,
-                      }.contains(defaultTargetPlatform);
+                      final isDesktop = {TargetPlatform.linux, TargetPlatform.windows, TargetPlatform.macOS}.contains(defaultTargetPlatform);
                       if (isDesktop) {
                         _editorFocusNode.requestFocus();
                       }
@@ -213,11 +184,6 @@ class TimeStampEmbedBuilder extends EmbedBuilder {
 
   @override
   Widget build(BuildContext context, EmbedContext embedContext) {
-    return Row(
-      children: [
-        const Icon(Icons.access_time_rounded),
-        Text(embedContext.node.value.data as String),
-      ],
-    );
+    return Row(children: [const Icon(Icons.access_time_rounded), Text(embedContext.node.value.data as String)]);
   }
 }

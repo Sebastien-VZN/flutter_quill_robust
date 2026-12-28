@@ -1,10 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
 import 'package:flutter_quill/src/toolbar/base_button/stateless_base_button.dart';
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillToolbarSearchButton extends QuillToolbarBaseButtonStateless<QuillToolbarSearchButtonOptions, QuillToolbarSearchButtonExtraOptions> {
   const QuillToolbarSearchButton({required super.controller, super.key, this._options});

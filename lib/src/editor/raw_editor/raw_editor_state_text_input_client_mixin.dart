@@ -1,7 +1,7 @@
 import 'dart:ui' show lerpDouble;
-import 'package:flutter/cupertino.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/src/common/extensions/view_id_ext.dart';
@@ -11,6 +11,7 @@ import 'package:flutter_quill/src/document/document.dart';
 import 'package:flutter_quill/src/document/nodes/leaf.dart';
 import 'package:flutter_quill/src/editor/editor.dart';
 import 'package:flutter_quill/src/editor/raw_editor/raw_editor.dart';
+import 'package:material_ui/material_ui.dart';
 
 mixin RawEditorStateTextInputClientMixin on EditorState implements TextInputClient {
   TextInputConnection? _textInputConnection;

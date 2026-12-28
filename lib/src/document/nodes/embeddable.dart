@@ -1,4 +1,5 @@
 import "dart:convert" show jsonDecode, jsonEncode;
+
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import "package:flutter_quill/src/document/data_caster.dart" show DataCaster;
 

@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-
 import 'package:flutter_quill/src/common/extensions/view_id_ext.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScribbleFocusable extends StatefulWidget {
   const ScribbleFocusable({

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/common/utils/widgets.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/document/style.dart';
@@ -6,6 +5,7 @@ import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
 import 'package:flutter_quill/src/toolbar/base_button/base_value_button.dart';
 import 'package:flutter_quill/src/toolbar/buttons/toggle_style_button.dart';
 import 'package:flutter_quill/src/toolbar/config/buttons/toggle_check_list_options.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillToolbarToggleCheckListButton
     extends QuillToolbarBaseButton<QuillToolbarToggleCheckListButtonOptions, QuillToolbarToggleCheckListButtonExtraOptions> {

@@ -1,5 +1,4 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/src/common/utils/cast.dart';
 import 'package:flutter_quill/src/controller/quill_controller.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_quill/src/editor/raw_editor/config/events/character_shor
 import 'package:flutter_quill/src/editor/raw_editor/config/events/space_shortcut_events.dart';
 import 'package:flutter_quill/src/editor/raw_editor/keyboard_shortcuts/default_single_activator_intents.dart';
 import 'package:flutter_quill/src/editor/widgets/keyboard_listener.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:meta/meta.dart';
 
 @internal

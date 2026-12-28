@@ -1,19 +1,28 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/common/structs/horizontal_spacing.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/document/nodes/block.dart';
 import 'package:flutter_quill/src/document/nodes/node.dart';
 import 'package:flutter_quill/src/editor/widgets/default_styles.dart';
+import 'package:material_ui/material_ui.dart';
 
-typedef LeadingBlockIndentWidth =
-    HorizontalSpacing Function(Block block, BuildContext context, int count, LeadingBlockNumberPointWidth numberPointWidthDelegate);
+typedef LeadingBlockIndentWidth = HorizontalSpacing Function(
+  Block block,
+  BuildContext context,
+  int count,
+  LeadingBlockNumberPointWidth numberPointWidthDelegate,
+);
 
 typedef LeadingBlockNumberPointWidth = double Function(double fontSize, int count);
 
-typedef TextSpanBuilder =
-    InlineSpan Function(BuildContext context, Node node, int nodeOffset, String text, TextStyle? style, GestureRecognizer? recognizer);
+typedef TextSpanBuilder = InlineSpan Function(
+  BuildContext context,
+  Node node,
+  int nodeOffset,
+  String text,
+  TextStyle? style,
+  GestureRecognizer? recognizer,
+);
 
 TextSpan defaultSpanBuilder(BuildContext context, Node node, int textOffset, String text, TextStyle? style, GestureRecognizer? recognizer) =>
     TextSpan(text: text, style: style, recognizer: recognizer, mouseCursor: (recognizer != null) ? SystemMouseCursors.click : null);

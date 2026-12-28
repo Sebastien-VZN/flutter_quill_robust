@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Regression test for KNOWN_ISSUES.md #1:
 /// FormatException('Apply delta rules failed. No matching rule found for type: RuleType.format').

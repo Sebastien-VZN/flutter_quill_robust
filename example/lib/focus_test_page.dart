@@ -13,9 +13,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const FocusTestApp());
 
@@ -28,12 +27,7 @@ class FocusTestApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Quill Focus Test',
       theme: ThemeData.light(useMaterial3: true),
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        FlutterQuillLocalizations.delegate,
-      ],
+      localizationsDelegates: const [...GlobalMaterialLocalizations.delegates, FlutterQuillLocalizations.delegate],
       supportedLocales: FlutterQuillLocalizations.supportedLocales,
       home: const FocusTestPage(),
     );

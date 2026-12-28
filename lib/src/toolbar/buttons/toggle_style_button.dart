@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/common/utils/widgets.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/document/style.dart';
@@ -7,18 +5,18 @@ import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
 import 'package:flutter_quill/src/toolbar/base_button/base_value_button.dart';
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_icon_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
-typedef ToggleStyleButtonBuilder =
-    Widget Function(
-      BuildContext context,
-      FormatAttribute attribute,
-      IconData icon,
-      bool? isToggled,
-      VoidCallback? onPressed,
-      VoidCallback? afterPressed, [
-      double iconSize,
-      QuillIconTheme? iconTheme,
-    ]);
+typedef ToggleStyleButtonBuilder = Widget Function(
+  BuildContext context,
+  FormatAttribute attribute,
+  IconData icon,
+  bool? isToggled,
+  VoidCallback? onPressed,
+  VoidCallback? afterPressed, [
+  double iconSize,
+  QuillIconTheme? iconTheme,
+]);
 
 class QuillToolbarToggleStyleButton extends QuillToolbarToggleStyleBaseButton {
   const QuillToolbarToggleStyleButton({

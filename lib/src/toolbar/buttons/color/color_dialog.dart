@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
+// flutter_colorpicker is still built on the Material library of the Flutter SDK.
+// ignore: deprecated_member_use, migrate_design_widgets
+import 'package:flutter/material.dart' as legacy show Material, MaterialType;
 import 'package:flutter_colorpicker/flutter_colorpicker.dart' as color_picker show ColorPicker, MaterialPicker, colorToHex;
 
 import 'package:flutter_quill/src/document/style.dart';
 import 'package:flutter_quill/src/editor_toolbar_shared/color.dart';
 import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum PickerType { material, color }
 
@@ -92,22 +95,26 @@ class ColorPickerDialogState extends State<ColorPickerDialog> {
             Column(
               children: [
                 if (pickerType == PickerType.material)
-                  color_picker.MaterialPicker(
-                    pickerColor: selectedColor,
-                    onColorChanged: (color) {
-                      widget.onRequestChangeColor(context, color);
-                      Navigator.of(context).pop();
-                    },
+                  _LegacyMaterialScope(
+                    child: color_picker.MaterialPicker(
+                      pickerColor: selectedColor,
+                      onColorChanged: (color) {
+                        widget.onRequestChangeColor(context, color);
+                        Navigator.of(context).pop();
+                      },
+                    ),
                   ),
                 if (pickerType == PickerType.color)
-                  color_picker.ColorPicker(
-                    pickerColor: selectedColor,
-                    onColorChanged: (color) {
-                      widget.onRequestChangeColor(context, color);
-                      hexController.text = colorToHex(color);
-                      selectedColor = color;
-                      colorBoxSetState(() {});
-                    },
+                  _LegacyMaterialScope(
+                    child: color_picker.ColorPicker(
+                      pickerColor: selectedColor,
+                      onColorChanged: (color) {
+                        widget.onRequestChangeColor(context, color);
+                        hexController.text = colorToHex(color);
+                        selectedColor = color;
+                        colorBoxSetState(() {});
+                      },
+                    ),
                   ),
                 const SizedBox(height: 10),
                 Row(
@@ -146,6 +153,25 @@ class ColorPickerDialogState extends State<ColorPickerDialog> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Gives the pickers of `flutter_colorpicker` the theme, translations and
+/// Material ancestor of the SDK Material library they still rely on.
+///
+/// To be removed once `flutter_colorpicker` has moved to `material_ui`.
+class _LegacyMaterialScope extends StatelessWidget {
+  const _LegacyMaterialScope({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // Official bridge, deprecated from the start because it is temporary.
+    // ignore: deprecated_member_use
+    return MaterialUiCompatibilityBridge(
+      child: legacy.Material(type: legacy.MaterialType.transparency, child: child),
     );
   }
 }

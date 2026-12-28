@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillToolbarSearchButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
   const QuillToolbarSearchButtonExtraOptions({required super.controller, required super.context, required super.onPressed});

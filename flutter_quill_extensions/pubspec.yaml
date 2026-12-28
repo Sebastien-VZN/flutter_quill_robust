@@ -1,6 +1,6 @@
 name: flutter_quill_extensions
 description: Extensions for flutter_quill — text-only, no media embeds.
-version: 11.0.2+2
+version: 11.0.2+3
 homepage: https://github.com/Sebastien-VZN/flutter_quill_robust
 repository: https://github.com/Sebastien-VZN/flutter_quill_robust
 issue_tracker: https://github.com/Sebastien-VZN/flutter_quill_robust/issues
@@ -15,8 +15,8 @@ platforms:
   windows:
 
 environment:
-  sdk: ^3.12.0
-  flutter: ">=3.44.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -28,7 +28,7 @@ dependencies:
   web: ^1.1.1
 
 dev_dependencies:
-  very_good_analysis: ^10.2.0
+  very_good_analysis: ^11.1.0
   flutter_test:
     sdk: flutter
 

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/document/nodes/embeddable.dart';

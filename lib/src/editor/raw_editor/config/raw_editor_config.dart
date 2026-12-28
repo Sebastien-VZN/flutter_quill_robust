@@ -1,6 +1,5 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_quill/src/document/nodes/node.dart';
 import 'package:flutter_quill/src/editor/raw_editor/builders/leading_block_builder.dart';
 import 'package:flutter_quill/src/editor/raw_editor/config/events/events.dart';
@@ -13,6 +12,7 @@ import 'package:flutter_quill/src/editor/widgets/link.dart';
 import 'package:flutter_quill/src/editor/widgets/text/magnifier.dart';
 import 'package:flutter_quill/src/editor/widgets/text/utils/text_block_utils.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_dialog_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 @immutable
 class QuillRawEditorConfig {

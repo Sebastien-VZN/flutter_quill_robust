@@ -1,4 +1,5 @@
 import 'dart:async' show StreamController;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:flutter_quill/src/common/structs/offset_value.dart';

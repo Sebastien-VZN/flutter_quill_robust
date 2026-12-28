@@ -3,11 +3,7 @@ import 'package:flutter_quill_example/assets.dart';
 const List<Map<String, Object>> kQuillDefaultSample = [
   {
     'insert': {'image': kScreenshot2},
-    'attributes': {
-      'width': '100',
-      'height': '100',
-      'style': 'width:500px; height:350px;',
-    },
+    'attributes': {'width': '100', 'height': '100', 'style': 'width:500px; height:350px;'},
   },
   {'insert': 'Flutter Quill'},
   {
@@ -15,14 +11,10 @@ const List<Map<String, Object>> kQuillDefaultSample = [
     'insert': '\n',
   },
   {
-    'insert': {
-      'video': 'https://www.youtube.com/watch?v=V4hgdKhIqtc&list=PLbhaS_83B97s78HsDTtplRTEhcFsqSqIK&index=1',
-    },
+    'insert': {'video': 'https://www.youtube.com/watch?v=V4hgdKhIqtc&list=PLbhaS_83B97s78HsDTtplRTEhcFsqSqIK&index=1'},
   },
   {
-    'insert': {
-      'video': 'https://user-images.githubusercontent.com/122956/126238875-22e42501-ad41-4266-b1d6-3f89b5e3b79b.mp4',
-    },
+    'insert': {'video': 'https://user-images.githubusercontent.com/122956/126238875-22e42501-ad41-4266-b1d6-3f89b5e3b79b.mp4'},
   },
   {'insert': '\nRich text editor for Flutter'},
   {
@@ -38,16 +30,12 @@ const List<Map<String, Object>> kQuillDefaultSample = [
     'attributes': {'link': 'https://bulletjournal.us/home/index.html'},
     'insert': 'Bullet Journal',
   },
-  {
-    'insert': ':\nTrack personal and group journals (ToDo, Note, Ledger) from multiple views with timely reminders',
-  },
+  {'insert': ':\nTrack personal and group journals (ToDo, Note, Ledger) from multiple views with timely reminders'},
   {
     'attributes': {'list': 'ordered'},
     'insert': '\n',
   },
-  {
-    'insert': 'Share your tasks and notes with teammates, and see changes as they happen in real-time, across all devices',
-  },
+  {'insert': 'Share your tasks and notes with teammates, and see changes as they happen in real-time, across all devices'},
   {
     'attributes': {'list': 'ordered'},
     'insert': '\n',
@@ -72,9 +60,7 @@ const List<Map<String, Object>> kQuillDefaultSample = [
     'attributes': {'list': 'bullet'},
     'insert': '\n',
   },
-  {
-    'insert': '\nAttach one or multiple labels to tasks, notes or transactions. Later you can track them just using the label(s).',
-  },
+  {'insert': '\nAttach one or multiple labels to tasks, notes or transactions. Later you can track them just using the label(s).'},
   {
     'attributes': {'blockquote': true},
     'insert': '\n',
@@ -277,13 +263,8 @@ const List<Map<String, Object>> kQuillDefaultSample = [
     'insert': '-patch',
   },
   {
-    'insert': {
-      'image': 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-    },
-    'attributes': {
-      'width': '230',
-      'style': 'display: block; margin: auto; width: 500px;',
-    },
+    'insert': {'image': 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg'},
+    'attributes': {'width': '230', 'style': 'display: block; margin: auto; width: 500px;'},
   },
   {'insert': '\n'},
 ];

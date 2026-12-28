@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_quill/src/common/structs/horizontal_spacing.dart';
 import 'package:flutter_quill/src/common/structs/vertical_spacing.dart';
@@ -22,6 +21,7 @@ import 'package:flutter_quill/src/editor/widgets/text/text_line.dart';
 import 'package:flutter_quill/src/editor/widgets/text/text_selection.dart';
 import 'package:flutter_quill/src/editor/widgets/text/utils/text_block_utils.dart';
 import 'package:flutter_quill/src/editor_toolbar_shared/color.dart';
+import 'package:material_ui/material_ui.dart';
 
 const List<int> arabianRomanNumbers = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
 

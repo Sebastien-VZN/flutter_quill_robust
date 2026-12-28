@@ -1,4 +1,5 @@
 import 'dart:collection';
+
 import 'package:flutter_quill/quill_delta.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';

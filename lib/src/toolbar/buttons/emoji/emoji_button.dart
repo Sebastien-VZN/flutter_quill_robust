@@ -1,6 +1,4 @@
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/controller/quill_controller.dart';
 import 'package:flutter_quill/src/document/document.dart';
 import 'package:flutter_quill/src/l10n/extensions/localizations_ext.dart';
@@ -8,6 +6,7 @@ import 'package:flutter_quill/src/toolbar/base_button/stateless_base_button.dart
 import 'package:flutter_quill/src/toolbar/buttons/emoji/emoji_dialog.dart';
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart';
 import 'package:flutter_quill/src/toolbar/theme/quill_icon_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Toolbar button that opens an emoji picker dropdown anchored below the
 /// button using Material 3 [MenuAnchor].

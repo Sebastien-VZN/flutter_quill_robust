@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ViewportOffset;
-
 import 'package:flutter_quill/src/document/document.dart';
 import 'package:flutter_quill/src/editor/editor.dart';
 import 'package:flutter_quill/src/editor/widgets/cursor.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillRawEditorMultiChildRenderObject extends MultiChildRenderObjectWidget {
   const QuillRawEditorMultiChildRenderObject({

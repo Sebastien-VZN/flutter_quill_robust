@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/document/format_attribute.dart';
 import 'package:flutter_quill/src/editor_toolbar_controller_shared/quill_config.dart';
 import 'package:flutter_quill/src/toolbar/buttons/font_size_button.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuillToolbarFontSizeButtonExtraOptions extends QuillToolbarBaseButtonExtraOptions {
   const QuillToolbarFontSizeButtonExtraOptions({

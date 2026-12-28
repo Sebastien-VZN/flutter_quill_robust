@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_quill/src/common/utils/platform.dart';
 import 'package:flutter_quill/src/controller/quill_controller.dart';
 import 'package:flutter_quill/src/document/format_attribute.dart';
@@ -7,6 +5,7 @@ import 'package:flutter_quill/src/toolbar/buttons/alignment/select_alignment_but
 import 'package:flutter_quill/src/toolbar/buttons/arrow_indicated_list_button.dart';
 import 'package:flutter_quill/src/toolbar/embed/embed_button_builder.dart';
 import 'package:flutter_quill/src/toolbar/simple_toolbar.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'buttons/alignment/select_alignment_button.dart';
 export 'buttons/clear_format_button.dart';
