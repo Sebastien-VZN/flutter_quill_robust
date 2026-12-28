@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_quill/src/common/utils/platform.dart';
 import 'package:flutter_quill/src/common/utils/quill_debug_logs.dart';
